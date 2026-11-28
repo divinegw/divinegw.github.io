@@ -390,11 +390,39 @@ Para medir seu DPS e seus boons fora da Special Forces Training Arena, que é um
 
 #### Download e instalação
 
-Baixe no [site oficial](https://www.deltaconnected.com/arcdps/x64/) (arquivo `d3d11.dll`). Com o jogo fechado, coloque-o na pasta do jogo, ao lado do `Gw2-64.exe` (por padrão `C:\Program Files\Guild Wars 2`). Quando abrir o jogo de novo, a HUD do ArcDPS (os painéis do addon na tela) aparece e você já pode configurá-la.
+O jeito mais tranquilo é instalar pelo **Raidcore Nexus**, um gerenciador de addons com uma biblioteca dentro do jogo. Você instala o ArcDPS por ela, e o Nexus mantém o addon atualizado para você.
 
-<Aviso tipo="dica" titulo="Raidcore Nexus">
+<ol class="steps">
+<li>No [site do Raidcore](https://raidcore.gg/Nexus), baixe o instalador do Nexus (`NexusInstaller.exe`). Com o jogo fechado, abra o arquivo: ele instala o Nexus na pasta do jogo.</li>
+<li>Abra o jogo e aperte <kbd>Ctrl + O</kbd> para abrir a janela do Nexus.</li>
+<li>Na janela do Nexus, abra **Addons** → **Library**, procure **ArcDPS** e clique em **Install**. Depois, siga para [Configuração](#configuracao).</li>
+</ol>
 
-É um gerenciador de addons, com uma biblioteca dentro do jogo, que instala e atualiza os addons para você. Ele também usa um arquivo `d3d11.dll`. Você pode instalar o ArcDPS por ele ou migrar uma instalação que já tem. A ArenaNet não dá suporte a ferramentas de terceiros. Se o jogo travar (crash), o site do ArcDPS orienta reparar o client e remover extensões e chainloads. As regras da ArenaNet para esse tipo de ferramenta estão aqui: [Policy: Third-Party Programs](https://help.guildwars2.com/hc/en-us/articles/360013625034-Policy-Third-Party-Programs).
+<Obs>Instalação à mão: o mesmo site tem o `d3d11.dll` do Nexus. Com o jogo fechado, coloque-o na pasta do jogo, ao lado do `Gw2-64.exe` (por padrão `C:\Program Files\Guild Wars 2`), e siga do passo 2.</Obs>
+
+#### Já tem o ArcDPS instalado?
+
+Dá para passar o seu ArcDPS para o Nexus sem perder nada. Suas janelas e opções ficam na pasta `addons\arcdps`, e o ArcDPS do Nexus usa essa mesma pasta.
+
+<ol class="steps">
+<li>Feche o jogo e faça uma cópia da pasta `addons\arcdps`, que fica dentro da pasta do jogo.</li>
+<li>Na pasta do jogo, apague só o arquivo do ArcDPS, nunca a pasta `addons`. Se você já usa o Nexus, é o `d3d11_chainload.dll`. Se não usa, é o `d3d11.dll`: apague-o e depois [instale o Nexus](#download-e-instalacao).</li>
+<li>Abra o jogo e instale o ArcDPS pela **Library** (passo 3 de [Download e instalação](#download-e-instalacao)). As janelas voltam do jeito que estavam.</li>
+</ol>
+
+<Obs>Para saber de quem é o `d3d11.dll` da sua pasta, clique nele com o botão direito, abra **Propriedades** → aba **Detalhes** e leia a descrição: Nexus ou arcdps.</Obs>
+
+#### Sem o Nexus
+
+O ArcDPS também funciona sozinho. Baixe no [site oficial](https://www.deltaconnected.com/arcdps/x64/) (arquivo `d3d11.dll`) e, com o jogo fechado, coloque-o na pasta do jogo, ao lado do `Gw2-64.exe`. Nesse caso, cuidar das atualizações fica com você.
+
+#### Chainload
+
+Só um arquivo pode se chamar `d3d11.dll` na pasta do jogo. Se você usa o Nexus e prefere o ArcDPS fora da Library, renomeie o ArcDPS para `d3d11_chainload.dll` e deixe os dois na pasta do jogo, ao lado do `Gw2-64.exe`. Isso é o **chainload**: o Nexus carrega o ArcDPS junto, mas não atualiza o addon, e a atualização fica com você.
+
+<Aviso tipo="dica" titulo="Se o jogo travar">
+
+A ArenaNet não dá suporte a ferramentas de terceiros. Se o jogo travar (crash), o site do ArcDPS orienta reparar o client e remover extensões e chainloads. As regras da ArenaNet para esse tipo de ferramenta estão aqui: [Policy: Third-Party Programs](https://help.guildwars2.com/hc/en-us/articles/360013625034-Policy-Third-Party-Programs).
 
 </Aviso>
 
@@ -406,21 +434,29 @@ O atalho padrão para abrir as opções é <kbd>Alt + Shift + T</kbd>. Comece pe
 
 #### Configuração do Zyanore
 
-Se não quiser montar tudo do zero, baixe a configuração do Zyanore. Ela mistura os perfis Areki e Delta do repositório [ArcDPS-Styles](https://github.com/DeltaRaidcore/ArcDPS-Styles), onde também há outros estilos para escolher. O zip (23 KB) traz o `arcdps.ini`, a fonte Exo SemiBold (licença livre SIL OFL) e um `LEIA-ME.txt` com o passo a passo.
+Se não quiser montar tudo do zero, baixe a configuração do Zyanore. Ela mistura os perfis Areki e Delta do repositório [ArcDPS-Styles](https://github.com/DeltaRaidcore/ArcDPS-Styles), onde também há outros estilos para escolher. O zip (24 KB) traz o `arcdps.ini`, as posições das janelas, a fonte Exo SemiBold (licença livre SIL OFL) e um `LEIA-ME.txt` com o passo a passo.
 
 <div class="acoes-download">
 <Botao variante="primario" href="/downloads/arcdps-zyanore.zip" icone="download" download>Baixar a configuração do Zyanore (.zip)</Botao>
 </div>
 
-<Aviso tipo="atencao">Usar o `arcdps.ini` inteiro também troca os seus atalhos do ArcDPS: os modificadores passam a ser <kbd>Shift</kbd> e <kbd>Alt</kbd>, e as opções abrem com <kbd>Alt + Shift + T</kbd>. Se quiser manter os seus, use só o visual (passo 4).</Aviso>
+<Aviso tipo="atencao">Usar o `arcdps.ini` inteiro também troca os seus atalhos do ArcDPS: os modificadores passam a ser <kbd>Shift</kbd> e <kbd>Alt</kbd>, e as opções abrem com <kbd>Alt + Shift + T</kbd>. Se quiser manter os seus, use só o visual (passo 4 abaixo).</Aviso>
 
 <ol class="steps">
 <li>Feche o jogo. O ArcDPS grava o `arcdps.ini` quando o jogo fecha e desfaz o que for trocado com ele aberto.</li>
-<li>Na pasta do jogo, abra `addons\arcdps` e faça uma cópia do seu `arcdps.ini`, para poder voltar se não gostar.</li>
-<li>Para usar a configuração inteira, copie o `arcdps.ini` e o `arcdps_font.ttf` do zip para a pasta `addons\arcdps`, substituindo os arquivos que já estão lá.</li>
-<li>Para usar só o visual, copie o `arcdps_font.ttf` para a pasta `addons\arcdps`. Depois abra os dois `arcdps.ini` (o seu e o do zip) no Bloco de Notas e troque no seu apenas as linhas que começam com `appearance_`. O `LEIA-ME.txt` lista quais são.</li>
-<li>Abra o jogo. Se alguma janela ficar fora do lugar na sua tela, arraste-a segurando <kbd>Shift + Alt</kbd>.</li>
+<li>Na pasta do jogo, faça uma cópia da pasta `addons\arcdps`, para poder voltar se não gostar.</li>
+<li>**Configuração inteira:** copie o `arcdps.ini`, o `arcdps_imgui.ini` e o `arcdps_font.ttf` do zip para a pasta `addons\arcdps`, substituindo os arquivos que já estão lá. O `arcdps_imgui.ini` guarda a posição das janelas, então as outras janelas do ArcDPS podem voltar para o lugar padrão.</li>
+<li>**Só o visual:** em vez do passo 3, copie o `arcdps_font.ttf` para a pasta `addons\arcdps`. Depois abra os dois `arcdps.ini` (o seu e o do zip) no Bloco de Notas e troque no seu apenas as linhas que começam com `appearance_`. O `LEIA-ME.txt` lista quais são.</li>
+<li>Nos dois casos, abra o jogo. Para mudar as janelas de lugar, veja [Mover as janelas](#mover-as-janelas).</li>
 </ol>
+
+#### Mover as janelas
+
+Isto vale para quem usou a configuração inteira. O bloco de DPS parece uma janela só, mas são várias janelas pequenas presas à **coluna de ícones das classes**. Arraste essa coluna e o bloco inteiro vai junto. As janelas CC e DmgIn ficam soltas, e você arrasta cada uma sozinha.
+
+Se a coluna, o CC ou o DmgIn não sair do lugar, clique com o botão direito no cabeçalho da janela (a linha com o nome dela) e escolha **Position** → **Manual**.
+
+<Aviso tipo="atencao">Deixe em Manual só a coluna de ícones, o CC e o DmgIn. Qualquer outra janela do bloco que ficar em Manual se solta e para de acompanhar a coluna. Se isso acontecer, feche o jogo e copie de novo o `arcdps.ini` do zip: é nele que fica essa opção.</Aviso>
 
 </Card>
 

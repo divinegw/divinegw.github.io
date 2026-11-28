@@ -20,6 +20,17 @@ export const AVISO_DIAS = 30;
 
 export const NOVIDADES: Novidade[] = [
   {
+    id: '2026-11-28-arcdps-nexus',
+    data: '2026-11-28',
+    titulo: 'ArcDPS pelo Nexus no guia!',
+    resumo: 'Demos uma renovada no guia do ArcDPS. Agora você instala pelo Nexus, que mantém o addon atualizado, e a configuração do Zyanore ficou mais fácil de mudar de lugar.',
+    mudancas: [
+      { tipo: 'atualizado', area: 'endgame', texto: 'O ArcDPS agora se instala pelo Nexus, com o passo a passo para passar o que você já tem sem perder as janelas.', href: '/guias/endgame.html#download-e-instalacao' },
+      { tipo: 'novo', area: 'endgame', texto: 'Explicamos o chainload, o jeito de deixar o ArcDPS fora da Library do Nexus.', href: '/guias/endgame.html#chainload' },
+      { tipo: 'atualizado', area: 'endgame', texto: 'Na configuração do Zyanore, o bloco de DPS agora muda de lugar inteiro: é só arrastar a coluna de ícones. CC e DmgIn ficam soltos.', href: '/guias/endgame.html#mover-as-janelas' },
+    ],
+  },
+  {
     id: '2026-11-24-sorteio-novo',
     data: '2026-11-24',
     titulo: 'Sorteio de cara nova!',
