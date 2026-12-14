@@ -3,7 +3,7 @@
 # e o site-next/scripts/juntar.mjs põe as rotas já migradas do Next por cima do dist/ do Astro.
 # - Pull request: build + QA. Se algo quebrar, o PR mostra o erro e nada é publicado.
 # - Push na main (merge de PR): build + QA + publicação no GitHub Pages.
-# - Manual (aba Actions → "Site" → Run workflow): igual ao push; marque "pdf" para gerar os PDFs completos dos guias.
+# - Manual (aba Actions → "Site" → Run workflow): igual ao push.
 # Requisito, uma vez só: Settings → Pages → Build and deployment → Source = "GitHub Actions".
 name: Site
 
@@ -12,18 +12,13 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-    inputs:
-      pdf:
-        description: Gerar os PDFs completos dos guias (sem isso, /pdfs/<guia>.pdf é um aviso com o link do guia)
-        type: boolean
-        default: false
 
 permissions:
   contents: read
 
 concurrency:
   group: site-${{ github.ref }}
-  # só PR cancela a rodada anterior; na main cada publicação termina (inclusive a com PDF)
+  # só PR cancela a rodada anterior; na main cada publicação termina
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
@@ -33,7 +28,7 @@ jobs:
       run:
         working-directory: site-astro
     env:
-      PDF_CHANNEL: chrome
+      BROWSER_CHANNEL: chrome
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -58,12 +53,7 @@ jobs:
           NEXT_TELEMETRY_DISABLED: 1
       - run: node scripts/juntar.mjs
         working-directory: site-next
-      - if: ${{ inputs.pdf }}
-        run: npm run pdf
-      - run: npm run pdf-aviso
       - run: npm run qa
-      # a vitrine do design system é só para quem mantém o site
-      - run: rm -f dist/design-system.html
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
         with:

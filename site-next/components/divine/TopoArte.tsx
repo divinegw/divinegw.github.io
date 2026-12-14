@@ -4,10 +4,16 @@
 // As artes ficam em public/assets/artes/<nome>-<largura>.webp (geradas do original com sharp, em 640/1024/1600).
 const LARGURAS = [640, 1024, 1600] as const
 
-export function TopoArte({ arte, foco = "50% 18%" }: { arte: string; foco?: string }) {
-  const src = (w: number) => `/assets/artes/${arte}-${w}.webp`
+export function TopoArte({ arte, foco = "50% 18%", pasta = "/assets/artes" }: {
+  arte: string
+  foco?: string
+  pasta?: string
+}) {
+  const src = (w: number) => `${pasta}/${arte}-${w}.webp`
   return (
     <div aria-hidden="true" className="relative h-[clamp(180px,22vw,260px)] overflow-hidden">
+      {/* O export estático usa as três versões WebP já otimizadas. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={src(1600)}
         srcSet={LARGURAS.map((w) => `${src(w)} ${w}w`).join(", ")}

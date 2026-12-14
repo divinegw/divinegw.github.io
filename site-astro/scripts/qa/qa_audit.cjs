@@ -1,14 +1,14 @@
-// QA medido do Manual DIVINE (Playwright + Edge já instalado).
+// QA medido do Manual DIVINE no navegador instalado.
 // Para cada página: claro/escuro x desktop/celular -> contraste WCAG de cada texto,
 // rolagem horizontal, alvos de toque, títulos, landmarks, tamanhos dos banners, erros.
-// Uso: node qa_audit.js <pasta do site> [pasta de saída]
-const { chromium } = require('playwright-core');
+// Uso: node qa_audit.cjs <URL local do site> [pasta de saída]
+const abrirNavegador = require('../navegador.cjs');
 const path = require('path');
 const fs = require('fs');
 const SITE = process.argv[2];
 const OUT = process.argv[3] || path.join(require('os').tmpdir(), 'divine-qa');
 fs.mkdirSync(OUT, { recursive: true });
-const pages = ['index.html', 'novidades.html', 'galeria.html', 'sorteio.html', 'sorteio/ganhadores.html', 'creditos.html', 'guias/raids.html', 'guias/fractals.html', 'guias/dungeons.html', 'guias/endgame.html', 'guias/recursos-uteis.html', 'guias/cursores.html', 'design-system.html'];
+const pages = ['index.html', '404.html', 'novidades.html', 'galeria.html', 'sorteio.html', 'sorteio/ganhadores.html', 'creditos.html', 'guias/raids.html', 'guias/fractals.html', 'guias/dungeons.html', 'guias/endgame.html', 'guias/recursos-uteis.html', 'guias/cursores.html'];
 const configs = [
   { name: 'desktop-claro', vp: { width: 1280, height: 900 }, scheme: 'light' },
   { name: 'desktop-escuro', vp: { width: 1280, height: 900 }, scheme: 'dark' },
@@ -17,17 +17,19 @@ const configs = [
 ];
 
 (async () => {
-  const browser = await chromium.launch({ channel: process.env.PDF_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chrome'), headless: true });
+  const browser = await abrirNavegador();
   const summary = [];
   for (const p of pages) {
     for (const c of configs) {
       const ctx = await browser.newContext({ viewport: c.vp, colorScheme: c.scheme, isMobile: !!c.mobile, hasTouch: !!c.mobile });
       const page = await ctx.newPage();
       const errors = [];
+      const pageErrors = [];
       page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
-      page.on('pageerror', e => errors.push(String(e)));
+      page.on('pageerror', e => pageErrors.push(String(e)));
       page.on('requestfailed', r => errors.push('falhou: ' + r.url()));
-      await page.goto(SITE + '/' + p, { waitUntil: 'load', timeout: 90000 });
+      const response = await page.goto(SITE + '/' + p, { waitUntil: 'load', timeout: 90000 });
+      if (!response?.ok()) throw new Error(`${p}: status HTTP ${response?.status() ?? 'indisponível'}`);
       await page.waitForTimeout(400);
       const d = await page.evaluate((mobile) => {
         // rgb()/rgba() e color(srgb r g b / a), que é como o navegador devolve as cores feitas com color-mix (tokens.css)
@@ -75,15 +77,25 @@ const configs = [
           theme: getComputedStyle(document.body).backgroundColor };
       }, !!c.mobile);
       await page.screenshot({ path: path.join(OUT, `${p.replace(/[\/.]/g, '_')}__${c.name}.png`) });
-      summary.push({ page: p, cfg: c.name, ...d, errors });
+      summary.push({ page: p, cfg: c.name, ...d, errors: [...errors, ...pageErrors], pageErrors });
       await ctx.close();
     }
   }
   await browser.close();
   fs.writeFileSync(path.join(OUT, 'qa.json'), JSON.stringify(summary, null, 2));
+  const regressions = summary.filter(s => s.overflow > 0 || s.broken.length || s.pageErrors.length);
   for (const s of summary) {
     const f = Object.entries(s.fails).map(([k, v]) => `${k} ${v.r}:1 "${v.t}"`);
     const ban = Object.entries(s.banners).map(([k, v]) => `${k}=${v.join('/')}`).join(' ');
     console.log(`${s.page.padEnd(26)} ${s.cfg.padEnd(15)} contraste:${f.length ? ' ' + f.join(' | ') : ' ok'} | overflow ${s.overflow} | alvos<24 ${s.small} | saltos ${s.skips} | quebradas ${s.broken.length} | erros ${s.errors.length} | landmarks ${s.landmarks.join(',')} | banners ${ban || '-'}`);
   }
+  for (const s of regressions) {
+    const issues = [
+      s.overflow > 0 && `rolagem horizontal de ${s.overflow}px`,
+      ...s.broken.map(src => `imagem quebrada: ${src}`),
+      ...s.pageErrors,
+    ].filter(Boolean);
+    console.error(`${s.page} (${s.cfg}): ${issues.join(' | ')}`);
+  }
+  if (regressions.length) process.exitCode = 1;
 })().catch(e => { console.error(e); process.exit(1); });

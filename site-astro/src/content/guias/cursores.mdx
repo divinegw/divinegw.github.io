@@ -1,24 +1,35 @@
 ---
 title: 'Divine Prisma'
-description: 'Nós fizemos os cursores prismáticos do Guild Wars 2: 21 desenhos, 7 cores e 5 tamanhos, com instalador para o Nexus.'
+description: 'O Divine Prisma reúne sete edições de cursores que a DIVINE criou para Guild Wars 2 no Windows. Cada edição tem 20 desenhos em oito cores e cinco tamanhos. Veja qual pacote baixar, como trocar os cursores e como voltar aos originais.'
+taxonomia:
+  jogo: gw2
+  categoria: recursos
+  tipo: ferramenta
+  nivel: null
+  revisadoEm: '2026-12-14'
 arte: ../../assets/guias/cursores/capa.jpg
 foco: '50% 50%'
 autor: 'Zyanore'
 ---
 ## O que é
 
-Fizemos um pack de cursores para você trocar o cursor do jogo. É da guilda para a comunidade.
-
 <Card icone="mouse-pointer-2">
 
 ### Cursores prismáticos
 
-Quer trocar o cursor do jogo por um com a cara da guilda? Os nossos seguem o estilo metálico do jogo e funcionam com o addon **Custom Cursors**, que roda dentro do **Nexus** (o programa que carrega addons no Guild Wars 2). Nós desenhamos tudo por código, então o desenho é original e o pack não usa arquivos de terceiros. Também há uma versão em `.cur` (formato de cursor do Windows) para o **YoloMouse** e outros programas.
+Quer trocar o cursor do jogo por um com a cara da guilda? O Divine Prisma é um conjunto de desenhos para o ponteiro do mouse. A edição Clássico foi desenhada por código. As outras seis usam imagens que servem de base para gerar as cores e os tamanhos. O kit para Nexus traz os desenhos em PNG, um formato de imagem. O outro pacote usa `.cur`, o formato de cursor do Windows.
 
-<Item icone="shapes">**21 desenhos**: seta, seta dupla, conversar, engrenagem, lupa, martelo, girar, alvo, mira, alvo de área, 4 mãos, 4 setas de redimensionar, reciclar perto/longe e reviver.</Item>
-<Item icone="palette">**7 cores**: roxo, ciano, dourado, prata, rosa, verde e vermelho. Todas têm versão normal e versão **com brilho** (borda branca, como o cursor de contraste do jogo).</Item>
-<Item icone="ruler">**5 tamanhos**: 32, 48, 64, 96 e 128 px, cada um com o ponto de clique (a ponta que acerta o alvo) no lugar certo.</Item>
-<Item icone="crosshair">**Inimigo** continua com a seta vermelha. **Aliado** usa a cor que você escolher, ou o verde do jogo, se preferir.</Item>
+<Item icone="mouse-pointer-2">**7 edições.** Clássico, Magia espectral, Bronze esmaltado, Orquídea, Celestial, Eclipse Celestial e Lótus Ancestral.</Item>
+<Item icone="shapes">**20 desenhos por edição.** Seta, conversar, engrenagem, lupa, martelo, girar, alvo, mira, alvo de área, quatro mãos, quatro setas de redimensionar, dois símbolos de reciclagem e reviver.</Item>
+<Item icone="palette">**8 cores.** Roxo, ciano, dourado, prata, pérola, rosa, verde e vermelho. Cada cor tem duas aparências, Normal e Contorno branco. Nos nomes dos arquivos, `-brilho` indica a versão com contorno branco.</Item>
+<Item icone="ruler">**5 tamanhos.** 32, 48, 64, 96 e 128 pixels (px). Cada desenho tem um ponto de clique, o local que o programa usa para registrar a seleção.</Item>
+<Item icone="crosshair">**Cores no instalador do Nexus.** Nos modos Off e Low de Cursor Contrast, a opção de contraste do jogo, a seta de inimigo fica vermelha. A de aliado pode acompanhar a cor escolhida ou ficar verde.</Item>
+
+**Se você nunca usou addons**, o kit para Nexus permite configurar vários cursores de uma vez. O Nexus é um gerenciador de addons, extensões que acrescentam funções ao jogo. Na biblioteca gratuita do Nexus, o Custom Cursors é a extensão que troca os cursores. Os dois precisam estar instalados para usar o kit, inclusive pelo método manual.
+
+**Se você já usa o YoloMouse**, o pacote `.cur` traz os desenhos para escolher um a um nesse programa, sem precisar do Nexus. O YoloMouse oferece um teste gratuito com limite de tempo. A versão completa é paga. Ainda não testamos o Divine Prisma dentro dele.
+
+Os dois pacotes da DIVINE são gratuitos. O uso de programas de terceiros fica por sua conta e risco. [Confira os cuidados antes de instalar](#seguranca).
 
 <div class="acoes-download">
 <Botao variante="primario" tamanho="lg" href="https://github.com/divinegw/divine-prisma/releases/latest/download/divine-prisma-kit.zip" icone="download">Baixar para o Nexus</Botao>
@@ -26,54 +37,59 @@ Quer trocar o cursor do jogo por um com a cara da guilda? Os nossos seguem o est
 <Botao tamanho="lg" href="https://github.com/divinegw/divine-prisma" externo icone="github">Ver no GitHub</Botao>
 </div>
 
-<Aviso tipo="dica" titulo="Antes se chamava gw2-facetado">Se você já tinha a versão antiga, é só rodar o instalador novo. Ele acha a pasta `gw2-facetado`, troca pela nova e corrige o `settings.json` sozinho.</Aviso>
+<Aviso tipo="dica" titulo="Antes se chamava gw2-facetado">Se você usava `gw2-facetado`, guarde uma cópia de `settings.json`, o arquivo de configuração do Custom Cursors. Com o jogo fechado, instale a edição Clássico pelo kit completo. O instalador atualiza as referências aos desenhos antigos que ainda existem na nova edição. A seta dupla saiu do pacote.</Aviso>
 
 </Card>
 
 ## Cores e desenhos
 
-Veja como cada cor fica antes de instalar: os 21 desenhos nos 5 tamanhos em pixels reais, normal e com brilho.
+<Card icone="palette" id="as-7-cores">
 
-<Card icone="palette">
+### As 8 cores
 
-### As 7 cores
+As abas mostram as oito cores da edição Clássico. Na parte de cima, compare os tamanhos da seta e da mão. Abaixo, veja os desenhos na versão Normal à esquerda e com Contorno branco à direita. Para ver as outras edições, clique nas setas do [repositório da DIVINE](https://github.com/divinegw/divine-prisma). A escolha que vale no jogo é feita durante a configuração.
 
-Escolha a cor nas abas. Cada prévia é a mesma que vai dentro do pack.
+**Prata ou Pérola?** Prata tem tons frios. Pérola varia conforme a edição. No Clássico, tem reflexos de marfim. Na Orquídea, as pétalas ficam rosadas. [Compare as duas cores nas sete edições](https://github.com/divinegw/divine-prisma/blob/v2.1.0/docs/previas/perola.png).
 
-<Abas rotulo="Cores dos cursores">
+<Abas id="abas-2" rotulo="Cores dos cursores">
 <Aba rotulo="Roxo">
 
-![Prévia dos cursores roxos: os 5 tamanhos e os 21 desenhos, normal e com brilho](../../assets/guias/cursores/previa-roxo.png)
+![Clássico em roxo. Seta e mão em cinco tamanhos e os 20 desenhos com e sem contorno branco.](../../assets/guias/cursores/previa-roxo.png)
 
 </Aba>
 <Aba rotulo="Ciano">
 
-![Prévia dos cursores ciano: os 5 tamanhos e os 21 desenhos, normal e com brilho](../../assets/guias/cursores/previa-ciano.png)
+![Clássico em ciano. Seta e mão em cinco tamanhos e os 20 desenhos com e sem contorno branco.](../../assets/guias/cursores/previa-ciano.png)
 
 </Aba>
 <Aba rotulo="Dourado">
 
-![Prévia dos cursores dourados: os 5 tamanhos e os 21 desenhos, normal e com brilho](../../assets/guias/cursores/previa-dourado.png)
+![Clássico em dourado. Seta e mão em cinco tamanhos e os 20 desenhos com e sem contorno branco.](../../assets/guias/cursores/previa-dourado.png)
 
 </Aba>
 <Aba rotulo="Prata">
 
-![Prévia dos cursores prata: os 5 tamanhos e os 21 desenhos, normal e com brilho](../../assets/guias/cursores/previa-prata.png)
+![Clássico em prata. Seta e mão em cinco tamanhos e os 20 desenhos com e sem contorno branco.](../../assets/guias/cursores/previa-prata.png)
 
 </Aba>
 <Aba rotulo="Rosa">
 
-![Prévia dos cursores rosa: os 5 tamanhos e os 21 desenhos, normal e com brilho](../../assets/guias/cursores/previa-rosa.png)
+![Clássico em rosa. Seta e mão em cinco tamanhos e os 20 desenhos com e sem contorno branco.](../../assets/guias/cursores/previa-rosa.png)
 
 </Aba>
 <Aba rotulo="Verde">
 
-![Prévia dos cursores verdes: os 5 tamanhos e os 21 desenhos, normal e com brilho](../../assets/guias/cursores/previa-verde.png)
+![Clássico em verde. Seta e mão em cinco tamanhos e os 20 desenhos com e sem contorno branco.](../../assets/guias/cursores/previa-verde.png)
 
 </Aba>
 <Aba rotulo="Vermelho">
 
-![Prévia dos cursores vermelhos: os 5 tamanhos e os 21 desenhos, normal e com brilho](../../assets/guias/cursores/previa-vermelho.png)
+![Clássico em vermelho. Seta e mão em cinco tamanhos e os 20 desenhos com e sem contorno branco.](../../assets/guias/cursores/previa-vermelho.png)
+
+</Aba>
+<Aba rotulo="Pérola">
+
+![Clássico em pérola. Seta e mão em cinco tamanhos e os 20 desenhos com e sem contorno branco.](../../assets/guias/cursores/previa-perola.png)
 
 </Aba>
 </Abas>
@@ -84,55 +100,57 @@ Escolha a cor nas abas. Cada prévia é a mesma que vai dentro do pack.
 
 ### Quais cursores mudam
 
-Você pode usar o **Contraste do cursor** do jogo (Opções → Geral → Acessibilidade) em três modos: Desligar, Baixo e Alto. Cada modo usa cursores diferentes, e o instalador troca os três. Assim o cursor tem o mesmo tamanho na tela em qualquer um. No modo Alto, por enquanto, só a seta padrão é trocada.
+Em Options → General Options, procure Cursor Contrast. Para realçar a seta sem instalar nada, Low acrescenta um contorno e High também mostra um círculo. Off desliga o contraste do jogo.
 
-<Item icone="mouse-pointer-2">**Seta padrão** e seta sobre link do chat: na cor que você escolheu.</Item>
-<Item icone="swords">**Inimigo**: seta vermelha. **Aliado**: na sua cor ou em verde, como no jogo (opção da janela).</Item>
+No kit para Nexus, a aparência escolhida vale para os cursores reconhecidos. O instalador configura 26 identificadores em Off, 22 em Low e apenas um em High, o da seta padrão. Cada identificador corresponde a uma imagem que o addon reconhece no jogo. Um mesmo desenho pode servir para várias delas. Para trocar também os cursores de interação, experimente Off ou Low.
+
+<Item icone="mouse-pointer-2">**Seta padrão.** Usa a cor escolhida. Em Off, o mapa também identifica a seta sobre um link do chat.</Item>
+<Item icone="swords">**Inimigo e aliado.** Em Off e Low, a seta de inimigo fica vermelha. Para deixar verde a seta sobre um personagem aliado do jogo, marque **Manter a seta de aliado verde**. Sem essa opção, ela acompanha a sua cor.</Item>
 <Item icone="message-circle">**Conversar** (fala), **interagir** (engrenagem) e **reviver**.</Item>
-<Item icone="hand">**Pegar, agarrar e ajustar** (mãos aberta, fechada e de ajuste).</Item>
-<Item icone="crosshair">**Mira**, **inspecionar** (lupa) e **reciclar** perto e longe.</Item>
+<Item icone="hand">**Pegar e ajustar.** A mão aberta e a de ajuste aparecem no mapa de Off e Low. A mão fechada, usada para agarrar, só está identificada em Off.</Item>
+<Item icone="crosshair">**Mira, inspecionar e reciclar.** A lupa indica inspeção. Na reciclagem, as setas circulares verdes indicam que dá para reciclar o item e as vermelhas indicam que não dá.</Item>
 <Item icone="move-diagonal">**Redimensionar** na horizontal, na vertical e nas duas diagonais.</Item>
 
-Os desenhos que o jogo não usa (seta dupla, martelo, girar, alvo, alvo de área, mão de apontar) também vão para a pasta do pack e podem ser escolhidos no menu do Custom Cursors, dentro do jogo. A lista com o número de cada cursor do jogo está no [mapa do instalador, no GitHub](https://github.com/divinegw/divine-prisma/blob/main/kit/_instalador/mapa.json).
+Martelo, girar, alvo, alvo de área e mão de apontar são extras. O instalador copia esses desenhos, mas você escolhe onde usá-los. Para trocar só um cursor, abra o Nexus com **Ctrl+O** e procure o Custom Cursors em **Options**. Selecione o cursor pela prévia ou pelo número (UID) do [mapa do instalador](https://github.com/divinegw/divine-prisma/blob/main/kit/_instalador/mapa.json).
+
+Em **Filepath**, clique no campo do caminho e escolha o PNG na pasta da edição. Para manter o tamanho do arquivo, use em **Size** o número no fim do nome. Se os campos aparecerem separados, use esse número em **Width** e **Height**. Abra `hotspots.json` da edição em um editor de texto e procure o nome do PNG. Os dois números de `hotspot` correspondem a **Hotspot X** e **Hotspot Y**, nessa ordem. **Enable hotspot preview** mostra onde o clique fica.
 
 </Card>
 
 ## Qual tamanho
 
-Na dúvida, comece pelo de 48 px. O tamanho certo para você depende da sua tela e da escala da interface do jogo.
-
 <Card icone="ruler">
 
 ### Tamanhos
 
-<Tabela legenda="Tamanhos dos cursores e para quem servem">
+<Tabela id="tabela-11" legenda="Tamanhos dos cursores e para quem servem">
 
 | Tamanho | Para quem |
 |---|---|
 | 32 px | O menor: para quem quer um cursor discreto. |
-| 48 px | O padrão. Comece por ele. |
+| 48 px | Tamanho inicial do instalador. É um bom ponto de partida. |
 | 64 px | Telas grandes ou interface do jogo ampliada. |
 | 96 px | Para quem quer o cursor bem grande. |
 | 128 px | O maior. |
 
 </Tabela>
 
-<Aviso tipo="dica">A janela do instalador mostra a prévia em tamanho real. Para trocar de tamanho ou de cor depois, é só instalar de novo.</Aviso>
+<Aviso tipo="dica">Na janela do kit para Nexus, compare a seta em 48 e 64 px nos fundos claro e escuro. Se perder a seta em cenas escuras, experimente Contorno branco. Para mudar a seleção depois, feche o jogo e abra `Instalar.bat` outra vez.</Aviso>
 
 </Card>
 
 ## Instalação no Nexus
 
-Você escolhe a cor e o tamanho numa janela, e o instalador faz backup do `settings.json` antes de trocar os cursores.
-
 <Card icone="list-checks">
 
 ### Antes de instalar
 
+O Nexus e o Custom Cursors já estão instalados e ativos? Feche o jogo e siga para [Com o instalador](#com-o-instalador). Se é a primeira instalação, localize a [pasta do jogo](#onde-fica-a-pasta-do-jogo). É a que contém `Gw2-64.exe`.
+
 <ol class="steps">
-<li>Instale o [Raidcore Nexus](https://raidcore.gg/gw2/nexus).</li>
-<li>Na biblioteca de addons do Nexus (no jogo, `Ctrl+O` → Addons → Library), instale o **Custom Cursors** (jordanrye).</li>
-<li>Feche o jogo.</li>
+<li>Com o jogo fechado, use **Download Nexus** na página do [Raidcore Nexus](https://raidcore.gg/gw2/nexus). Abra `NexusInstaller.exe`. Se o programa não encontrar o jogo, selecione `Gw2-64.exe`. Confira as modificações detectadas antes de clicar em **Install Nexus**.</li>
+<li>Abra Guild Wars 2. Na primeira vez, o Nexus exibe a licença. Se concordar com os termos, aceite para continuar. O ícone do Nexus aparece no canto superior esquerdo.</li>
+<li>Clique no ícone ou pressione **Ctrl+O**. Em **Addons → Library**, procure **Custom Cursors**, de jordanrye, e clique em **Install**. Confira se a extensão está ativa e feche o jogo.</li>
 </ol>
 
 </Card>
@@ -142,42 +160,53 @@ Você escolhe a cor e o tamanho numa janela, e o instalador faz backup do `setti
 ### Com o instalador
 
 <ol class="steps">
-<li>Baixe o [divine-prisma-kit.zip](https://github.com/divinegw/divine-prisma/releases/latest/download/divine-prisma-kit.zip) e extraia o ZIP inteiro (botão direito → Extrair tudo).</li>
-<li>Dê dois cliques em `Instalar.bat`. Ele abre a janela do instalador.</li>
-<li>Confira a pasta do jogo (a janela acha sozinha na maioria dos PCs), escolha a cor e o tamanho e clique em **Instalar**.</li>
+<li>Baixe [divine-prisma-kit.zip](https://github.com/divinegw/divine-prisma/releases/latest/download/divine-prisma-kit.zip). No Windows, clique com o botão direito no ZIP e escolha **Extrair tudo**. Use uma pasta nova.</li>
+<li>Na pasta extraída `divine-prisma-kit`, abra `Instalar.bat` com dois cliques. A pasta `_arquivos` precisa ficar ao lado dele.</li>
+<li>Confira o caminho do jogo. Se estiver vazio ou apontar para outra instalação, clique em **Procurar…** e selecione a pasta que contém `Gw2-64.exe`.</li>
+<li>Escolha **Edição**, **Cor**, **Aparência** e **Tamanho**. Se preferir a seta verde sobre aliados, marque **Manter a seta de aliado verde**.</li>
+<li>Clique em **Instalar cursores**. Quando aparecer “Cursores instalados. Você já pode abrir o jogo.”, abra Guild Wars 2 e confira a seta. Com Cursor Contrast em Off ou Low, passe o mouse sobre um personagem com quem possa conversar e confira também o símbolo de fala.</li>
 </ol>
 
-<Aviso tipo="atencao">Abra o `Instalar.bat` da pasta principal do ZIP. Os arquivos `.ps1` de dentro de `_arquivos` são peças do instalador e não abrem com dois cliques.</Aviso>
+<Aviso tipo="atencao">Abra `Instalar.bat` na pasta extraída. Os arquivos `.ps1` em `_arquivos\instalador` são scripts, instruções que o Windows PowerShell executa para o instalador.</Aviso>
 
 #### O que o instalador faz
 
-<Item icone="search">Acha a pasta do jogo e diz se encontrou o Nexus e o Custom Cursors, e se o jogo está aberto.</Item>
-<Item icone="save">Faz backup do `settings.json` (`settings.json.backup-divine-prisma-<data>`), ou cria um, se o addon ainda não tiver.</Item>
-<Item icone="folder">Copia o pack para `addons\CustomCursors\cursors\divine-prisma`.</Item>
-<Item icone="mouse-pointer-2">Troca só os cursores do jogo que ele conhece, sem mexer nos outros cursores nem nas opções do addon.</Item>
+<Item icone="search">**Verificação.** A janela procura a pasta do jogo, indica se encontrou sinais do Nexus e do Custom Cursors e avisa se o jogo está aberto.</Item>
+<Item icone="save">**Cópia de segurança.** Em `addons\CustomCursors`, o instalador salva uma cópia do `settings.json` existente com o nome `settings.json.backup-divine-prisma-<data>`. Se ainda não houver configuração, cria o `settings.json`.</Item>
+<Item icone="folder">**Arquivos.** A edição escolhida fica em `addons\CustomCursors\cursors`. A pasta do Clássico se chama `divine-prisma`. As outras têm o nome da edição no fim, como `divine-prisma-orquidea`.</Item>
+<Item icone="mouse-pointer-2">**Configuração.** A instalação atualiza os 49 identificadores do mapa e preserva as outras preferências do addon. Se você personalizou um desses 49 cursores, a nova escolha substitui a anterior.</Item>
 
 #### Trocar ou desinstalar
 
-Para trocar de cor ou de tamanho, abra o `Instalar.bat` de novo. Para desfazer, clique em **Desinstalar** na mesma janela (ou use o `Desinstalar.bat`): os cursores do pack voltam ao padrão do jogo, e você escolhe se a pasta do pack fica ou é apagada.
+**Trocar.** Com o jogo fechado, abra `Instalar.bat`, confira a seleção, escolha a nova edição, cor, aparência ou tamanho e clique em **Instalar cursores**. Aguarde a confirmação antes de abrir o jogo.
 
-<Aviso tipo="dica" titulo="Dica para achar o jogo">Extraia o ZIP dentro da própria pasta do jogo: o instalador a encontra direto.</Aviso>
+**Atualizar.** Para passar à versão 2.1.0, você pode manter a instalação anterior. Baixe outra vez o kit pelo link deste guia e extraia o ZIP inteiro em uma pasta nova. Com o jogo fechado, abra o `Instalar.bat` novo e confira a edição. Para experimentar a nova cor, escolha **Cor → Pérola** e clique em **Instalar cursores**. Aguarde a confirmação antes de abrir o jogo. Guarde a cópia de segurança anterior à mudança até conferir o resultado no jogo.
+
+**Voltar aos cursores do jogo.** Feche o jogo, abra `Instalar.bat` do kit completo, confira a pasta do jogo e clique em **Desinstalar…**. Em **Restaurar os cursores do jogo?**, escolha **Manter arquivos** para desfazer as trocas sem apagar as pastas. O Nexus e o Custom Cursors continuam instalados.
+
+**Remover os arquivos.** Antes de escolher **Apagar arquivos**, guarde em outro lugar o que quiser manter. Essa opção pode apagar as pastas de várias edições e a antiga `gw2-facetado`. O `Desinstalar.bat` usa o terminal e já solicita a exclusão das pastas ao confirmar. Para decidir se quer guardar os arquivos, use a janela.
+
+**Recuperar sua configuração anterior.** Com o jogo fechado, abra `addons\CustomCursors` e guarde o `settings.json` atual em outra pasta. Faça uma cópia do backup de antes da troca e coloque essa cópia em `addons\CustomCursors` com o nome `settings.json`. Os desenhos usados pela configuração precisam continuar nos caminhos antigos. Abra o jogo e confira suas escolhas.
 
 </Card>
 
 ## Manual e YoloMouse
 
-Prefere copiar os arquivos você mesmo? Aqui está o jeito sem script, e também o pack `.cur` para outros programas.
-
 <Card icone="hand">
 
 ### Instalação manual (sem script)
 
-<ol class="steps">
-<li>Copie `_arquivos\divine-prisma` para `<pasta do jogo>\addons\CustomCursors\cursors\`.</li>
-<li>Copie `_arquivos\manual (sem script)\<Cor>\<tamanho> px\settings.json` para `<pasta do jogo>\addons\CustomCursors\`.</li>
-</ol>
+Este método usa o mesmo kit para Nexus com o Custom Cursors ativo. Ele dispensa os scripts do Divine Prisma. Com o jogo fechado, extraia `divine-prisma-kit.zip` em uma pasta nova. Se já existir `addons\CustomCursors\settings.json` na pasta do jogo, guarde uma cópia fora dela antes de começar.
 
 <Aviso tipo="importante">O passo 2 substitui o `settings.json` inteiro. Se você já tinha cursores configurados no addon, guarde o seu antes.</Aviso>
+
+<ol class="steps">
+<li>Em `_arquivos`, copie a pasta da edição para `addons\CustomCursors\cursors` dentro da pasta do jogo. Crie a pasta `cursors` se ela ainda não existir. Nas configurações prontas, a seta de aliado segue a cor escolhida. Para Clássico, copie `divine-prisma`. Para Orquídea, copie `divine-prisma-orquidea`.</li>
+<li>Em `_arquivos\manual (sem script)`, abra a mesma edição, depois a aparência, a cor e o tamanho. Por exemplo, `Clássico\Normal\Pérola\48 px`. Copie o `settings.json` dessa pasta para `addons\CustomCursors`.</li>
+<li>Abra o jogo e confira a seta. Para trocar a seleção ou atualizar, feche o jogo e repita os dois passos com os arquivos escolhidos. Para desfazer, restaure a cópia anterior com o jogo fechado.</li>
+</ol>
+
+Se antes não havia `settings.json` e você só fez essa instalação manual, feche o jogo e mova o arquivo que copiou no passo 2 para uma pasta de segurança. Isso também retira os ajustes feitos nele depois da instalação. Para remover os desenhos, retire apenas a pasta copiada no passo 1 depois de verificar se nenhum outro ajuste depende dela.
 
 </Card>
 
@@ -185,11 +214,13 @@ Prefere copiar os arquivos você mesmo? Aqui está o jeito sem script, e também
 
 ### YoloMouse (.cur)
 
-Baixe o [divine-prisma-cur.zip](https://github.com/divinegw/divine-prisma/releases/latest/download/divine-prisma-cur.zip). Cada cor tem uma pasta por tamanho (os 42 cursores, normal e com brilho) e a pasta `todos os tamanhos`, com cada `.cur` nos 5 tamanhos. Cada `.cur` já traz o ponto de clique certo.
-
-Não há instalador, porque no YoloMouse você escolhe cada cursor dentro do jogo. Copie a pasta do tamanho que quiser (por exemplo, `Verde\48 px`) para a pasta de cursores do YoloMouse. No jogo, aperte **Ctrl+Alt+C** sobre cada cursor que quiser trocar e escolha o desenho.
-
 <Aviso tipo="atencao">Nós verificamos os arquivos `.cur` com a API do Windows, mas ainda não testamos o pack dentro do YoloMouse.</Aviso>
+
+O [YoloMouse](https://dragonrisegames.com/yolomouse/download) é um programa separado para Windows 10 e 11. A versão gratuita tem limite de tempo. Se você já o usa, baixe [divine-prisma-cur.zip](https://github.com/divinegw/divine-prisma/releases/latest/download/divine-prisma-cur.zip) e escolha **Extrair tudo**. Esse ZIP contém os cursores das sete edições. O programa é instalado à parte.
+
+Em `divine-prisma-cur`, escolha a edição, a cor e o tamanho, por exemplo, `Celestial\Pérola\48 px`. A pasta tem 40 arquivos, um Normal e outro com Contorno branco (`-brilho`) para cada um dos 20 desenhos. Em `todos os tamanhos`, cada um dos 40 arquivos reúne as cinco resoluções.
+
+O atalho **Ctrl+Alt+C** abre o YoloMouse. A aba **Manual** permite atribuir cursores individuais. Ainda não confirmamos como importar, trocar e remover os desenhos do Divine Prisma nessa versão. Consulte a [ajuda da Dragonrise Games](https://dragonrisegames.com/yolomouse/help).
 
 </Card>
 
@@ -197,51 +228,58 @@ Não há instalador, porque no YoloMouse você escolhe cada cursor dentro do jog
 
 ### Onde fica a pasta do jogo
 
-Você vai precisar da pasta do jogo (a que tem o `Gw2-64.exe`), porque o Custom Cursors fica dentro dela. Ela muda de PC para PC.
+Para instalar o Nexus ou configurar o Custom Cursors, procure a pasta que contém `Gw2-64.exe`. O caminho depende de onde você instalou Guild Wars 2.
 
-<Tabela legenda="Onde costuma ficar a pasta do Guild Wars 2">
+<Tabela id="tabela-12" legenda="Onde costuma ficar a pasta do Guild Wars 2">
 
 | Instalação | Pasta do jogo (exemplo) |
 |---|---|
 | Instalador da ArenaNet | `C:\Program Files\Guild Wars 2` |
 | Steam | `...\steamapps\common\Guild Wars 2` |
-| Pasta escolhida por você | por exemplo, `D:\Jogos\Guild Wars 2` |
+| Pasta escolhida por você | `D:\Jogos\Guild Wars 2` |
 
 </Tabela>
 
-Não sabe onde está? Clique com o botão direito no atalho do Guild Wars 2 e escolha **Abrir local do arquivo**. Na Steam: botão direito no jogo → **Gerenciar** → **Procurar arquivos locais**.
+No atalho do executável, clique com o botão direito e escolha **Abrir local do arquivo**. Na Steam, clique com o botão direito em Guild Wars 2 e escolha **Gerenciar → Procurar arquivos locais** (**Manage → Browse local files**). Confira se `Gw2-64.exe` está nessa pasta.
 
 </Card>
 
 ## É seguro?
 
-Antes de baixar, veja o que o pack faz no seu PC e o que não faz.
-
 <Card icone="shield-check">
 
 ### Segurança
 
-<Item icone="file-code">Não tem nenhum `.exe`. Os `.bat` chamam os scripts PowerShell de `_arquivos\instalador`: texto puro, dá para ler antes de rodar.</Item>
-<Item icone="wifi-off">Os scripts não usam a internet, não pedem administrador e só mexem em `addons\CustomCursors\settings.json` (com backup) e na pasta do pack (`addons\CustomCursors\cursors\divine-prisma`).</Item>
-<Item icone="terminal">O `.bat` usa `-ExecutionPolicy Bypass` porque o Windows bloqueia scripts baixados da internet. A opção vale só para esse script, só nessa vez.</Item>
-<Item icone="fingerprint">Para conferir se o download veio inteiro e sem alteração, compare o resultado deste comando com o `SHA256.txt` da release (a página de download no GitHub): `certutil -hashfile divine-prisma-kit.zip SHA256`.</Item>
+<Item icone="fingerprint">**Antes de abrir o kit**, confira se o ZIP corresponde ao publicado pela DIVINE. Na pasta que contém o ZIP, abra o PowerShell e execute `Get-FileHash .\divine-prisma-kit.zip -Algorithm SHA256`. Compare o código da coluna **Hash** com o da linha de mesmo nome no [SHA256.txt](https://github.com/divinegw/divine-prisma/releases/latest/download/SHA256.txt) da mesma versão. Para o outro pacote, troque o nome no comando por `divine-prisma-cur.zip`. Se os códigos não coincidirem, não abra o arquivo. Baixe o ZIP e a lista da mesma versão no GitHub e confira novamente.</Item>
+<Item icone="file-code">**Arquivos do kit.** O ZIP do Divine Prisma não contém `.exe`. Os arquivos `.bat` iniciam scripts do Windows PowerShell. Você pode ler os scripts e o código da janela em `_arquivos\instalador` antes de abrir o kit.</Item>
+<Item icone="wifi-off">**Permissões.** O instalador do Divine Prisma funciona localmente. Ele testa se pode gravar na pasta `addons`, salva a configuração e as cópias de segurança em `addons\CustomCursors` e copia os desenhos para a pasta da edição. Se o Windows bloquear a gravação, o instalador pode sugerir **Executar como administrador**. Antes de conceder essa permissão, confira a origem do ZIP e a pasta escolhida. Se tiver dúvida, cancele.</Item>
+<Item icone="terminal">**PowerShell.** Os arquivos `.bat` usam `-ExecutionPolicy Bypass` para solicitar a execução dos scripts sem os bloqueios dessa política na sessão que abrem. Isso não altera a configuração permanente do computador. Se preferir, use a [instalação manual](#instalacao-manual-sem-script).</Item>
 
-<Aviso tipo="importante">Addons são de terceiros. A ArenaNet não revisa nem aprova nenhum, e cada jogador usa por sua conta. Este pack só troca a aparência do cursor. Regras da ArenaNet: [Policy: Third-Party Programs](https://help.guildwars2.com/hc/en-us/articles/360013625034-Policy-Third-Party-Programs).</Aviso>
+<Aviso tipo="importante">A função do Divine Prisma é mudar a aparência dos cursores. O Nexus, o Custom Cursors e o YoloMouse são ferramentas de terceiros. O uso fica por sua conta e risco. A ArenaNet proíbe programas que deem vantagem indevida e pode tomar medidas sobre a conta. Consulte a [Policy: Third-Party Programs](https://help.guildwars2.com/hc/en-us/articles/360013625034-Policy-Third-Party-Programs).</Aviso>
 
-<Aviso tipo="atencao" titulo="Se algum cursor não mudar">Se algum cursor não mudar, ou mudar para o desenho errado, abra uma [issue no GitHub](https://github.com/divinegw/divine-prisma/issues) dizendo qual cursor foi e em que modo de Contraste do cursor você estava.</Aviso>
+<Aviso tipo="atencao" titulo="Se algum cursor não mudar">
+
+**Sem `Instalar.bat`.** Confira se baixou `divine-prisma-kit.zip`. O ZIP de cursores `.cur` e os arquivos **Source code** do GitHub não trazem o instalador pronto. Extraia o kit inteiro em uma pasta nova.
+
+**Custom Cursors não encontrado.** Confira a pasta do jogo e veja em **Ctrl+O → Addons** se o Custom Cursors está instalado e ativo. Feche o jogo antes de tentar de novo. Se a instalação falhar, abra **Ver detalhes**.
+
+**Só a seta mudou.** Confira **Cursor Contrast**. Em **High**, o kit só configura a seta padrão. Experimente **Low** ou **Off**. Se estava procurando o martelo ao reciclar, o desenho usado nessa ação é o das setas circulares.
+
+**Se o problema continuar**, abra um [relato no GitHub](https://github.com/divinegw/divine-prisma/issues). Informe qual programa usou, a edição, a cor, a aparência, o tamanho, o modo de contraste, a ação que tentou fazer e a mensagem exibida. Oculte seu nome e outros dados pessoais nos caminhos de arquivos e nas capturas.
+
+</Aviso>
 
 </Card>
 
 ## Créditos e licença
 
-Veja quem fez o pack e o que você pode e não pode fazer com ele.
-
 <Card icone="scale">
 
 ### Licença
 
-<Item icone="image">**Desenhos** (PNG, `.cur` e as prévias): [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br). Pode usar, modificar e redistribuir, desde que dê crédito e não venda.</Item>
-<Item icone="code">**Scripts** (`scripts/` e `kit/_instalador/`): MIT.</Item>
+<Item icone="image">**Desenhos.** Os cursores em PNG e `.cur` e a prévia do Clássico indicada na licença usam [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.pt-br). Você pode compartilhar e adaptar esse material para fins não comerciais. Ao compartilhar, dê crédito a [Divine Prisma](https://github.com/divinegw/divine-prisma), inclua o link da licença e indique se fez alterações.</Item>
+<Item icone="code">**Scripts.** Os scripts de `scripts/` e `kit/_instalador/` usam a licença MIT. Ao redistribuir cópias ou partes substanciais do código, mantenha os avisos de direitos autorais e de permissão.</Item>
+<Item icone="file-code">**Fonte do instalador.** Mona Sans, de The Mona Sans Project Authors, usa a SIL Open Font License 1.1. O texto acompanha o kit em `_arquivos\instalador\fonts\OFL.txt`.</Item>
 
 Não é afiliado à ArenaNet, à NCSOFT nem ao autor do Custom Cursors. Guild Wars 2 é marca da ArenaNet/NCSOFT. O código e o texto completo da licença estão no [repositório do GitHub](https://github.com/divinegw/divine-prisma).
 

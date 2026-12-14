@@ -5,15 +5,15 @@
 // Mouse: abre ao passar por cima e o balão aceita o ponteiro (dá para ler e selecionar).
 // Teclado: abre no foco; Esc fecha. Toque: toca para abrir e fixar, toca de novo (ou fora) para fechar.
 // Leitor de tela: o botão anuncia o termo e lê a definição como descrição (aria-describedby).
-// Sem JavaScript, abre no hover e no foco do mesmo jeito (só CSS). No PDF, sai só o texto.
+// Sem JavaScript, abre no hover e no foco do mesmo jeito (só CSS).
 //   estado: só na vitrine (hover, foco, aberto), para mostrar o balão parado
-interface Props { def: string; nome?: string; estado?: 'hover' | 'foco' | 'aberto' }
+interface Props { def: string; nome?: string; estado?: 'hover' | 'foco' | 'aberto'; id?: string }
 const { def, estado } = Astro.props;
 const texto = (await Astro.slots.render('default')).replace(/<[^>]+>/g, '').trim();
 const nome = Astro.props.nome ?? texto;
 const g = globalThis as { __termo?: number };
 g.__termo = (g.__termo ?? 0) + 1;
-const id = `termo-${g.__termo}`;
+const id = Astro.props.id ?? `termo-${g.__termo}`;
 ---
 <span class:list={['termo', { 'is-hover': estado === 'hover', 'is-mostra': estado === 'foco', 'is-aberto': estado === 'aberto' }]} data-termo><button type="button" class:list={['termo-gatilho', { 'is-foco': estado === 'foco' }]} aria-describedby={id}><slot /></button><span class="termo-balao" role="tooltip" id={id}><b class="termo-nome">{nome}</b> {def}</span></span>
 

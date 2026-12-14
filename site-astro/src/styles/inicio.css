@@ -126,22 +126,3 @@
   .slide::after{background:linear-gradient(to top, color-mix(in srgb, var(--ink-1000) 88%, transparent) 0%, color-mix(in srgb, var(--ink-1000) 60%, transparent) 50%, color-mix(in srgb, var(--ink-1000) 15%, transparent) 100%);}
   .carrossel-ponto{width:var(--space-8);}
 }
-
-/* ---------- IMPRESSÃO (raro: a página inicial e a 404 não têm PDF, mas imprimem limpas) ---------- */
-@media print{
-  .hero-home{ break-after:auto; page-break-after:auto; }
-  .hero-home .hero-bg{ height:60mm; }
-  .carrossel{ display:none !important; }
-  .busca, .guide .actions, .hero-404-inner .hero-acao{ display:none !important; }
-  .hub{ padding:8mm 0 0; }
-  .hub > section + section{ margin-top:8mm; }
-  .hub .block-sub{ margin-bottom:4mm; }
-  .trilha, .grid{ grid-template-columns:repeat(2,minmax(0,1fr)); gap:4mm; }
-  .trilha-passo{ padding-left:0; gap:2mm; }
-  .trilha-no{ position:static; }
-  .trilha-passo::before{ display:none; }
-  .guide{ box-shadow:none; break-inside:avoid; page-break-inside:avoid; }
-  .guide .art h3{ font-size:20pt; padding:10mm 4mm 3mm; }
-  .guide .body{ padding:4mm; gap:2mm; }
-  .guide p{ font-size:9.5pt; }
-}

@@ -1,22 +1,20 @@
 // Stress do bloco "Abertos agora": responde às chamadas REST do Firestore com os fixtures de abertos.mjs
 // (nada é gravado no banco) e tira fotos no computador (1280) e no celular (390).
 // Uso, com o dev server no ar:  node testes/stress/rodar.mjs [url] [pasta-das-fotos]
-// Usa o playwright-core do site-astro e o Edge (Windows) ou Chrome.
+// Usa o mesmo navegador das verificações do Astro.
 import path from 'node:path';
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import abrirNavegador from '../../../site-astro/scripts/navegador.cjs';
 import { AGORA, PIOR, UM, VAZIO, MUITOS, INSCRITOS } from './abertos.mjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
-const require = createRequire(path.join(aqui, '../../../site-astro/package.json'));
-const { chromium } = require('playwright-core');
 const URL = process.argv[2] || 'http://localhost:3010/sorteio';
 const FOTOS = process.argv[3] || path.join(aqui, 'fotos');
 fs.mkdirSync(FOTOS, { recursive: true });
 
 const CASOS = { pior: PIOR, um: UM, vazio: VAZIO, muitos: MUITOS, lento: UM, falha: null };
-const b = await chromium.launch({ channel: process.platform === 'win32' ? 'msedge' : 'chrome', headless: true });
+const b = await abrirNavegador();
 const relato = [];
 for (const [nome, docs] of Object.entries(CASOS)) {
   for (const [tela, w, h] of [['computador', 1280, 900], ['celular', 390, 844]]) {

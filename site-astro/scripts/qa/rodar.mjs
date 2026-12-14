@@ -1,9 +1,11 @@
 // Testes automáticos do site gerado (dist/): confere o contrato de URLs e âncoras, sobe um servidor local e roda
 //   contrato.mjs  nenhuma URL ou âncora do contrato.json some (links do Discord)
-//   qa_audit.cjs  contraste, rolagem horizontal, alvos de toque, títulos, imagens, erros, banners (6 páginas × 4 combinações)
+//   qa_audit.cjs  contraste, rolagem horizontal, alvos de toque, títulos, imagens, erros, banners
+//   qa_inicio_busca.cjs  navegação, busca e recuperação de links na home e na página 404
+//   qa_institucional.cjs  aviso, Galeria, download e SEO do site combinado
+//   qa_fractals.cjs  chegada por âncora, mídia, controles do guia e alerta de JavaScript
 //   qa_toc.cjs    clique em cada item do "Neste guia", fim da página e volta ao topo
-//   qa_pdf.cjs    páginas em branco nos PDFs (precisa de npm run pdf antes)
-// Uso: npm run build && npm run pdf && npm run qa
+// Uso: gere as duas builds e junte as rotas antes de rodar npm run qa (ver AGENTS.md).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,11 +15,14 @@ import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(HERE, '..', '..', 'dist');
 const TIPOS = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.webp': 'image/webp', '.png': 'image/png',
-  '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.pdf': 'application/pdf' };
+  '.jpg': 'image/jpeg', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.json': 'application/json', '.xml': 'application/xml; charset=utf-8', '.txt': 'text/plain; charset=utf-8' };
 const srv = http.createServer((req, res) => {
   let f = path.join(DIST, decodeURIComponent(new URL(req.url, 'http://x').pathname));
   if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, 'index.html');
-  if (!f.startsWith(DIST) || !fs.existsSync(f)) { res.writeHead(404).end(); return; }
+  if (!f.startsWith(DIST + path.sep) || !fs.existsSync(f)) {
+    res.writeHead(404, { 'Content-Type': TIPOS['.html'] }).end(fs.readFileSync(path.join(DIST, '404.html')));
+    return;
+  }
   res.writeHead(200, { 'Content-Type': TIPOS[path.extname(f)] || 'application/octet-stream' }).end(fs.readFileSync(f));
 });
 await new Promise((r) => srv.listen(0, '127.0.0.1', r));
@@ -28,44 +33,18 @@ let falhou = false;
 console.log('\n== contrato.mjs');
 {
   const r = spawnSync(process.execPath, [path.join(HERE, 'contrato.mjs')], { stdio: 'inherit' });
-  if (r.status) falhou = true;
+  if (r.status !== 0) falhou = true;
 }
 const roda = (script, arg) => new Promise((ok) => {
   console.log(`\n== ${script}`);
-  spawn(process.execPath, [path.join(HERE, script), arg], { stdio: 'inherit' }).on('exit', (code) => { if (code) falhou = true; ok(); });
+  const proc = spawn(process.execPath, [path.join(HERE, script), arg], { stdio: 'inherit' });
+  proc.once('error', (error) => { console.error(error); falhou = true; ok(); });
+  proc.once('exit', (code) => { if (code !== 0) falhou = true; ok(); });
 });
 await roda('qa_audit.cjs', url);
+await roda('qa_inicio_busca.cjs', url);
+await roda('qa_institucional.cjs', url);
+await roda('qa_fractals.cjs', url);
 await roda('qa_toc.cjs', url);
-// os PDFs de aviso (npm run pdf-aviso) têm uma página só e poucos KB: não há o que testar neles
-const pastaPdf = path.join(DIST, 'pdfs');
-const completos = fs.existsSync(pastaPdf) && fs.readdirSync(pastaPdf).some((f) => fs.statSync(path.join(pastaPdf, f)).size > 50_000);
-if (completos) await roda('qa_pdf.cjs', pastaPdf);
-else console.log('\n(sem PDFs completos em dist/pdfs: os guias só têm PDF com npm run pdf, sob demanda)');
-
-// Impressão A4 das páginas sem PDF publicado (início, 404, vitrine): imprime numa pasta temporária
-// (fora do dist/, para não publicar) e passa o mesmo qa_pdf.cjs (páginas em branco ou quase vazias).
-{
-  const { chromium } = await import('playwright-core');
-  const os = await import('node:os');
-  const pasta = path.join(os.tmpdir(), 'divine-qa', 'impressao');
-  fs.rmSync(pasta, { recursive: true, force: true });
-  fs.mkdirSync(pasta, { recursive: true });
-  const browser = await chromium.launch({ channel: process.env.PDF_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chrome') });
-  const page = await browser.newPage();
-  await page.emulateMedia({ colorScheme: 'light' });
-  for (const [nome, rota] of [['inicio', '/'], ['404', '/404.html'], ['novidades', '/novidades.html'], ['galeria', '/galeria.html'],['creditos', '/creditos.html'], ['design-system', '/design-system.html']]) {
-    await page.goto(url + rota, { waitUntil: 'networkidle' });
-    await page.evaluate(async () => {
-      const imgs = [...document.images].filter((i) => i.checkVisibility());
-      imgs.forEach((i) => (i.loading = 'eager'));
-      await Promise.all(imgs.map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
-      await document.fonts.ready;
-    });
-    await page.pdf({ path: path.join(pasta, `${nome}.pdf`), format: 'A4', printBackground: true, preferCSSPageSize: true });
-  }
-  await browser.close();
-  console.log(`\n(impressão das páginas sem PDF em ${pasta})`);
-  await roda('qa_pdf.cjs', pasta);
-}
 srv.close();
 process.exit(falhou ? 1 : 0);

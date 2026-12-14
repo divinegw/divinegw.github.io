@@ -101,7 +101,7 @@ O rehype-divine.mjs prepara cada "##" e cada "###" de card; o botão aparece soz
     {(e: string, l: string) => {
       const d = e === 'desativado';
       if (l === 'pri') return <Botao variante="primario" class={st(e)} desativado={d}>Abrir guia</Botao>;
-      if (l === 'sec') return <Botao icone="download" class={st(e)} desativado={d}>Baixar PDF</Botao>;
+      if (l === 'sec') return <Botao icone="download" class={st(e)} desativado={d}>Baixar wallpaper</Botao>;
       if (l === 'ico') return <Botao variante="icone" icone="moon" rotulo="Tema escuro" class={st(e)} desativado={d} />;
       if (l === 'sm') return <Botao tamanho="sm" icone="play" class={st(e)} desativado={d}>Vídeo</Botao>;
       return <Botao variante="primario" tamanho="lg" class={st(e)} desativado={d}>Abrir guia</Botao>;
@@ -239,7 +239,7 @@ O rehype-divine.mjs prepara cada "##" e cada "###" de card; o botão aparece soz
   </Estados>
   <h3 class="ds-h3">Uso</h3>
   <pre class="ds-codigo"><code>{uso.copiar}</code></pre>
-  <ul class="ds-regras"><li>O botão fica ao lado do título, não dentro: o leitor de tela lê "Agony", e não "Agony, copiar link".</li><li>Nome: "Copiar link da seção Agony". Ao copiar, uma região <code>aria-live</code> anuncia "Link copiado".</li><li>Sem JavaScript o botão não aparece (não teria como copiar); no PDF também não.</li></ul>
+  <ul class="ds-regras"><li>O botão fica ao lado do título, não dentro: o leitor de tela lê "Agony", e não "Agony, copiar link".</li><li>Nome: "Copiar link da seção Agony". Ao copiar, uma região <code>aria-live</code> anuncia "Link copiado".</li><li>Sem JavaScript o botão não aparece (não teria como copiar).</li></ul>
 </section>
 
 <!-- 19 TERMO -->
@@ -258,7 +258,7 @@ O rehype-divine.mjs prepara cada "##" e cada "###" de card; o botão aparece soz
     <li>Mouse: abre ao passar; dá para levar o ponteiro até o balão sem ele fechar. Esc fecha (WCAG 1.4.13).</li>
     <li>Teclado: abre no foco. Toque: um toque abre e fixa, outro toque (ou fora) fecha.</li>
     <li>Leitor de tela: o botão diz o termo e lê a definição como descrição (<code>aria-describedby</code>).</li>
-    <li>O balão não sai da tela: desloca para o lado e vira para baixo perto do topo. No PDF sai só o texto.</li>
+    <li>O balão não sai da tela: desloca para o lado e vira para baixo perto do topo.</li>
   </ul>
 </section>
 

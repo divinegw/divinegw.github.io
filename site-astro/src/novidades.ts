@@ -5,6 +5,7 @@
 //   data     AAAA-MM-DD
 //   titulo   o assunto em poucas palavras (aparece no aviso, na faixa da home e na página)
 //   resumo   uma frase
+//   taxonomia classifica as entradas novas. Veja "Taxonomia do conteúdo" em COMO_EDITAR.md.
 //   mudancas cada uma com o tipo, a área (slug do guia em GUIAS ou 'site'), o texto e, se houver, o link
 //            para a seção (caminho absoluto com âncora)
 //   icone    opcional: ícone de src/assets/icones/ no balão do sino e na faixa da home (sem ele, o sino)
@@ -12,13 +13,174 @@
 //            (sem ela, a arte do Endgame); foco = object-position da arte
 // O aviso só aparece nos AVISO_DIAS dias seguintes à data: quem chega depois disso vê a faixa da home e o sino,
 // mas não recebe o aviso de uma novidade velha.
+import { problemasTaxonomia, type TaxonomiaConteudo } from '../../site-next/conteudo/taxonomia.ts';
+
 export type TipoMudanca = 'novo' | 'atualizado' | 'corrigido';
 export interface Mudanca { tipo: TipoMudanca; area: string; texto: string; href?: string }
-export interface Novidade { id: string; data: string; titulo: string; resumo: string; icone?: string; arte?: string; foco?: string; mudancas: Mudanca[] }
+export interface Novidade {
+  id: string;
+  data: string;
+  titulo: string;
+  resumo: string;
+  // Entradas antigas podem anteceder a classificação do conteúdo.
+  taxonomia?: TaxonomiaConteudo & { tipo: 'novidade' };
+  icone?: string;
+  arte?: string;
+  foco?: string;
+  mudancas: Mudanca[];
+}
 
 export const AVISO_DIAS = 30;
 
 export const NOVIDADES: Novidade[] = [
+  {
+    id: '2026-12-14-acessibilidade-navegacao',
+    data: '2026-12-14',
+    titulo: 'Acessibilidade e navegação melhoradas!',
+    resumo: 'Corrigimos o foco do teclado no Sorteio e os nomes de links para quem navega por voz. O botão Guias agora abre o catálogo.',
+    taxonomia: { jogo: null, categoria: 'site', tipo: 'novidade', nivel: null, revisadoEm: '2026-12-14' },
+    mudancas: [
+      { tipo: 'corrigido', area: 'site', texto: 'Ao pular para o conteúdo no Sorteio ou em Ganhadores, o primeiro link fica visível abaixo da barra.', href: '/sorteio.html#conteudo' },
+      { tipo: 'corrigido', area: 'raids', texto: 'Os links de vídeo “CM” agora incluem o rótulo nos nomes usados pelos comandos de voz.', href: '/guias/raids.html#cm-keep-construct' },
+      { tipo: 'corrigido', area: 'site', texto: 'Os nomes acessíveis das ações do visor da Galeria incluem “Ver no guia” e “Baixar PNG”.', href: '/galeria.html#galeria-endgame' },
+      { tipo: 'atualizado', area: 'site', texto: 'O botão “Guias” da barra do topo abre o catálogo com busca e filtros.', href: '/guias.html' },
+    ],
+  },
+  {
+    id: '2026-12-14-divine-prisma',
+    data: '2026-12-14',
+    titulo: 'Divine Prisma ganhou a cor Pérola!',
+    resumo: 'Pérola chegou às sete edições do Divine Prisma. O guia mostra como atualizar os cursores sem desinstalar a versão anterior.',
+    taxonomia: { jogo: 'gw2', categoria: 'recursos', tipo: 'novidade', nivel: null, revisadoEm: '2026-12-14' },
+    arte: 'cursores/capa.jpg',
+    mudancas: [
+      { tipo: 'novo', area: 'cursores', texto: 'Compare as oito cores da edição Clássico e veja a diferença entre Prata e Pérola.', href: '/guias/cursores.html#as-7-cores' },
+      { tipo: 'atualizado', area: 'cursores', texto: 'Veja como atualizar o pacote, voltar aos cursores do jogo ou recuperar sua configuração anterior.', href: '/guias/cursores.html#trocar-ou-desinstalar' },
+    ],
+  },
+  {
+    id: '2026-12-14-recursos-uteis',
+    data: '2026-12-14',
+    titulo: 'Guia de Recursos Úteis atualizado!',
+    resumo: 'O guia explica como começar a usar cada ferramenta e quando você precisa de uma API Key.',
+    taxonomia: { jogo: 'gw2', categoria: 'recursos', tipo: 'novidade', nivel: null, revisadoEm: '2026-12-14' },
+    arte: 'recursos-uteis/arte.jpg',
+    mudancas: [
+      { tipo: 'novo', area: 'recursos-uteis', texto: 'O atalho Wiki Event Timers mostra como consultar os horários dos eventos pelo chat do jogo.', href: '/guias/recursos-uteis.html#conta-e-referencia' },
+      { tipo: 'corrigido', area: 'recursos-uteis', texto: 'Os títulos dos capítulos ficaram mais próximos da linha divisória e ganharam espaço antes dos cards.', href: '/guias/recursos-uteis.html#secao-1' },
+      { tipo: 'corrigido', area: 'recursos-uteis', texto: 'O sumário destaca o recurso que você abriu, inclusive quando dois cards estão na mesma linha.', href: '/guias/recursos-uteis.html#gw2-wiki' },
+      { tipo: 'atualizado', area: 'recursos-uteis', texto: 'O guia explica como escolher as permissões de uma API Key e retirar o acesso aos dados da sua conta.', href: '/guias/recursos-uteis.html#recomendados' },
+      { tipo: 'atualizado', area: 'recursos-uteis', texto: 'A seção de Raids e Fractals explica como ler um relatório de combate e quando é preciso instalar um programa.', href: '/guias/recursos-uteis.html#secao-3' },
+    ],
+  },
+  {
+    id: '2026-12-14-dungeons',
+    data: '2026-12-14',
+    titulo: 'Guia de Dungeons atualizado!',
+    resumo: 'O guia explica como encontrar um grupo e o que fazer em cada caminho das 8 Dungeons de Tyria.',
+    taxonomia: { jogo: 'gw2', categoria: 'dungeons', tipo: 'novidade', nivel: null, revisadoEm: '2026-12-14' },
+    arte: 'dungeons/artes/ascalonian-catacombs.jpg',
+    mudancas: [
+      { tipo: 'atualizado', area: 'dungeons', texto: 'A introdução mostra como anunciar a primeira partida no LFG e quem precisa concluir Story para abrir Explorable.', href: '/guias/dungeons.html#introducao-as-dungeons' },
+      { tipo: 'corrigido', area: 'dungeons', texto: 'A seção de recompensas separa o que você ganha em Story e em Explorable e explica quando o bônus diário volta.', href: '/guias/dungeons.html#recompensas' },
+      { tipo: 'novo', area: 'dungeons', texto: 'As fichas das 8 Dungeons agora têm instruções de combate e recompensas por rota, além dos vídeos.', href: '/guias/dungeons.html#secao-2' },
+    ],
+  },
+  {
+    id: '2026-12-14-endgame',
+    data: '2026-12-14',
+    titulo: 'Guia de Endgame atualizado!',
+    resumo: 'O guia explica como entrar no Quickplay, encontrar um squad de treino e começar sua primeira Fractal.',
+    taxonomia: { jogo: 'gw2', categoria: 'endgame', tipo: 'novidade', nivel: null, revisadoEm: '2026-12-14' },
+    mudancas: [
+      { tipo: 'atualizado', area: 'endgame', texto: 'A introdução apresenta três caminhos para começar a jogar em grupo.', href: '/guias/endgame.html#introducao' },
+      { tipo: 'atualizado', area: 'endgame', texto: 'O guia explica o que você precisa para começar e como se apresentar ao grupo na primeira partida.', href: '/guias/endgame.html#primeiros-passos' },
+      { tipo: 'corrigido', area: 'endgame', texto: 'O treino no Golem mostra como calcular uma meta opcional de DPS.', href: '/guias/endgame.html#contabilizacao-de-dano' },
+      { tipo: 'atualizado', area: 'endgame', texto: 'O passo a passo do Golem mostra os nomes dos efeitos Poisoned e Chilled ao lado das opções Poison e Chill do menu.', href: '/guias/endgame.html#configuracoes-do-golem-golem-spawner' },
+      { tipo: 'atualizado', area: 'endgame', texto: 'A instalação do ArcDPS explica as opções com e sem o Nexus.', href: '/guias/endgame.html#download-e-instalacao' },
+      { tipo: 'atualizado', area: 'endgame', texto: 'Os exemplos do LFG mostram como identificar a função e a experiência que o grupo pede.', href: '/guias/endgame.html#looking-for-group-lfg' },
+    ],
+  },
+  {
+    id: '2026-12-14-miniaturas-fractals',
+    data: '2026-12-14',
+    titulo: 'Guia de Fractals atualizado!',
+    resumo: 'O guia explica como entrar nas Fractals, o que o Quickplay recompensa e de onde vêm os bônus das poções e das melhorias de conta.',
+    taxonomia: { jogo: 'gw2', categoria: 'fractals', tipo: 'novidade', nivel: null, revisadoEm: '2026-12-14' },
+    arte: 'fractals/artes/fractals-of-the-mists.jpg',
+    mudancas: [
+      { tipo: 'corrigido', area: 'fractals', texto: 'A capa do guia mostra a data completa da última atualização.', href: '/guias/fractals.html' },
+      { tipo: 'corrigido', area: 'fractals', texto: 'A entrada pelo portal e os requisitos de Follows Advice estão no primeiro capítulo.', href: '/guias/fractals.html#introducao-as-fractals' },
+      { tipo: 'novo', area: 'fractals', texto: 'O guia explica como jogar Fractals pelo Quickplay sem montar uma party e como ganhar Fractalline Dust.', href: '/guias/fractals.html#fractal-quickplay-beta' },
+      { tipo: 'corrigido', area: 'fractals', texto: 'O guia indica em que escala aparece o Fractal Avenger.', href: '/guias/fractals.html#tiers-e-escalas' },
+      { tipo: 'corrigido', area: 'fractals', texto: 'As recompensas explicam os requisitos das Recommended e como a Agony Resistance afeta os atributos que as Mist Potions dão.', href: '/guias/fractals.html#recompensas' },
+      { tipo: 'corrigido', area: 'fractals', texto: 'A seção de títulos explica de onde vêm os bônus permanentes e o requisito de nível para comprar as melhorias de conta.', href: '/guias/fractals.html#conquistas-e-titulos' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'Ajustamos o enquadramento de cada wallpaper para deixar os detalhes da cena visíveis no computador e no celular.', href: '/guias/fractals.html#aetherblade' },
+    ],
+  },
+  {
+    id: '2026-12-13-favoritos-fractals',
+    data: '2026-12-13',
+    titulo: 'Guia de Fractals renovado!',
+    resumo: 'Confira as escalas, abra o vídeo e veja o que muda no Challenge Mode de cada encontro.',
+    mudancas: [
+      { tipo: 'atualizado', area: 'fractals', texto: 'As explicações das sete fichas de Challenge Mode estão organizadas por assunto, como nas fichas de Raids.', href: '/guias/fractals.html#cm-kinfall' },
+      { tipo: 'atualizado', area: 'raids', texto: 'As miniaturas do guia de Raids mostram melhor os personagens dos wallpapers.', href: '/guias/raids.html#spirit-vale' },
+      { tipo: 'atualizado', area: 'raids', texto: 'As fichas de Keep Construct e Harvest Temple explicam como evitar a fusão das projeções e o que acontece com os boons a cada pulso do Void.', href: '/guias/raids.html#cm-keep-construct' },
+      { tipo: 'atualizado', area: 'raids', texto: 'As fichas de Raids agora mostram a vida do boss no Normal e no Challenge Mode na mesma coluna, como em Fractals.', href: '/guias/raids.html#cm-samarog' },
+      { tipo: 'atualizado', area: 'raids', texto: 'O guia explica como os orbes e os Magnetite Shards afetam a recompensa semanal do Vigil Emissary Chest.', href: '/guias/raids.html#baus-especiais' },
+      { tipo: 'atualizado', area: 'raids', texto: 'O guia de Raids explica como escolher o encontro, calcular os Legendary Insights da semana e consultar o que muda no Challenge Mode.', href: '/guias/raids.html#introducao-as-raids' },
+      { tipo: 'atualizado', area: 'site', texto: 'No celular, abra o sumário de qualquer guia e toque na seta de um capítulo para ver os tópicos.', href: '/guias/raids.html#sumario-guia' },
+      { tipo: 'novo', area: 'site', texto: 'Em “Explorar guias”, busque no catálogo, combine filtros e compartilhe o endereço com a seleção.', href: '/guias.html' },
+      { tipo: 'atualizado', area: 'site', texto: 'A novidade em destaque na página inicial ganhou arte e a chamada “Ver o que mudou”.', href: '/#novidade-destaque' },
+      { tipo: 'atualizado', area: 'site', texto: 'Na página inicial, “Ir para a lista” abre o catálogo de guias.', href: '/#mais-guias' },
+      { tipo: 'atualizado', area: 'site', texto: 'O botão “Filtros” reúne as opções do catálogo no celular e no computador. Na busca, os guias com o termo no título aparecem primeiro.', href: '/guias.html#resultados-catalogo' },
+      { tipo: 'corrigido', area: 'site', texto: 'No tablet, as artes de Recursos Úteis e Divine Prisma aparecem acima dos textos dos cards.', href: '/#lista-guias' },
+      { tipo: 'corrigido', area: 'site', texto: 'Os atalhos do topo e os links do rodapé ganharam mais espaço para tocar em telas sensíveis ao toque.', href: '/#conteudo' },
+      { tipo: 'atualizado', area: 'site', texto: 'A abertura da página inicial ganhou a arte de Endgame, e o acesso à lista de guias fica junto ao catálogo.', href: '/#carrossel-trilho' },
+      { tipo: 'atualizado', area: 'site', texto: 'A página inicial ganhou uma nova capa e reúne todos os guias sem filtros. A busca continua no topo.', href: '/#carrossel-trilho' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'Copie o link de uma Fractal pelo ícone na imagem ou abra ‘O que muda’ para copiar o link da ficha de Challenge Mode.', href: '/guias/fractals.html#cm-kinfall' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'Digite o número de uma escala na busca do topo. Use ‘CM’ antes do número para ir direto à ficha, quando houver.', href: '/guias/fractals.html#tiers-e-escalas' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'No celular, toque em ‘Neste guia’ na barra do topo para abrir o sumário e acessar suas Fractals favoritas.', href: '/guias/fractals.html#sumario-guia' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'A capa reúne jogo, autores e data na mesma linha no computador. O guia ganhou sumário por capítulo e destaque para a Agony Resistance na tabela de escalas.', href: '/guias/fractals.html#tiers-e-escalas' },
+      { tipo: 'corrigido', area: 'fractals', texto: 'Toque na estrela de uma Fractal para abrir a lista de Favoritos. A lista some quando você remove o último item.', href: '/guias/fractals.html#secao-3' },
+      { tipo: 'corrigido', area: 'fractals', texto: 'Corrigimos o preço do passe da Gem Store e explicamos quais Recommended exigem Follows Advice. Os capítulos agora têm menos espaço antes da primeira seção.', href: '/guias/fractals.html#introducao-as-fractals' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'O link de créditos dos vídeos fica no fim do sumário de Fractals.', href: '/guias/fractals.html#sumario-guia' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'Cada capítulo de Fractals vai do título direto à primeira seção.', href: '/guias/fractals.html#secao-1' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'A tabela de escalas cabe na tela do celular e os cards estão mais baixos. O sumário mostra todas as seções no computador e recolhe as subseções por capítulo no celular.', href: '/guias/fractals.html#sumario-guia' },
+      { tipo: 'corrigido', area: 'fractals', texto: 'Depois da Wiki, o vídeo de CM e “O que muda” aparecem em dourado, sem moldura. No computador, a escala e a vida do boss, quando confirmada, ficam centralizadas na coluna à esquerda das mecânicas.', href: '/guias/fractals.html#cm-lonely-tower' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'A arte de cada Fractal aparece por trás do nome e das escalas. A escala de Challenge Mode aparece em dourado com a sigla CM, sem repetir o número ao lado do nome.', href: '/guias/fractals.html#shattered-observatory' },
+    ],
+  },
+  {
+    id: '2026-12-12-guias-online',
+    data: '2026-12-12',
+    titulo: 'Página inicial de cara nova!',
+    resumo: 'A página inicial ganhou o visual do sorteio e uma busca que leva direto à seção do guia. Os guias seguem no site, com texto, vídeos e atualizações.',
+    mudancas: [
+      { tipo: 'atualizado', area: 'recursos-uteis', texto: 'Recursos Úteis ganhou o novo visual, com sites e ferramentas organizados por categoria.', href: '/guias/recursos-uteis.html#recomendados' },
+      { tipo: 'atualizado', area: 'cursores', texto: 'A busca leva direto às prévias de Divine Prisma e às instruções de instalação no Nexus.', href: '/guias/cursores.html#secao-4' },
+      { tipo: 'atualizado', area: 'dungeons', texto: 'O guia de Dungeons ganhou o novo visual, com mapas e vídeos de cada path.', href: '/guias/dungeons.html#secao-2' },
+      { tipo: 'atualizado', area: 'endgame', texto: 'O guia de Endgame ganhou o novo visual. Abra o sumário para encontrar Boons, builds e ArcDPS.', href: '/guias/endgame.html#sumario-guia' },
+      { tipo: 'atualizado', area: 'site', texto: 'Os cards mostram se o conteúdo é guia ou ferramenta, e a trilha Comece por aqui mostra o nível de cada guia.', href: '/#comece' },
+      { tipo: 'atualizado', area: 'cursores', texto: 'A capa do Divine Prisma mostra os sete cursores também na página inicial pelo celular.', href: '/#slide-cursores' },
+      { tipo: 'corrigido', area: 'site', texto: 'A abertura da página inicial mantém Guild Wars 2 na mesma linha, inclusive em telas estreitas.', href: '/#carrossel-trilho' },
+      { tipo: 'atualizado', area: 'site', texto: 'Os endereços antigos de download dos guias foram desativados. Abra os seis guias pela página inicial ou use os links diretos de sempre.', href: '/#comece' },
+      { tipo: 'atualizado', area: 'site', texto: 'Busque um boss, uma wing ou uma seção pelo campo no topo. No celular, toque na lupa. No teclado, use /, Ctrl+K ou ⌘K. O painel de resultados acompanha a largura do campo.', href: '/#conteudo' },
+      { tipo: 'atualizado', area: 'site', texto: 'Se um link antigo cair na página de erro, use a busca para encontrar o guia.', href: '/404.html' },
+      { tipo: 'atualizado', area: 'site', texto: 'Novidades ganhou o visual do sorteio. O aviso lembra quando você já viu a atualização, inclusive ao passar de um guia para a Galeria.', href: '/novidades.html' },
+      { tipo: 'atualizado', area: 'site', texto: 'A Galeria também ganhou o novo visual. Abra uma arte em tela cheia, use as setas para trocar e baixe o PNG de 3200 px.', href: '/galeria.html' },
+      { tipo: 'atualizado', area: 'site', texto: 'Créditos e licenças agora reúne as licenças das quatro fontes usadas no site.', href: '/creditos.html#fontes' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'O guia de Fractals ganhou um texto novo sobre progressão, Agony e recompensas. A busca encontra trechos das explicações e das fichas de Challenge Mode.', href: '/guias/fractals.html#secao-1' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'O guia de Fractals ganhou um novo visual. Veja os vídeos e o que muda no Challenge Mode de cada encontro. Toque em Salvar para encontrar suas Fractals nos Favoritos.', href: '/guias/fractals.html#secao-3' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'No computador, o sumário de Fractals acompanha a leitura e destaca onde você está.', href: '/guias/fractals.html#sumario-guia' },
+      { tipo: 'atualizado', area: 'fractals', texto: 'Veja as escalas ao lado do nome da Fractal e toque na estrela no canto da imagem para salvar. A lista de Favoritos mostra quantas Fractals você salvou.', href: '/guias/fractals.html#secao-3' },
+      { tipo: 'corrigido', area: 'fractals', texto: 'Confira o requisito para ativar o Challenge Mode de cada Fractal, incluindo os achievements do modo normal em Kinfall.', href: '/guias/fractals.html#challenge-mode-cm' },
+      { tipo: 'atualizado', area: 'raids', texto: 'O guia de Raids ganhou o visual de Fractals. Abra o sumário para ir direto a uma wing ou a um grupo de Raid Encounters.', href: '/guias/raids.html#sumario-guia' },
+      { tipo: 'atualizado', area: 'raids', texto: 'Nos cards das wings, o vídeo de CM fica ao lado de “O que muda”, que abre a ficha do boss.', href: '/guias/raids.html#secao-2' },
+      { tipo: 'corrigido', area: 'site', texto: 'Os cards mostram o mês e o ano da revisão e têm uma seta para abrir o guia.', href: '/#mais-guias' },
+    ],
+  },
   {
     id: '2026-11-28-arcdps-nexus',
     data: '2026-11-28',
@@ -74,7 +236,7 @@ export const NOVIDADES: Novidade[] = [
       { tipo: 'atualizado', area: 'site', texto: 'Demos uma renovada no menu: agora ele é o mesmo em todas as páginas, e o botão "Guias" mostra os 6 guias de uma vez.' },
       { tipo: 'atualizado', area: 'site', texto: 'Reescrevemos os textos dos guias para soarem como a gente fala no Discord, mais diretos e sem cara de manual. Os fatos continuam os mesmos.' },
       { tipo: 'atualizado', area: 'site', texto: 'No celular, o botão de menu (☰) abre uma gaveta com os guias e o resto do site.' },
-      { tipo: 'atualizado', area: 'site', texto: 'Os guias não têm mais PDF: tudo fica no site, sempre atualizado. Se precisar imprimir, abra o guia e use Ctrl+P. Os links antigos de PDF mostram um aviso com o link do guia.' },
+      { tipo: 'atualizado', area: 'site', texto: 'Os guias ficam no site, com os textos, os vídeos e as atualizações no mesmo endereço.' },
       { tipo: 'novo', area: 'raids', texto: 'Artes novas no guia de Raids: Icebrood Saga, End of Dragons (Soo-Won) e Visions of Eternity.', href: '/guias/raids.html#icebrood-saga' },
     ],
   },
@@ -124,6 +286,15 @@ export const NOVIDADES: Novidade[] = [
     ],
   },
 ];
+
+for (const { id, taxonomia } of NOVIDADES) {
+  if (taxonomia === undefined) continue;
+  const [problema] = problemasTaxonomia(taxonomia, 'novidade');
+  if (problema) {
+    const campo = problema.campo ? `taxonomia.${problema.campo}` : 'taxonomia';
+    throw new Error(`Novidade ${id}, ${campo}: ${problema.mensagem}`);
+  }
+}
 
 export const ultimaNovidade = NOVIDADES[0];
 /** a novidade ainda é recente (nos AVISO_DIAS dias seguintes à data, contados na build): ganha o selo "Novo" */

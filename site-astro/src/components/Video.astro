@@ -5,7 +5,7 @@
 import { lucide } from '../lib/lucide';
 
 // `painel`: id da ficha de CM do boss (Boss.astro). O botão "CM" vira um botão dividido dourado:
-// "▶ CM" (vídeo) | "O que muda ⌄" (abre e fecha a ficha). Sem script e no PDF, só a metade do vídeo aparece.
+// "▶ CM" (vídeo) | "O que muda ⌄" (abre e fecha a ficha). Sem script, só a metade do vídeo aparece.
 interface Props { classe: 'boss' | 'path'; nome: string; texto?: string; video?: string; cm?: string; guia?: string; wiki?: string; painel?: string }
 const { classe, nome, texto, video, cm, guia, wiki, painel } = Astro.props;
 type L = { url: string; icone: string; texto: string; rotulo: string; cm?: boolean };

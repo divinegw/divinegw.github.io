@@ -22,7 +22,9 @@ Raids, Fractals e Dungeons explicados em português, com vídeo de cada boss.
 
 <br>
 
-## Escolha seu guia
+## [Catálogo de guias](https://divinegw.github.io/guias.html)
+
+Abra o catálogo para filtrar os guias ou escolha um dos seis abaixo.
 
 > [!TIP]
 > Nunca entrou num squad? Comece pelo **Endgame**. Ele explica boons, roles e builds, que os outros guias já dão por sabidos.
@@ -54,7 +56,7 @@ Raids, Fractals e Dungeons explicados em português, com vídeo de cada boss.
 <td width="33%" valign="top">
 <a href="https://divinegw.github.io/guias/recursos-uteis.html"><img src="site-astro/public/readme/recursos-uteis.jpg" width="100%" alt="Guia de Recursos Úteis"></a>
 <p><a href="https://divinegw.github.io/guias/recursos-uteis.html"><b>Recursos Úteis</b></a></p>
-<p>58 sites e ferramentas da comunidade, cada um com o que faz.</p>
+<p>Sites e ferramentas da comunidade, organizados por assunto.</p>
 </td>
 <td width="33%" valign="top">
 <a href="https://divinegw.github.io/guias/cursores.html"><img src="site-astro/public/readme/cursores.jpg" width="100%" alt="Guia do Divine Prisma"></a>
@@ -76,49 +78,25 @@ Raids, Fractals e Dungeons explicados em português, com vídeo de cada boss.
 
 Achou um erro, um boss mudou ou falta um vídeo? Você pode corrigir direto aqui, até pelo navegador. O [guia de contribuição](CONTRIBUTING.md) mostra o caminho mais curto. Prefere só avisar? [Abra uma issue](https://github.com/divinegw/divinegw.github.io/issues/new) ou chame a gente no [Discord](https://discord.gg/7fHMRW2xvt).
 
-## Por dentro do site
+## Como editar e testar
 
-<details>
-<summary><b>Como o site é feito</b></summary>
-<br>
+Os seis guias ficam em [arquivos MDX](site-astro/src/content/guias/). Para corrigir um trecho pelo navegador, siga o [passo a passo de contribuição](CONTRIBUTING.md). Consulte também o [guia de escrita](VOZ.md) e o [sistema de design](DESIGN.md).
 
-A gente escreve os guias em MDX, com componentes próprios para boss, wing, dungeon e avisos, e o Astro transforma tudo em HTML estático. Quando você abre um pull request, o GitHub Actions gera o site e roda os testes num navegador de verdade (Playwright com Chrome). Depois do merge na `main`, o mesmo fluxo roda de novo e publica no GitHub Pages. Se a build ou um teste falhar, nada vai para o ar.
+Para ver o resultado localmente, use **Node.js 24** na raiz do repositório.
 
-```mermaid
-flowchart LR
-  A["Guias em MDX<br/>+ componentes Astro"] --> B["astro build<br/>HTML estático + imagens otimizadas"]
-  B --> C["QA com Playwright<br/>contraste, layout, sumário"]
-  C -->|pull request| D["Resultado no PR"]
-  C -->|merge na main| E["GitHub Pages"]
-```
+~~~sh
+npm ci --prefix site-astro
+npm ci --prefix site-next
+npm run dev --prefix site-next
+~~~
 
-</details>
+Abra [a página inicial](http://localhost:3000/) ou [o catálogo](http://localhost:3000/guias). Se o servidor já estiver na porta 3000, reutilize-o.
 
-<details>
-<summary><b>O que os testes conferem</b></summary>
-<br>
+## Como o site chega ao GitHub Pages
 
-Cada página é testada em 4 combinações: tema claro e escuro, computador e celular.
+O [workflow Site](.github/workflows/site.yml) gera a base estática com Astro, testa o Next.js e exporta as páginas. O [script de junção](site-next/scripts/juntar.mjs) reúne as rotas, os arquivos e o índice de busca em `site-astro/dist/`. O QA confere o resultado combinado, incluindo os links compartilhados no Discord.
 
-| Teste | O que ele pega |
-|---|---|
-| Contraste | Todo texto da página medido contra o fundo real, pela regra WCAG. |
-| Layout | Rolagem para o lado, botões pequenos demais para o toque, títulos fora de ordem. |
-| Imagens e erros | Imagem quebrada, banner no tamanho errado, erro no console do navegador. |
-| Sumário | Clica em cada item de cada guia, com a rolagem suave ligada, e confere se o título parou logo abaixo do cabeçalho. |
-| Impressão | Página em branco ou quase vazia ao imprimir em A4. |
-
-</details>
-
-<details>
-<summary><b>Por baixo do capô</b></summary>
-<br>
-
-- O Astro gera cada arte em várias larguras, em WebP, e o navegador baixa só a que cabe na tela.
-- As abas seguem o padrão WAI-ARIA e funcionam pelo teclado (setas, Home e End). Toda imagem tem uma descrição do que mostra.
-- Os endereços dos guias (`/guias/<guia>.html`) e as âncoras das seções não mudam. A guilda compartilha esses links no Discord, e link quebrado lá ninguém conserta. Os links antigos de PDF (`/pdfs/<guia>.pdf`) abrem um PDF de uma página com o link do guia.
-
-</details>
+Cada pull request passa por essas verificações. Na `main`, o GitHub Pages publica a pasta validada. [Acompanhe as execuções](https://github.com/divinegw/divinegw.github.io/actions/workflows/site.yml) ou consulte os [comandos para testar localmente](site-next/README.md#comandos).
 
 <details>
 <summary><b>Créditos</b></summary>
@@ -135,12 +113,6 @@ A lista completa, com cada imagem da Guild Wars 2 Wiki, cada canal de vídeo e c
 <br>
 
 <div align="center">
-
-<img src="https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white" alt="Astro 7">
-<img src="https://img.shields.io/badge/MDX-guias-1B1F24?logo=mdx&logoColor=white" alt="Guias em MDX">
-<img src="https://img.shields.io/badge/Playwright-testes-2EAD33?logo=playwright&logoColor=white" alt="Playwright para os testes">
-<img src="https://img.shields.io/badge/WCAG-contraste_AA_testado-44546a" alt="Contraste WCAG AA testado">
-<img src="https://img.shields.io/badge/idioma-PT--BR-44546a" alt="Português do Brasil">
 
 <sub>Guild Wars 2 e todos os nomes, artes e ícones do jogo pertencem à ArenaNet e são usados conforme os <a href="https://www.arena.net/en/legal/content-terms-of-use">Content Terms of Use</a>.<br>Este é um site de fã, sem fins comerciais e sem vínculo com a ArenaNet.</sub>
 

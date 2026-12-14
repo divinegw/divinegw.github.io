@@ -1,0 +1,59 @@
+.guia[data-guia="fractals"] {
+  & :is(#captain-mai-trin-boss, #cliffside, #lonely-tower) > .wing-img { object-position: center 10%; }
+  & :is(#chaos, #molten-boss, #solid-ocean, #swampland, #urban-battleground) > .wing-img { object-position: center 40%; }
+  & :is(#aetherblade, #nightmare, #silent-surf, #siren-s-reef, #sunqua-peak, #thaumanova-reactor, #volcanic) > .wing-img { object-position: center 60%; }
+  & :is(#aquatic-ruins, #molten-furnace, #shattered-observatory, #solitary-throne, #uncategorized, #underground-facility) > .wing-img { object-position: center 75%; }
+  & :is(#deepstone, #kinfall, #snowblind, #twilight-oasis) > .wing-img { object-position: center 95%; }
+}
+
+.guia[data-guia="fractals"] .escala-cm {
+  color: var(--primary-text);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.guia[data-guia="fractals"] .wing-escalas:has(.escala-cm) {
+  background: none;
+  padding-inline: 0;
+  color: var(--foreground);
+}
+
+.guia[data-guia="fractals"] .wing-escalas {
+  margin-inline-start: auto;
+  padding: 4px 8px;
+  border-radius: 6px;
+  background: var(--fill-1);
+  color: var(--muted-foreground);
+  font: 500 12px/16px var(--font-mono);
+}
+
+.guia[data-guia="fractals"] .tabela:has(#tabela-15) {
+  & th { white-space: normal; overflow-wrap: normal; }
+  & td:first-child { white-space: nowrap; }
+  & td:last-child { color: var(--primary-text); font-weight: 600; }
+  @media (max-width: 480px) {
+    & :is(th, td) { padding: 12px 6px; }
+    & th { font-size: 12px; line-height: 16px; }
+  }
+  @media (max-width: 375px) {
+    & :is(th, td) { padding-inline: 4px; }
+    & td { font-size: 12px; }
+  }
+}
+
+@container (width >= 520px) {
+  .guia[data-guia="fractals"] .wing-head { align-items: baseline; }
+}
+@container (width < 520px) {
+  .guia[data-guia="fractals"] :is(#aetherblade, #aquatic-ruins, #kinfall, #shattered-observatory, #snowblind, #solitary-throne, #thaumanova-reactor, #twilight-oasis) > .wing-img {
+    object-position: center bottom;
+  }
+  .guia[data-guia="fractals"] .wing-escalas {
+    grid-column: 1 / -1;
+    margin: 0;
+    justify-self: start;
+    padding: 0;
+    background: none;
+    color: var(--foreground);
+  }
+}

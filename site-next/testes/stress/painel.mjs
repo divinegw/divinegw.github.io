@@ -1,15 +1,13 @@
 // Fotos e conferências do painel do sorteio, com a camada falsa (nada vai para o banco).
 // Uso, com o `npm run dev` no ar:  node testes/stress/painel.mjs [url-base] [cenario ...]
 // Sem cenários na linha de comando, roda todos, no computador (1280) e no celular (390).
-// Usa o playwright-core do site-astro e o Edge (Windows) ou Chrome. As fotos vão para testes/stress/fotos/painel/ (fora do git).
+// Usa o mesmo navegador das verificações do Astro. As fotos vão para testes/stress/fotos/painel/ (fora do git).
 import path from 'node:path';
 import fs from 'node:fs';
-import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import abrirNavegador from '../../../site-astro/scripts/navegador.cjs';
 
 const aqui = path.dirname(fileURLToPath(import.meta.url));
-const require = createRequire(path.join(aqui, '../../../site-astro/package.json'));
-const { chromium } = require('playwright-core');
 const BASE = process.argv[2]?.startsWith('http') ? process.argv[2] : 'http://localhost:3010/sorteio';
 const FOTOS = path.join(aqui, 'fotos', 'painel');
 fs.mkdirSync(FOTOS, { recursive: true });
@@ -22,7 +20,7 @@ const CENARIOS = pedidos.length ? pedidos : TODOS;
 // cenários em que o tempo corre de verdade (roleta e contagem final); nos outros o relógio fica parado para a foto ser estável
 const VIVOS = new Set(['sorteando', 'sorteando-aceite', 'ultimos-10s']);
 
-const b = await chromium.launch({ channel: process.platform === 'win32' ? 'msedge' : 'chrome', headless: true });
+const b = await abrirNavegador();
 const relato = [];
 for (const cenario of CENARIOS) {
   for (const papel of ['visitante', 'organizador']) {

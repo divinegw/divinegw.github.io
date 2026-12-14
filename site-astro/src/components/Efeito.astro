@@ -14,8 +14,8 @@ import Termo from './Termo.astro';
 import { icone } from '../lib/arquivos';
 import { efeito } from '../lib/efeitos';
 
-interface Props { nome: string; texto?: string; soIcone?: boolean; semBalao?: boolean; estado?: 'hover' | 'foco' | 'aberto' }
-const { nome, texto, soIcone, semBalao, estado } = Astro.props; // estado: só na vitrine, como no Termo
+interface Props { nome: string; texto?: string; soIcone?: boolean; semBalao?: boolean; estado?: 'hover' | 'foco' | 'aberto'; id?: string }
+const { nome, texto, soIcone, semBalao, estado, id } = Astro.props; // estado: só na vitrine, como no Termo
 const e = efeito(nome);
 const img = icone(nome);
 if (!img) throw new Error(`Ícone não encontrado: src/assets/icones/${nome}`);
@@ -26,4 +26,4 @@ const rotulo = texto ?? e.nome;
   ? <Image src={img} width={px} height={px} alt={e.nome} title={e.nome} class="emoji" layout="fixed" />
   : semBalao
   ? <span class="efeito"><Image src={img} width={px} height={px} alt="" class="emoji" layout="fixed" />{rotulo}</span>
-  : <Termo def={e.def} nome={`${e.nome} · ${e.tipo}`} estado={estado}><span class:list={['efeito', { 'efeito-so-icone': soIcone }]}><Image src={img} width={px} height={px} alt={soIcone ? e.nome : ''} class="emoji" layout="fixed" />{!soIcone && rotulo}</span></Termo>}
+  : <Termo def={e.def} nome={`${e.nome} · ${e.tipo}`} estado={estado} id={id}><span class:list={['efeito', { 'efeito-so-icone': soIcone }]}><Image src={img} width={px} height={px} alt={soIcone ? e.nome : ''} class="emoji" layout="fixed" />{!soIcone && rotulo}</span></Termo>}

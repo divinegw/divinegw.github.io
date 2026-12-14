@@ -3,10 +3,11 @@ import { DiscordIcon } from "@/components/divine/icones-marca"
 
 import { Button } from "@/components/ui/button"
 import { AVISO, GUIAS, SITE } from "@/conteudo/site"
-import type { PaginaAtual } from "./navegacao"
+import { Logo } from "./Logo"
+import { hrefPagina, type PaginaAtual } from "./navegacao"
 
 const linkRodape =
-  "inline-flex min-h-control items-center min-[900px]:min-h-control-sm gap-1 text-small text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-primary-text"
+  "inline-flex min-h-control min-w-control items-center gap-1 text-small text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:text-primary-text min-[900px]:pointer-fine:min-h-control-sm"
 
 const iconeExterno = "size-3.5 shrink-0"
 
@@ -23,11 +24,9 @@ export function Rodape({ atual, guiaAtual }: { atual?: PaginaAtual; guiaAtual?: 
             <a
               href="/"
               aria-label={`${SITE.nome}: início`}
-              className="inline-flex items-center gap-3 rounded-sm"
+              className="inline-flex h-control items-center rounded-sm"
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- site estático: <img> comum */}
-              <img src="/assets/marca/emblema-oficial.png" width={40} height={40} alt="" />
-              <span className="text-title font-semibold tracking-titulo text-foreground">{SITE.marca}</span>
+              <Logo altura={32} />
             </a>
             <p className="max-w-sm text-small text-muted-foreground">{SITE.frase}</p>
             <Button asChild variant="secondary">
@@ -51,7 +50,7 @@ export function Rodape({ atual, guiaAtual }: { atual?: PaginaAtual; guiaAtual?: 
               {GUIAS.map((g) => (
                 <li key={g.guia}>
                   <a
-                    href={`/guias/${g.guia}.html`}
+                    href={hrefPagina(`/guias/${g.guia}.html`)}
                     className={linkRodape}
                     aria-current={g.guia === guiaAtual ? "page" : undefined}
                   >
@@ -68,22 +67,22 @@ export function Rodape({ atual, guiaAtual }: { atual?: PaginaAtual; guiaAtual?: 
             </p>
             <ul aria-labelledby="rodape-comunidade" className="flex flex-col">
               <li>
-                <a href="/novidades.html" className={linkRodape} aria-current={atual === "novidades" ? "page" : undefined}>
+                <a href={hrefPagina("/novidades.html")} className={linkRodape} aria-current={atual === "novidades" ? "page" : undefined}>
                   Novidades do site
                 </a>
               </li>
               <li>
-                <a href="/galeria.html" className={linkRodape} aria-current={atual === "galeria" ? "page" : undefined}>
+                <a href={hrefPagina("/galeria.html")} className={linkRodape} aria-current={atual === "galeria" ? "page" : undefined}>
                   Galeria de artes
                 </a>
               </li>
               <li>
-                <a href="/sorteio.html" className={linkRodape} aria-current={atual === "sorteio" ? "page" : undefined}>
+                <a href={hrefPagina("/sorteio.html")} className={linkRodape} aria-current={atual === "sorteio" ? "page" : undefined}>
                   Sorteio
                 </a>
               </li>
               <li>
-                <a href="/creditos.html" className={linkRodape} aria-current={atual === "creditos" ? "page" : undefined}>
+                <a href={hrefPagina("/creditos.html")} className={linkRodape} aria-current={atual === "creditos" ? "page" : undefined}>
                   Créditos e licenças
                 </a>
               </li>

@@ -1,8 +1,7 @@
 // Ajusta o HTML dos guias (Markdown/MDX) para o formato do Codex DIVINE.
 //  - "## Título"  -> <h2 class="section" id="secao-N" data-num="0N">  (capítulo numerado)
 //  - parágrafo logo depois do "##" -> class="section-sub"
-//  - cada capítulo fica num <div class="page page-break"> (quebra de página no PDF);
-//    com "quebra: false" no frontmatter, só o primeiro bloco quebra página
+//  - cada capítulo fica num <div class="page">.
 //  - "### Título" e "#### Título" -> id sem acentos ("Introdução às Fractals" -> introducao-as-fractals)
 //  - links externos abrem em nova aba
 //  - imagens ganham class="hero-img"; ![alt](arquivo "banner") vira banner 2:1, "natural" fica no tamanho original
@@ -126,16 +125,16 @@ export default function rehypeDivine() {
     scan(tree);
     fm.toc = toc;
 
-    // capítulos: <div class="page page-break"> do "##" até o próximo "##"
+    // capítulos: <div class="page"> do "##" até o próximo "##"
     const out = [];
     let page = null;
     for (const c of tree.children) {
       if (isEl(c, 'h2')) {
-        page = { type: 'element', tagName: 'div', properties: { className: fm.quebra === false ? ['page'] : ['page', 'page-break'] }, children: [] };
+        page = { type: 'element', tagName: 'div', properties: { className: ['page'] }, children: [] };
         out.push(page);
       } else if (!page && !isBlank(c)) {
         // conteúdo antes do primeiro "##" vira a primeira página
-        page = { type: 'element', tagName: 'div', properties: { className: ['page', 'page-break'] }, children: [] };
+        page = { type: 'element', tagName: 'div', properties: { className: ['page'] }, children: [] };
         out.push(page);
       }
       (page ? page.children : out).push(c);

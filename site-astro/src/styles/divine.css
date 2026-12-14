@@ -2,12 +2,11 @@
    Codex DIVINE — design system da Guild DIVINE (Guild Wars 2)
    Fonte da verdade: site-astro/DESIGN-codex.md. Vitrine: /design-system.html.
    Valores: só tokens de tokens.css. As exceções são as bordas (1px; foco 2px)
-   e as medidas de impressão (mm e pt, para o A4).
    Cada bloco abaixo leva o nome do componente Astro que usa a classe.
    ===================================================================== */
 @import "./tokens.css";
 
-/* ---------- FONTES (servidas de assets/fonts; funcionam offline e no PDF) ----------
+/* ---------- FONTES (servidas de assets/fonts) ----------
    Mona Sans variável: um arquivo cobre títulos (condensada, --display-stretch) e texto (largura normal). */
 @font-face{font-family:"Mona Sans";font-style:normal;font-weight:200 900;font-stretch:75% 125%;font-display:swap;src:url(/assets/fonts/mona-sans-latin-wdth-normal.woff2) format("woff2-variations"),url(/assets/fonts/mona-sans-latin-wdth-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 /* Itálico (Fase 4): sem arquivo próprio. Os guias só têm 8 trechos curtos em itálico (nomes de achievement e trait),
@@ -15,7 +14,7 @@
 @font-face{font-family:"Geist Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/fonts/geist-mono-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
 
 /* ---------- BASE ---------- */
-*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+*{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;}
 /* Barras de rolagem discretas no site inteiro (regra do mantenedor, 24/11/2026; DESIGN.md): finas, sem setas nem trilho;
@@ -314,13 +313,6 @@ html.gaveta-aberta{overflow:hidden;}
 .skip-link{position:absolute;left:var(--space-3);top:var(--space-3);z-index:var(--z-skip);transform:translateY(-200%);background:var(--surface);color:var(--text);font-weight:var(--fw-semibold);padding:var(--space-2) var(--space-3-5);border-radius:var(--radius-md);border:2px solid var(--focus-ring);text-decoration:none;}
 .skip-link:focus{transform:none;}
 
-/* ---------- EMBLEMA (Emblema.astro): a logo oficial, igual nos dois temas ----------
-   Ela já tem o anel marinho e o fundo transparente: sem disco por trás. A sombra segue o contorno. */
-.emblem{display:inline-grid;place-items:center;flex-shrink:0;}
-.emblem img{grid-area:1/1;width:100%;height:100%;object-fit:contain;display:block;}
-.emblem-lg{width:var(--emblem-lg);height:var(--emblem-lg);}
-.emblem-lg img{filter:drop-shadow(var(--shadow-emblem));}
-.emblem-sm{width:var(--emblem-sm);height:var(--emblem-sm);}
 @media screen{
   /* trechos com tema forçado (vitrine): ícone do botão de tema */
   :root .tema-escuro .theme-toggle .i-sol, :root .tema-claro .theme-toggle .i-lua{display:inline;}
@@ -345,7 +337,7 @@ html.gaveta-aberta{overflow:hidden;}
   position:relative;z-index:var(--z-art);max-width:var(--w-hero);margin:0 auto;text-align:center;
   padding:0 max(var(--gutter), env(safe-area-inset-right, 0px)) var(--space-2) max(var(--gutter), env(safe-area-inset-left, 0px));
 }
-.hero-inner .emblem{margin-top:calc(-1 * var(--space-16));margin-bottom:var(--space-4);}
+.hero-logo{width:max-content;margin:var(--space-6) auto var(--space-4);}
 .hero h1, .hero-404-inner h1{
   font-family:var(--font-display);font-stretch:var(--display-stretch);font-weight:var(--fw-display);text-transform:uppercase;
   font-size:var(--fs-fluid-h1);line-height:var(--lh-display-tight);letter-spacing:var(--tracking-tight);margin:0;color:var(--text);text-wrap:balance;
@@ -608,7 +600,7 @@ ol.steps li::before{content:counter(passo);position:absolute;left:0;top:calc(var
 .boss + .boss, .path + .path{border-top:1px solid var(--line);}
 .boss > span:first-child, .path > span:first-child{font-weight:var(--fw-semibold);}
 /* ficha de CM do boss (Boss.astro + Video.astro), Fase 6: botão dividido "▶ CM | O que muda ⌄" + ficha em duas colunas.
-   Sem script (sem .js no <html>) e no PDF: ficha aberta, só a metade do vídeo no botão. */
+   Sem script (sem .js no <html>): ficha aberta, só a metade do vídeo no botão. */
 .cm-par{display:inline-flex;border:1px solid var(--gold-line);border-radius:var(--radius-md);background:var(--gold-tint);transition:border-color var(--dur-fast) var(--ease-out);}
 .cm-par:hover, .cm-par.is-hover{border-color:var(--accent);}
 .boss .links .cm-par > a, .js .boss .links .boss-cm-botao{
@@ -703,7 +695,7 @@ ol.steps li::before{content:counter(passo);position:absolute;left:0;top:calc(var
 .encontro-acoes{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4);padding-top:var(--space-4);border-top:1px solid var(--line);}
 
 /* ---------- ABAS (Abas.astro + Aba.astro): Normal / CM / Legendary Mode ----------
-   Sem a classe .js no <html> (sem script) e no PDF: todos os painéis, cada um com o seu título. */
+   Sem a classe .js no <html> (sem script): todos os painéis, cada um com o seu título. */
 .abas{margin:var(--space-5) 0;}
 .abas-lista{display:none;}
 .js .abas-lista{display:flex;gap:var(--space-1);border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none;}
@@ -750,7 +742,7 @@ ol.steps li::before{content:counter(passo);position:absolute;left:0;top:calc(var
 
 /* ---------- LINHA DO TEMPO (LinhaDoTempo.astro + Marco.astro) ----------
    Vertical: rótulo à esquerda, trilho com um nó de ouro por marco, conteúdo à direita.
-   Horizontal (até 4 marcos): lado a lado a partir de 641px; no celular e no PDF, vertical. */
+   Horizontal (até 4 marcos): lado a lado a partir de 641px; no celular, vertical. */
 .linha{list-style:none;margin:var(--space-5) 0;padding:0;}
 .marco{display:grid;grid-template-columns:var(--space-18) minmax(0,1fr);column-gap:var(--space-4);}
 .marco-rotulo{
@@ -787,7 +779,7 @@ ol.steps li::before{content:counter(passo);position:absolute;left:0;top:calc(var
 
 /* ---------- BANNER (Banner.astro): arte 2:1 que se revela na rolagem ----------
    Só CSS (animation-timeline: view()). A imagem nasce visível; o recorte abre e a arte assenta enquanto
-   o banner entra na tela. Sem suporte, com "reduzir movimento" ou no PDF: imagem parada. */
+   o banner entra na tela. Sem suporte, com "reduzir movimento": imagem parada. */
 .banner{margin:var(--space-5) 0;}
 .banner-moldura{border-radius:var(--radius-md);overflow:hidden;background:var(--surface-2);border:1px solid var(--line);}
 .banner-img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover;}
@@ -832,8 +824,8 @@ ol.steps li::before{content:counter(passo);position:absolute;left:0;top:calc(var
 /* o anel fica no card inteiro (regra acima), não no pedaço da URL */
 .resource .res-url:focus-visible{outline:none;}
 .resource:hover .res-url, .resource.is-hover .res-url{border-color:var(--accent);}
-/* lista de recursos em 2 colunas no desktop e no PDF */
-@media screen and (min-width:900px), print{ /* --bp-lg */
+/* Lista de recursos em duas colunas no desktop. */
+@media (min-width:900px){ /* --bp-lg */
   .page:has(> .resource){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-3-5);align-content:start;}
   .page:has(> .resource) > :not(.resource){grid-column:1 / -1;}
   .page:has(> .resource) > .resource{margin:0 0 var(--space-3-5);display:flex;flex-direction:column;}
@@ -841,8 +833,6 @@ ol.steps li::before{content:counter(passo);position:absolute;left:0;top:calc(var
 }
 /* botões de download lado a lado dentro de um card (guia dos Cursores) */
 .acoes-download{display:flex;flex-wrap:wrap;gap:var(--space-2-5);margin-top:var(--space-5);}
-@media print{ .acoes-download{display:none;} }
-
 /* RECOMENDADOS (Favoritos.astro + Favorito.astro): grupos com título e cards curtos; o card inteiro é o link */
 .favoritos{margin:var(--space-7) 0 0;}
 .favoritos .fav-titulo{margin:0 0 var(--space-3);font-size:var(--fs-lg);font-weight:var(--fw-bold);line-height:var(--lh-title);color:var(--text);}
@@ -928,8 +918,6 @@ ol.steps li::before{content:counter(passo);position:absolute;left:0;top:calc(var
 .footer-topo a{font-size:var(--fs-sm);}
 .footer-legal{margin-top:var(--space-3);display:grid;gap:var(--space-1-5);}
 .footer-legal p{margin:0;font-size:var(--fs-xs);line-height:var(--lh-body);color:var(--text-mute);text-wrap:pretty;}
-/* aviso legal no fim do PDF (Guia.astro): some na tela, onde o rodapé já mostra o mesmo texto */
-.aviso-impresso{display:none;}
 @media (max-width:820px){ /* --bp-home: a marca em cima; Guias e Comunidade lado a lado */
   .footer-grade{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-8) var(--space-6);}
   .footer-marca{grid-column:1 / -1;}
@@ -1054,8 +1042,6 @@ ol.steps li::before{content:counter(passo);position:absolute;left:0;top:calc(var
   .faixa-novidade-texto{ padding:var(--space-4); }
   .faixa-novidade-ir{ border-left:0; border-top:1px solid var(--line); padding:var(--space-3) var(--space-4); }
 }
-@media print{ .faixa-novidade{ display:none; } }
-
 /* página (diário de campo): faixa de arte no topo; cada entrada com a data grande à esquerda, separada por um fio
    de ouro, e o conteúdo à direita. Itens em linhas com divisória; o link sublinha só no hover. */
 .novidades-topo{position:relative;height:var(--h-topo-novidades);overflow:hidden;background:var(--tip-bg);}
@@ -1133,13 +1119,6 @@ ol.steps li::before{content:counter(passo);position:absolute;left:0;top:calc(var
   .novidade-grupo a, .novidade-linha{grid-template-columns:minmax(0,1fr) auto;gap:var(--space-1) var(--space-3);}
   .novidade-grupo .selo-discreto{grid-column:1 / -1;}
 }
-@media print{
-  .aviso-novidade{display:none !important;}
-  .novidades-topo{height:40mm;}
-  .novidade-data{position:static;}
-  .novidade-grupo li{break-inside:avoid;}
-}
-
 /* ---------- GALERIA (/galeria.html) ----------
    Topo: o mesmo da página de Novidades. Grupos por guia, em grade de quadros 2:1 com o nome embaixo.
    Visor: <dialog> em tela cheia, sempre escuro (.tema-escuro), com a arte inteira e as ações embaixo. */
@@ -1216,17 +1195,8 @@ html.visor-aberto{overflow:hidden;}
   .galeria-quadro img{transition:none;}
   .galeria-quadro:hover img, .galeria-quadro:focus-visible img{transform:none;}
 }
-@media print{
-  .galeria-visor, .galeria-visor[open], .galeria-baixar{display:none;}
-  .galeria-topo{height:40mm;}
-  .galeria-grupo-titulo{break-after:avoid;}
-  .galeria-grade{grid-template-columns:repeat(2,1fr);gap:6mm;}
-  .galeria-item{break-inside:avoid;}
-}
-
 /* ---------- CELULAR ---------- */
 @media screen and (max-width:640px){ /* --bp-md */
-  .hero-inner .emblem{width:var(--emblem-md);height:var(--emblem-md);margin-top:calc(-1 * var(--emblem-md) / 2);}
   .layout{margin-top:var(--space-7);}
   .card{padding:var(--space-4-5);}
   .card-imagem{padding:0;}
@@ -1239,61 +1209,6 @@ html.visor-aberto{overflow:hidden;}
   .encontro-corpo{padding:var(--space-3-5) var(--space-3-5) var(--space-4);}
   .encontro-tags{grid-template-columns:minmax(0,1fr);row-gap:var(--space-1-5);}
   .encontro-tags dd + dt{margin-top:var(--space-1-5);}
-}
-
-/* ---------- IMPRESSÃO / PDF (sempre claro, uma coluna; tamanhos em pt para o A4) ---------- */
-@media print{
-  @page{size:A4;margin:16mm 14mm;}
-  body{font-size:10.5pt;line-height:var(--lh-lead);background:var(--paper);}
-  .sitehead, .hero-bar, .skip-link, .copiar-link, .termo-balao, .footer, .proximo{display:none !important;}
-  .aviso-impresso{display:grid;gap:2mm;margin-top:8mm;padding-top:4mm;border-top:1px solid var(--line);break-inside:avoid;}
-  .aviso-impresso p{margin:0;font-size:7.5pt;line-height:1.45;color:var(--text-mute);}
-  .termo-gatilho{text-decoration:none;}
-  a{color:inherit;text-decoration:none;}
-  .link-externo svg{display:none;}
-  /* capa */
-  .hero{page-break-after:always;break-after:page;padding-top:4mm;}
-  .hero-bg{height:92mm;border-radius:var(--radius-md);}
-  .hero-bg::after{display:none;}
-  .hero-inner{padding:0;}
-  .hero-inner .emblem{margin-top:-62px;width:var(--emblem-lg);height:var(--emblem-lg);}
-  .emblem-lg img{filter:none;}
-  .hero h1, .hero-404-inner h1{font-size:44pt;}
-  .hero .hero-desc, .hero-404-inner .hero-desc{font-size:13pt;}
-  /* corpo */
-  .layout{display:block;margin:0;padding:0;max-width:none;}
-  .sidebar{page-break-after:always;break-after:page;}
-  .page{max-width:none;}
-  .page + .page{margin-top:0;}
-  .page-break{page-break-before:always;break-before:page;}
-  .card, .wing, .dungeon, .encontro{box-shadow:none;}
-  .no-break, .card{break-inside:auto;page-break-inside:auto;}
-  .tier, table.map tr, .tabela tr, .boss, .path, .resource, .featured, .aviso,
-  .hero-img, .card-head, ol.steps li, .wing, .dungeon, .encontro, .marco, .banner, .aba-painel{break-inside:avoid;page-break-inside:avoid;}
-  /* abas no PDF: todos os painéis, cada um com o seu título; com .abas-lado-a-lado (textos curtos), lado a lado */
-  .abas-lado-a-lado{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:var(--space-4);}
-  .abas-lista{display:none !important;}
-  .aba-painel{display:block !important;padding-top:var(--space-2);}
-  .aba-titulo{display:flex !important;}
-  .encontro-arte{height:52mm;aspect-ratio:auto;}
-  .banner-img{height:58mm;aspect-ratio:auto;}
-  .resource .res-url svg{display:none;}
-  h2.section, .titulo-secao, .titulo-card, .section-sub, h3, h4, .card-head{break-after:avoid;page-break-after:avoid;}
-  h2.section{font-size:24pt;}
-  .tabela{overflow:visible;background:var(--surface);}
-  .wing-img, .dungeon-img{height:52mm;aspect-ratio:auto;}
-  .card-imagem > .card-media{height:58mm;aspect-ratio:auto;}
-  .hero-img{max-height:95mm;max-width:100%;object-fit:contain;margin-inline:auto;}
-  .hero-img.banner{width:100%;height:58mm;max-height:none;aspect-ratio:auto;object-fit:cover;}
-  .pagina{padding-bottom:0;}
-  /* ficha de CM: sempre aberta, sem o "O que muda"; tinta de ouro vira só fio; a Wing pode quebrar entre páginas, nunca no meio de uma ficha */
-  .boss-cm{display:grid !important;animation:none;}
-  .boss-cm-lado{background:none;}
-  .boss-cm-botao{display:none !important;}
-  .js .boss .links .cm-par > a{border-radius:calc(var(--radius-md) - 1px);}
-  .cm-par{background:none;}
-  .wing:has(.boss-cm){break-inside:auto;page-break-inside:auto;}
-  .boss-cm{break-inside:avoid;page-break-inside:avoid;}
 }
 
 /* observação em letra menor (Obs.astro) */

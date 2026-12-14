@@ -1,9 +1,9 @@
 // Cópia de site-astro/src/site.ts até a Etapa 4, quando o Astro sai: mude nos dois.
 // Só o que a barra do topo e o rodapé usam.
+import { GUIAS as GUIAS_EDITORIAIS } from '../../site-astro/src/site';
 
 export const SITE = {
   nome: "Guilda DIVINE", // nomes para leitor de tela e o © do rodapé
-  marca: "DIVINE",       // o nome ao lado da logo
   discord: "https://discord.gg/7fHMRW2xvt", // convite do Discord da guilda
   github: "https://github.com/divinegw",    // organização da guilda no GitHub
   frase: "Guias de Guild Wars 2 escritos pela guilda DIVINE, do primeiro squad ao Challenge Mode.",
@@ -22,12 +22,5 @@ export const AVISO = {
   direitos: "Textos e marca da guilda: todos os direitos reservados.", // depois de "© <ano> Guilda DIVINE."
 };
 
-// Os guias, na ordem de leitura (guia = nome do arquivo em src/content/guias/).
-export const GUIAS = [
-  { guia: "endgame", nome: "Endgame" },
-  { guia: "fractals", nome: "Fractals" },
-  { guia: "raids", nome: "Raids" },
-  { guia: "dungeons", nome: "Dungeons" },
-  { guia: "recursos-uteis", nome: "Recursos Úteis" },
-  { guia: "cursores", nome: "Divine Prisma" },
-];
+// Seleção editorial usada na navegação e nas páginas institucionais.
+export const GUIAS = GUIAS_EDITORIAIS.map(({ guia, nome }) => ({ guia, nome }));

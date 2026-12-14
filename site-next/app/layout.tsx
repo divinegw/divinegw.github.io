@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { cn } from "@/lib/utils";
-import { TooltipProvider } from "@/components/ui/tooltip";
-import { Toaster } from "@/components/ui/sonner";
 
 // Fontes servidas pelo próprio site (OFL; licenças em public/assets/fonts/).
 const inter = localFont({
@@ -50,8 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Pular para o conteúdo
         </a>
-        <TooltipProvider>{children}</TooltipProvider>
-        <Toaster />
+        {children}
       </body>
     </html>
   );

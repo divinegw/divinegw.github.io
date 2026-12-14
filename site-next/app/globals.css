@@ -232,3 +232,6 @@
   /* rótulo em caixa alta (INSCRIÇÕES) */
   .rotulo { font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 }
+html:has(dialog[data-visor][open]) {
+  overflow: hidden;
+}

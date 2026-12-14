@@ -6,13 +6,13 @@
 //   </Abas>
 //   rotulo: nome do grupo de abas para o leitor de tela · inicial: índice da aba aberta (0 = primeira)
 // Teclado: Tab entra na aba ativa; ← → trocam (dão a volta); Home e End vão à primeira e à última;
-// Tab de novo vai para o painel. Sem JavaScript (sem a classe .js no <html>) e no PDF, todos os painéis
+// Tab de novo vai para o painel. Sem JavaScript (sem a classe .js no <html>), todos os painéis
 // aparecem, cada um com o seu título, e a fileira de abas some.
-interface Props { rotulo: string; inicial?: number; class?: string }
-const { rotulo, inicial = 0, class: extra } = Astro.props;
+interface Props { rotulo: string; inicial?: number; class?: string; id?: string }
+const { rotulo, inicial = 0, class: extra, id } = Astro.props;
 const g = globalThis as { __abas?: number };
 g.__abas = (g.__abas ?? 0) + 1;
-const base = `abas-${g.__abas}`;
+const base = id ?? `abas-${g.__abas}`;
 
 const html = await Astro.slots.render('default');
 const titulos = [...html.matchAll(/<p class="aba-titulo">([\s\S]*?)<\/p>/g)].map((m) => m[1]);

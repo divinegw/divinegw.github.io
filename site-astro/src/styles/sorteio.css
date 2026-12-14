@@ -343,10 +343,6 @@ select.campo-entrada option{background:var(--surface);color:var(--text);}
   .sorteio-form > .btn-lg{width:100%;}
   .historico-lista li{grid-template-columns:minmax(0,1fr);}
 }
-@media print{
-  .sorteio-form, .roleta, .resultado-acoes, .historico, .inscricao-form{display:none !important;}
-}
-
 /* ---------- Página de um sorteio: caminho de volta ---------- */
 .sala-nav{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-5);font-size:var(--fs-sm);font-weight:var(--fw-semibold);}
 .sala-nav a{display:inline-flex;align-items:center;gap:var(--space-1-5);min-height:var(--space-6);text-decoration:none;color:var(--text-soft);}

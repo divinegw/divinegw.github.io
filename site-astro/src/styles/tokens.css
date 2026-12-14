@@ -62,7 +62,7 @@
   --silver-500:#9a9fa6;
   --silver-700:#6c727a;
 
-  /* papel do PDF: o único branco puro, só na impressão */
+  /* Fundo branco usado nas amostras de contraste da vitrine. */
   --paper:#ffffff;
 
 
@@ -292,14 +292,6 @@
   /* compatibilidade com estilos inline antigos */
   --texto-soft:var(--text-soft); --azul-esc:var(--accent-text);
   color-scheme:light;
-}
-
-/* No PDF a página tem ~690px de largura: a escala fluida fica no tamanho de desktop. */
-@media print{
-  :root{
-    --fs-fluid-title:21px; --fs-fluid-lead:18px; --fs-fluid-art:26px;
-    --fs-fluid-h2:36px; --fs-fluid-feature:44px; --fs-fluid-h1:64px;
-  }
 }
 
 /* =====================================================================

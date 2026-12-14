@@ -16,6 +16,13 @@
 # next.js
 /.next/
 /out/
+/public/assets/institucional/
+/public/assets/guias/
+/public/assets/catalogo/
+/public/assets/og/*.jpg
+!/public/assets/og/sorteio.jpg
+/public/downloads/arcdps-zyanore.zip
+/conteudo/gerado/
 
 # production
 /build

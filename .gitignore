@@ -1,30 +1,42 @@
-# Gerado
+# Dependências e saídas locais
 node_modules/
+.next/
 site-astro/dist/
 site-astro/.astro/
+*.tsbuildinfo
+*.log
+coverage/
+playwright-report/
+test-results/
 
-# Material de trabalho grande (capturas, protótipos): fica só no computador de quem mantém
-/design-system/
-# planos da skill improve-ui (auditoria de deriva; ver CLAUDE.md)
-design-plans/
-site-astro/comparacao/
-
-# Claude: só os agentes, a skill voz-divine e as configurações do projeto vão para o repositório.
-# As skills de terceiros estão listadas em .claude/SKILLS.md, com o link de cada uma.
-.claude/*
-!.claude/agents/
-!.claude/settings.json
-!.claude/launch.json
-!.claude/SKILLS.md
-!.claude/skills/
-.claude/skills/*
-!.claude/skills/voz-divine/
-.claude/settings.local.json
-
-# Sistema
+# Ambiente e ferramentas pessoais
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+/.agents/
+/.claude/
+/.codex/
+AGENTS.md
+/CLAUDE*.md
+/SKILLS.md
+.vscode/
+.idea/
 Thumbs.db
 desktop.ini
 .DS_Store
 
-# Notas locais do Claude
-CLAUDE.local.md
+# Protótipos, capturas e documentos de trabalho
+/design-system/
+/explorations/
+design-plans/
+site-astro/comparacao/
+/APLICACAO-*.md
+/CONFERENCIA-*.md
+/PROPOSTA-*.md
+/REVISAO-*.md
+/*-texto-final.md
+/ROADMAP.md
+/site-astro/AUDITORIA.md
+/site-astro/RELATORIO.md

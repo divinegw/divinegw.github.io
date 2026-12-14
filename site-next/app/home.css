@@ -1,0 +1,23 @@
+.home-capa {
+  position: relative;
+  isolation: isolate;
+  background: url('/assets/artes/endgame-1600.webp') 52% 34% / cover no-repeat;
+}
+.home-capa::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(0deg, #0b0b0c, #0b0b0c00 55%), linear-gradient(90deg, #0b0b0cf5 8%, #0b0b0cbf 43%, #0b0b0c00 80%);
+}
+.home-capa-texto { padding-block: 100px 78px; }
+.home-capa-titulo { max-width: 12ch; font-size: clamp(2.25rem, 5.7vw, 4.5rem); line-height: 1.05; }
+@media (max-width: 899px) {
+  .home-capa-texto { padding-block: 76px 60px; }
+}
+@media (max-width: 719px) {
+  .home-capa { background-image: url('/assets/artes/endgame-640.webp'); background-position: 52% 34%; }
+  .home-capa::before { background: linear-gradient(0deg, #0b0b0c 5%, #0b0b0ce8 56%, #0b0b0c33 94%); }
+  .home-capa-texto { padding-block: 100px 28px; }
+  .home-capa-titulo { font-size: clamp(2.25rem, 10.1vw, 3.25rem); }
+}

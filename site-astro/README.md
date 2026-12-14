@@ -1,7 +1,7 @@
 # Manual DIVINE em Astro
 
 O site da guilda, gerado com Astro a partir de Markdown/MDX.
-Mesmas URLs (`/`, `/guias/<guia>.html`, `/pdfs/<guia>.pdf`) e mesmas âncoras (`#secao-1`, `#spirit-vale`...).
+Mesmas URLs (`/`, `/guias/<guia>.html`) e mesmas âncoras (`#secao-1`, `#spirit-vale`...).
 
 ## Rodar
 
@@ -9,13 +9,15 @@ Mesmas URLs (`/`, `/guias/<guia>.html`, `/pdfs/<guia>.pdf`) e mesmas âncoras (`
 npm ci
 npm run dev       # abre em http://localhost:4321/ e atualiza ao salvar
 npm run build     # gera dist/ (site inteiro)
-npm run pdf       # só sob demanda: gera os PDFs completos em dist/pdfs/<guia>.pdf (precisa do build antes)
-npm run pdf-aviso # grava em dist/pdfs/ um aviso de uma página (link do guia) onde não houver PDF completo
 npm run preview   # serve o dist/ em http://localhost:4321/
-npm run qa        # testes: contraste, sumário, imagens, erros (e PDFs em branco, se houver PDFs completos)
+npm run qa        # roteamento, sumário, auditoria no navegador
 ```
 
-Navegador dos testes e dos PDFs: Edge no Windows, Chrome no Linux e no macOS (`PDF_CHANNEL` troca). Quem publica é o GitHub Actions (`../.github/workflows/site.yml`); o `../publicar.ps1` testa aqui e faz o push.
+Os testes usam Chrome no modo headless atual. No Windows, o Edge é a alternativa. Use `BROWSER_CHANNEL` para escolher o canal. O `../publicar.ps1` testa aqui e faz o push para o GitHub Actions publicar.
+
+Para acompanhar pela janela do navegador, defina `$env:PLAYWRIGHT_HEADED='1'` no PowerShell antes de rodar o comando. A opção vale para o QA completo e os testes de estresse do Next. Use `$env:PLAYWRIGHT_HEADED='0'` para voltar ao modo headless.
+
+Rode o QA após juntar as duas builds, como indicado no [README do Next](../site-next/README.md#comandos). O comando falha se o contrato de links quebrar, o sumário perder links ou não chegar ao destino, uma página auditada não abrir, houver rolagem horizontal, imagem quebrada ou exceção em JavaScript. Contraste, alvos de toque e outros avisos da auditoria continuam no relatório para revisão.
 
 ## Onde fica cada coisa
 
@@ -161,7 +163,6 @@ um provedor de <Efeito nome="quickness" />               boon/condition com íco
 `Recurso` e `Dungeon` continuam com o mesmo jeito de escrever; na Fase 3 o nome deles virou título (h3).
 
 Listas numeradas (`<ol class="steps">`) ficam em HTML dentro do `.mdx` (exemplo no `endgame.mdx`). Tabela: `<Tabela>`; "A vira B": `<Mapa>`. Nota, Destaque, Emoji e `<table class="map">` saíram na Fase 5. Onde cada componente entra: `DESIGN-codex.md` › Aplicação nos guias.
-Em Recursos Úteis, `quebra: false` no frontmatter faz os capítulos seguirem na mesma página do PDF.
 
 ## Guia novo
 

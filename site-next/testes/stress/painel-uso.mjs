@@ -1,14 +1,29 @@
-﻿// Uso do painel com a camada falsa: abrir e fechar 10 vezes, entrar, reduzir movimento, sortear, tirar, confirmar.
+// Uso do painel com a camada falsa: abrir e fechar 10 vezes, entrar, reduzir movimento, sortear, tirar, confirmar.
 // Uso, com o `npm run dev` no ar:  node testes/stress/painel-uso.mjs [url-base]
-import path from 'node:path';
-import { createRequire } from 'node:module';
-import { fileURLToPath } from 'node:url';
-const aqui = path.dirname(fileURLToPath(import.meta.url));
-const { chromium } = createRequire(path.join(aqui, '../../../site-astro/package.json'))('playwright-core');
+import abrirNavegador from '../../../site-astro/scripts/navegador.cjs';
 const BASE = process.argv[2] || 'http://localhost:3010/sorteio';
-const b = await chromium.launch({ channel: process.platform === 'win32' ? 'msedge' : 'chrome', headless: true });
-const ok = (nome, cond, extra = '') => console.log(`${cond ? 'OK   ' : 'FALHA'} ${nome} ${extra}`);
-const nova = async (opts = {}) => { const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, ...opts }); const pg = await ctx.newPage(); pg.erros = []; pg.on('pageerror', (e) => pg.erros.push(e.message)); pg.on('console', (m) => m.type() === 'error' && pg.erros.push(m.text().slice(0, 140))); return pg; };
+const b = await abrirNavegador();
+const ok = (nome, cond, extra = '') => {
+  console.log(`${cond ? 'OK   ' : 'FALHA'} ${nome} ${extra}`);
+  if (!cond) process.exitCode = 1;
+};
+const nova = async (opts = {}) => {
+  const ctx = await b.newContext({ viewport: { width: 1280, height: 900 }, ...opts });
+  // A navegação volta à lista pública. Sirva a lista vazia e o ícone de exemplo localmente.
+  await ctx.route('https://firestore.googleapis.com/**', (route) => {
+    if (new URL(route.request().url()).pathname.endsWith(':runQuery')) return route.fulfill({ json: [] });
+    return route.abort();
+  });
+  await ctx.route('https://render.guildwars2.com/**', (route) => route.fulfill({
+    contentType: 'image/svg+xml',
+    body: '<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"/>',
+  }));
+  const pg = await ctx.newPage();
+  pg.erros = [];
+  pg.on('pageerror', (e) => pg.erros.push(e.message));
+  pg.on('console', (m) => m.type() === 'error' && pg.erros.push(m.text().slice(0, 140)));
+  return pg;
+};
 
 // 1. abrir e fechar 10 vezes
 {
@@ -76,10 +91,10 @@ const nova = async (opts = {}) => { const ctx = await b.newContext({ viewport: {
   await pg.getByRole('button', { name: 'Voltar' }).click();
   await pg.getByRole('button', { name: 'Gerenciar' }).click();
   await pg.getByRole('button', { name: /Tirar Aurelia/ }).click();
-  await pg.getByRole('button', { name: /^Tirar Aurelia/ }).last().click();
-  await pg.waitForTimeout(600);
+  await pg.getByRole('alertdialog').getByRole('button', { name: 'Tirar', exact: true }).click();
+  await pg.getByText(/saiu do sorteio e pode entrar de novo/).waitFor();
   ok('tirou: 39 na lista', (await pg.locator('[aria-labelledby=part-tit] ul > li').count()) === 39);
-  ok('transparência mostra 1 tirada', (await pg.getByText('1 inscrição foi tirada').count()) === 1);
+  ok('tirou sem registrar bloqueio', (await pg.getByText(/bloqueado neste sorteio/).count()) === 0);
   await pg.getByRole('button', { name: 'Concluir' }).click();
   await pg.getByRole('button', { name: 'Sortear agora' }).click();
   await pg.getByRole('button', { name: 'Sortear', exact: true }).click();
@@ -102,7 +117,7 @@ const nova = async (opts = {}) => { const ctx = await b.newContext({ viewport: {
   ok('botão de trocar travado antes do fim', (await og.getByRole('button', { name: 'Sortear outra pessoa' }).getAttribute('aria-disabled')) === 'true');
   await og.evaluate(() => window.__divineFalso.avancar(30000));
   await og.getByRole('button', { name: /Sortear 2 outras pessoas/ }).click({ timeout: 5000 });
-  await og.getByRole('button', { name: /Sortear 2 outras pessoas/ }).last().click();
+  await og.getByRole('alertdialog').getByRole('button', { name: 'Sortear 2 outras pessoas', exact: true }).click();
   await og.waitForTimeout(800);
   ok('trocou: histórico mostra 1 refeito', (await og.getByText('foi refeito 1 vez').count()) === 1);
   ok('sem erro no console', pg.erros.length + og.erros.length === 0, [...pg.erros, ...og.erros].join(' | '));

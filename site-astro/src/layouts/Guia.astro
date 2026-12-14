@@ -7,12 +7,12 @@ import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
 import Cabeca from '../components/Cabeca.astro';
 import Cabecalho from '../components/Cabecalho.astro';
-import Emblema from '../components/Emblema.astro';
+import LogoDivine from '../components/LogoDivine.astro';
 import Sumario, { type ItemSumario } from '../components/Sumario.astro';
 import ProximoGuia from '../components/ProximoGuia.astro';
 import Rodape from '../components/Rodape.astro';
 import CopiarLink from '../components/CopiarLink.astro';
-import { AVISO, SITE } from '../site';
+import { SITE } from '../site';
 
 export type { ItemSumario };
 interface Props { entry: CollectionEntry<'guias'>; toc: ItemSumario[] }
@@ -34,7 +34,7 @@ const autores = autor === undefined ? [] : Array.isArray(autor) ? autor : [autor
     <Image class="hero-banner-img" src={arte} alt="" widths={[...new Set([640, 768, 1024, 1600, 2560, Math.min(arte.width, 3840)])].filter((w) => w <= arte.width)} sizes="100vw" loading="eager" fetchpriority="high" layout="full-width" style={`object-position:${foco}`} />
   </div>
   <div class="hero-inner">
-    <Emblema tamanho="lg" />
+    <LogoDivine altura={40} class="hero-logo" />
     <h1>{title}</h1>
     <p class="hero-sub">DIVINE · Guild Wars 2</p>
     <p class="hero-desc">{description}</p>
@@ -52,11 +52,6 @@ const autores = autor === undefined ? [] : Array.isArray(autor) ? autor : [autor
   <main id="conteudo" class="content conteudo-guia">
     <slot />
     <ProximoGuia atual={entry.id} />
-    {/* só no PDF (o rodapé não sai na impressão): o aviso obrigatório da ArenaNet tem que ir junto do conteúdo */}
-    <aside class="aviso-impresso" aria-label="Aviso legal">
-      <p>{AVISO.fa} Créditos e licenças: <a href="https://divinegw.github.io/creditos.html">divinegw.github.io/creditos.html</a></p>
-      <p lang="en">{AVISO.arenanet}</p>
-    </aside>
   </main>
 </div>
 </div>

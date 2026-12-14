@@ -17,7 +17,7 @@ Manual da Guilda DIVINE: guias de Raids, Fractals, Dungeons, Endgame e Recursos 
 
 ## Positioning
 
-Guia em português do Brasil na voz da guilda, com vídeo de cada boss gravado pela própria DIVINE e artes próprias. O sorteador dá a todo resultado um código que qualquer pessoa usa para refazer a conta e conferir que ninguém mexeu.
+Guias em português do Brasil na voz da guilda, com artes próprias e vídeos de cada boss. A página de créditos identifica os criadores da comunidade. O sorteador dá a todo resultado um código que qualquer pessoa pode usar para conferir a conta.
 
 ## Operating Context
 
@@ -27,23 +27,22 @@ Guia em português do Brasil na voz da guilda, com vídeo de cada boss gravado p
 
 ## Capabilities and Constraints
 
-- Site estático em Astro (`site-astro/`), com o código aberto em `divinegw/divinegw.github.io`. O GitHub Actions testa cada pull request e publica no GitHub Pages a cada push na `main` (o dono envia com `publicar.ps1`). Publicar só com pedido explícito do dono.
+- Site estático em migração de Astro (`site-astro/`) para Next.js (`site-next/`), com código aberto em `divinegw/divinegw.github.io`. O Next gera o sorteio e a página de ganhadores. A lista `ROTAS`, em `site-next/scripts/juntar.mjs`, determina o que entra no site híbrido. O GitHub Actions testa cada pull request e publica no GitHub Pages a cada push na `main`. Publique com `publicar.ps1` somente quando o mantenedor pedir.
 - **Custo zero:** GitHub Pages e Firebase no plano grátis (Spark). Nenhum recurso pago.
 - **Tudo em PT-BR** para quem lê.
-- **URLs e âncoras fixas** (`/guias/<guia>.html`, `/pdfs/<guia>.pdf` e os ids das seções): há links para elas no Discord.
-- **Sem PDF** no site desde 19/11/2026 (só sob pedido, com `publicar.ps1 -ComPdf`).
+- **URLs e âncoras fixas** (`/guias/<guia>.html` e os IDs das seções): há links para elas no Discord.
 - **Nada de copiar ou traduzir lore nem texto da wiki ou da ArenaNet.** Descrições de itens e prêmios são escritas com palavras próprias.
 - Sorteio ao vivo: Firebase (Firestore + login anônimo ou Google), regras em `firebase/firestore.rules`; registro permanente em Ganhadores; busca de item pela wiki e pela API oficial do jogo.
 
 ## Brand Commitments
 
-- Voz da guilda definida em `VOZ.md` (Parceiro de guilda): fala com "você", "nós" quando é a guilda, palavra de jogador, sem cara de manual. Todo texto passa por voz-divine, humanizer-pt-br e clarify (só em instrução).
+- [`VOZ.md`](VOZ.md) define como a guilda escreve. Os guias explicam o que acontece na luta e orientam a próxima decisão do jogador. A interface usa os termos que o jogador encontra no site ou no jogo.
 - Visual: `DESIGN.md` (sistema novo, site-next/, só escuro, ouro); o site em Astro, enquanto no ar, segue `site-astro/DESIGN-codex.md`.
 - Nada de atribuição a ferramentas de IA em commits, no site ou nos textos.
 
 ## Evidence on Hand
 
-- Guias em `site-astro/src/content/guias/*.mdx`, com vídeos da guilda.
+- Guias em `site-astro/src/content/guias/*.mdx` e créditos de vídeo em `site-astro/src/creditos.ts`.
 - Artes dos guias (galeria de wallpapers) e logo em `design-system/logo/`.
 - Não há depoimentos, números de público ou parcerias registrados: não inventar.
 
@@ -56,4 +55,4 @@ Guia em português do Brasil na voz da guilda, com vídeo de cada boss gravado p
 
 ## Accessibility & Inclusion
 
-WCAG 2.2 AA como piso: contraste nos temas claro e escuro, alvos de toque, foco visível, leitor de tela e "reduzir movimento". O `npm run qa` checa contraste, overflow, alvos e links em celular e computador, nos dois temas.
+WCAG 2.2 AA é a referência para contraste, alvos de toque, foco visível, leitura por tecnologia assistiva e preferência por movimento reduzido. O `npm run qa` confere contraste, rolagem horizontal, alvos e links em celular e computador. O Astro oferece os temas claro e escuro. O Next usa o tema escuro e é testado com as duas preferências de cor do navegador.

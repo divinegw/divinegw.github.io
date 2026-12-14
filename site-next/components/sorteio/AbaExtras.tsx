@@ -5,6 +5,7 @@ import { CircleAlertIcon, CoinsIcon, DicesIcon, SwordsIcon } from "lucide-react"
 
 import { Campo } from "@/components/divine/Campo"
 import { Vazio } from "@/components/divine/Vazio"
+import { hrefPagina } from "@/components/divine/navegacao"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Select } from "@/components/ui/select"
@@ -175,7 +176,7 @@ function ResultadoConteudo({ s, refTitulo, aoAnunciar }: { s: SaidaConteudo; ref
         <div className="grid justify-items-start gap-1">
           <p className="text-title font-bold [overflow-wrap:anywhere]">{s.saiu[0].t}</p>
           <p className="text-small text-muted-foreground">{s.saiu[0].onde}</p>
-          <a href={s.saiu[0].h} className={linkClasse}>Ver no guia<span className="sr-only">: {s.saiu[0].t}</span></a>
+          <a href={hrefPagina(s.saiu[0].h)} className={linkClasse}>Ver no guia<span className="sr-only">: {s.saiu[0].t}</span></a>
         </div>
       ) : (
         <ol className="grid gap-3">
@@ -185,7 +186,7 @@ function ResultadoConteudo({ s, refTitulo, aoAnunciar }: { s: SaidaConteudo; ref
               <span className="grid min-w-0 justify-items-start gap-0.5">
                 <strong className="font-semibold [overflow-wrap:anywhere]">{x.t}</strong>
                 <span className="text-small text-muted-foreground">{x.onde}</span>
-                <a href={x.h} className={linkClasse}>Ver no guia<span className="sr-only">: {x.t}</span></a>
+                <a href={hrefPagina(x.h)} className={linkClasse}>Ver no guia<span className="sr-only">: {x.t}</span></a>
               </span>
             </li>
           ))}

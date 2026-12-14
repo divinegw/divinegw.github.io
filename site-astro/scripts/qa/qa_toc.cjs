@@ -1,11 +1,10 @@
 // Testa o sumário lateral: clica em cada link de cada guia e confere se o item marcado é o clicado
 // e se a seção de destino chegou à tela. Também testa a rolagem manual até o fim da página.
-const { chromium } = require('playwright-core');
-const path = require('path');
+const abrirNavegador = require('../navegador.cjs');
 const SITE = process.argv[2];
 const guias = ['raids', 'fractals', 'dungeons', 'endgame', 'recursos-uteis', 'cursores'];
 (async () => {
-  const b = await chromium.launch({ channel: process.env.PDF_CHANNEL || (process.platform === 'win32' ? 'msedge' : 'chrome'), headless: true });
+  const b = await abrirNavegador();
   let falhas = 0;
   for (const g of guias) {
     // Rolagem suave ligada (como o visitante vê): o título tem de parar logo abaixo do cabeçalho fixo,
@@ -37,6 +36,7 @@ const guias = ['raids', 'fractals', 'dungeons', 'endgame', 'recursos-uteis', 'cu
     await pg.goto(SITE + '/guias/' + g + '.html', { waitUntil: 'load' });
     const hrefs = await pg.$$eval('.sidebar .toc a[href^="#"]', as => as.map(a => a.getAttribute('href')));
     const erros = [];
+    if (!hrefs.length) erros.push('sumário sem links');
     for (const href of hrefs) {
       await pg.click(`.sidebar .toc a[href="${href}"]`);
       await parado();

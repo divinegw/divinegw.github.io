@@ -1,10 +1,9 @@
 ﻿# Publica o site: testa aqui e envia para o GitHub. Quem gera e publica é o GitHub Actions (.github/workflows/site.yml).
 # Uso (na pasta do projeto):  powershell -ExecutionPolicy Bypass -File .\publicar.ps1 -Mensagem "Corrige a wing 3"
 # Sem mudança nova para registrar, só envia o que já está commitado.
-# PDFs completos (sob demanda):  .\publicar.ps1 -ComPdf   (pede ao Actions uma publicação com PDF)
 # Pular os testes locais (o Actions roda de novo de qualquer jeito):  -SemTeste
 # Primeira vez neste computador: gh auth login --web
-param([string]$Mensagem, [string]$Corpo, [switch]$ComPdf, [switch]$SemTeste)
+param([string]$Mensagem, [string]$Corpo, [switch]$SemTeste)
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 
@@ -29,7 +28,6 @@ if (-not $SemTeste) {
       & npm run build; if ($LASTEXITCODE) { throw 'A build do site-next falhou; nada foi publicado.' }
       & node scripts/juntar.mjs; if ($LASTEXITCODE) { throw 'A junção do site-next falhou; nada foi publicado.' }
     } finally { Pop-Location }
-    & npm run pdf-aviso; if ($LASTEXITCODE) { throw 'Os PDFs de aviso falharam; nada foi publicado.' }
     Write-Host '2/3  Rodando os testes...' -ForegroundColor Cyan
     & npm run qa; if ($LASTEXITCODE) { throw 'Os testes falharam; nada foi publicado.' }
   } finally { Pop-Location }
@@ -47,8 +45,4 @@ if ($LASTEXITCODE) { throw 'Seu commit conflita com algo que entrou no GitHub. R
 git push origin main
 if ($LASTEXITCODE) { throw 'O push falhou (veja a mensagem acima).' }
 
-if ($ComPdf) {
-  & gh workflow run site.yml --ref main -f pdf=true
-  if ($LASTEXITCODE) { throw 'Não consegui pedir a publicação com PDF.' }
-}
 Write-Host 'Enviado. O GitHub leva de 2 a 5 minutos para testar e publicar: https://github.com/divinegw/divinegw.github.io/actions' -ForegroundColor Green

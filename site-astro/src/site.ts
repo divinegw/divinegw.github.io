@@ -13,7 +13,7 @@ export const SITE = {
   atualizado: 'nov. 2026', atualizadoISO: '2026-11', // data no topo de cada guia ("Atualizado em …")
 };
 
-// Avisos legais: rodapé do site, fim de cada PDF e página de créditos.
+// Avisos legais: rodapé do site e página de créditos.
 //   FA: a frase de site de fã, em português.
 //   ARENANET: o aviso obrigatório, em inglês e SEM ALTERAÇÃO (Content Terms of Use, II.5, versão de 28/10/2025,
 //   https://www.arena.net/en/legal/content-terms-of-use). Se a ArenaNet mudar o texto, troque aqui.
@@ -23,8 +23,8 @@ export const AVISO = {
   direitos: 'Textos e marca da guilda: todos os direitos reservados.', // depois de "© <ano> Guilda DIVINE."
 };
 
-// Os 5 guias, na ordem de leitura. Essa ordem vale para a página inicial, o rodapé e o "Próximo guia"
-// do fim de cada guia (o último não tem próximo).
+// Seleção editorial na ordem de leitura, usada na navegação e no "Próximo guia".
+// Na home do Next, esses dados complementam os cartões descobertos pelo catálogo.
 //   guia  = nome do arquivo em src/content/guias/ (a arte do card vem do guia)
 //   marca = ícone do canto do card, sempre branco: ícone Lucide ou arquivo de src/assets/icones/;
 //           "mono-…" é um PNG branco de fundo transparente, mostrado no tamanho dos ícones Lucide
@@ -52,6 +52,9 @@ export const GUIAS: GuiaInfo[] = [
 
 // "Comece por aqui" na página inicial: os guias da trilha, em ordem. Os outros aparecem em "Mais guias".
 export const TRILHA = ['endgame', 'fractals', 'raids'];
+
+// Os MDX ainda ficam na coleção enquanto os cartões e o sorteio do Astro usam seus dados.
+export const GUIAS_NEXT: ReadonlySet<string> = new Set(['fractals', 'raids', 'endgame', 'dungeons', 'cursores', 'recursos-uteis']);
 
 export const guiaInfo = (slug: string) => GUIAS.find((g) => g.guia === slug);
 export const proximoGuia = (slug: string) => {

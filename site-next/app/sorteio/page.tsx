@@ -26,7 +26,7 @@ export default function Page() {
       <BarraTopo atual="sorteio" />
       <TopoArte arte="dungeons" />
       {/* o título da página sobe e fica sobre a parte de baixo da arte, como no site de hoje */}
-      <main id="conteudo" tabIndex={-1} className="relative mx-auto -mt-28 max-w-page px-4 pb-16 min-[900px]:-mt-32 min-[900px]:px-8 focus-visible:outline-none">
+      <main id="conteudo" tabIndex={-1} data-foco-sem-aviso="" className="relative mx-auto -mt-28 max-w-page scroll-mt-20 px-4 pb-16 min-[900px]:-mt-32 min-[900px]:scroll-mt-24 min-[900px]:px-8 focus-visible:outline-none">
         <PaginaSorteio conteudo={conteudo} />
       </main>
       <Rodape atual="sorteio" />

@@ -1,6 +1,12 @@
 ---
 title: 'Guia de Endgame'
-description: 'Entenda o básico do conteúdo em grupo, de tipos de dano, boons e builds até ArcDPS, e chegue sabendo como entrar em um squad.'
+description: 'Como escolher sua função, testar a build e encontrar um grupo para a primeira Raid ou Fractal. O guia também explica como acompanhar seu desempenho com o ArcDPS.'
+taxonomia:
+  jogo: gw2
+  categoria: endgame
+  tipo: guia
+  nivel: iniciante
+  revisadoEm: '2026-12-14'
 arte: ../../assets/guias/endgame/arte.webp
 foco: '52% 34%'
 autor: ['Raishin', 'Zyanore']
@@ -9,15 +15,17 @@ sumario:
 ---
 ## Fundamentos
 
-Aprenda o vocabulário e as regras de combate que todo squad usa, para acompanhar qualquer explicação de boss.
-
 <Card icone="swords">
 
 ### Introdução
 
-Antes do primeiro squad, vale entender como o conteúdo em grupo funciona. Aqui você aprende o básico que serve para Dungeons, Raids e Fractals: sua **build** (o conjunto de equipamento, traits e skills do personagem), sua função no grupo e como ela se encaixa no trabalho em equipe.
+Antes do primeiro squad de Raid (grupo de até dez jogadores), vale entender como o conteúdo em grupo funciona. Aqui você aprende o básico que serve para Dungeons, Raids e Fractals: sua **build**, sua função no grupo e como ela se encaixa no trabalho em equipe. A build reúne o equipamento, as skills e as traits (talentos que mudam o comportamento das skills) do personagem.
 
-O guia começa no **aprendizado individual** e termina na **prática em grupo**. Siga as etapas na ordem, porque cada uma prepara a próxima.
+No nível 80, você já pode experimentar uma Raid em Quickplay. O jogo monta o grupo e você pode participar mesmo sem a expansão daquele encontro. Para aprender uma luta específica com outros jogadores, uma opção é procurar um squad de treino no Looking for Group (LFG). O treino no Golem e o ArcDPS são opcionais.
+
+**Primeira Fractal.** No nível 80, abra **Looking for Group → Fractals of the Mists → Initiate Scales 1-25** e procure um grupo para a escala 1. A escala é o nível de dificuldade escolhido nas Fractals. A entrada fica em Fort Marriner, em Lion's Arch. Essa escala não exige Agony Resistance (a defesa contra o dano da Agony nas Fractals).
+
+Quer jogar agora? O caminho mínimo é curto: personagem no nível 80, equipamento Exotic com os atributos da build e a fila do Quickplay ou um treino no LFG, na seção [Primeiros passos](#primeiros-passos) deste guia. Todo o resto, teoria, Golem e ArcDPS, é referência para consultar quando precisar, não pré-requisito para entrar.
 
 <Banner imagem="endgame/endgame-introducao.webp" alt="Ilustração de um squad enfrentando a esfera do Nexus of Eternity numa arena de pedra" />
 
@@ -27,29 +35,27 @@ O guia começa no **aprendizado individual** e termina na **prática em grupo**.
 
 ### Tipos de dano
 
-Toda build causa dano de um destes três jeitos, e saber qual é o da sua ajuda a escolher e jogar a build certa.
+Uma build pode causar vários tipos de dano na mesma luta. Na escolha do equipamento, o que importa é de onde vem a maior parte do dano.
 
 <Item icone="zap">**Strike Damage**: também chamado de dano bruto ou dano "Power", porque aumenta com esse atributo. É **instantâneo** e pode ser um acerto crítico (a chance sobe com Critical Chance). A Armor do alvo (Toughness + Defense) reduz esse dano.</Item>
 
-<Item icone="biohazard">**Condition Damage**: dano causado pelas conditions <Efeito nome="burning" soIcone semBalao /> <Efeito nome="bleeding" soIcone semBalao /> <Efeito nome="poisoned" soIcone semBalao /> <Efeito nome="confusion" soIcone semBalao /> <Efeito nome="torment" soIcone semBalao /> aplicadas no alvo, que tiram a vida dele aos poucos. Aumenta diretamente com **Condition Damage** e indiretamente com **Condition Duration** (a duração das conditions).</Item>
+<Item icone="biohazard">**Condition Damage** aumenta o dano de Bleeding, Burning, Poisoned, Confusion e Torment. Com mais Condition Duration, esses efeitos podem durar mais tempo no alvo.</Item>
 
 <Item icone="droplet">**Lifesteal Damage**: dano que **tira vida** de um alvo e a devolve para você como cura. Várias skills e buffs causam esse dano.</Item>
 
 </Card>
 
-<Card icone="sparkles" sumario="Boons e Boon Corrupt">
+<Card icone="sparkles">
 
 ### Boons
 
-No squad, os **boons** fazem a diferença: efeitos positivos que ficam em um jogador e ajudam muito em combate. Para o melhor desempenho, Quickness, Alacrity, Might, Fury e Protection precisam estar ativos em todo o squad o tempo todo (**100% de uptime**).
+Uptime é a parte da luta em que um efeito fica ativo. Se você ficou 45 segundos com Quickness em uma luta de 60 segundos, teve 75% de uptime. Em um grupo organizado, os suportes combinam quem mantém Quickness e quem mantém Alacrity. Já Stability pode fazer mais diferença logo antes de um ataque que derruba o grupo.
 
-Os outros boons você usa só de vez em quando: para evitar dano e mecânicas, para algumas classes funcionarem bem ou para uma luta específica. A maioria dura no máximo 30 segundos, por isso entram só quando a luta pede.
-
-<Item icone="quickness">**Quickness**: suas skills ficam **50%** mais rápidas de usar (na prática, ~33% menos tempo de conjuração).</Item>
+<Item icone="quickness">**Quickness** acelera em 50% a ativação das skills afetadas. Uma dessas skills que levaria 3 segundos passa a levar 2.</Item>
 
 <Item icone="alacrity">**Alacrity**: suas skills recarregam **25%** mais rápido (levam 80% do tempo, ou seja, −20%).</Item>
 
-<Item icone="might">**Might**: aumenta Power e Condition Damage. Stack máximo de 25. No level 80, +750 de cada atributo (+30 por stack).</Item>
+<Item icone="might">**Might** aumenta Power e Condition Damage. Cada aplicação pode somar cargas, chamadas stacks. No nível 80, cada carga dá 30 de cada atributo, até 750 com 25 cargas.</Item>
 
 <Item icone="fury">**Fury**: aumenta Critical Chance em **25%**.</Item>
 
@@ -61,9 +67,9 @@ Os outros boons você usa só de vez em quando: para evitar dano e mecânicas, p
 
 <Item icone="resolution">**Resolution**: diminui o dano de Condition Damage recebido em **33%**.</Item>
 
-<Item icone="stability">**Stability**: protege contra controles de grupo, o CC (Stun, Daze, Float, Fear, Taunt, Knock Down etc.). Acumula até 25 stacks, e cada CC recebido consome stacks.</Item>
+<Item icone="stability">**Stability**: protege contra CC (efeitos de controle, explicados na seção [Defiance Bar](#defiance-bar-barra-de-cc)), como Stun, Daze, Float, Fear, Taunt e Knock Down. Acumula até 25 stacks, e cada CC recebido consome stacks.</Item>
 
-<Item icone="aegis">**Aegis**: bloqueia o próximo ataque recebido.</Item>
+<Item icone="aegis">**Aegis** bloqueia o próximo ataque que puder ser bloqueado. Um golpe fraco pode consumir o efeito antes do ataque que você queria evitar.</Item>
 
 <Item icone="resistance">**Resistance**: neutraliza os efeitos das conditions **Blinded, Chilled, Crippled, Fear, Immobile, Slow, Taunt, Weakness e Vulnerability**.</Item>
 
@@ -71,33 +77,33 @@ Os outros boons você usa só de vez em quando: para evitar dano e mecânicas, p
 
 </Card>
 
-<Card icone="tornado" semSumario>
+<Card icone="tornado">
 
 ### Boon Corrupt
 
-Algumas skills, traits e sigils do seu personagem transformam os boons de um alvo em conditions, e cada boon vira uma condition específica:
+Algumas skills transformam boons do inimigo em conditions. Se o alvo estiver com Stability e você corromper esse boon, ele recebe Fear. A tabela mostra o resultado de cada conversão.
 
-<Mapa legenda="Boon Corrupt" legendaOculta de="Boon" para="Condition" pares={[['aegis', 'burning'], ['alacrity', 'chilled'], ['fury', 'blinded'], ['might', 'weakness'], ['protection', 'vulnerability'], ['quickness', 'slow'], ['regeneration', 'poisoned'], ['resistance', 'chilled'], ['resolution', 'confusion'], ['stability', 'fear'], ['swiftness', 'crippled'], ['vigor', 'bleeding']]} />
+Esta tabela é consulta para depois. Na primeira partida, você não precisa decorar nenhuma conversão.
+
+<Mapa id="tabela-13" legenda="Boon Corrupt" legendaOculta de="Boon" para="Condition" pares={[['aegis', 'burning'], ['alacrity', 'chilled'], ['fury', 'blinded'], ['might', 'weakness'], ['protection', 'vulnerability'], ['quickness', 'slow'], ['regeneration', 'poisoned'], ['resistance', 'chilled'], ['resolution', 'confusion'], ['stability', 'fear'], ['swiftness', 'crippled'], ['vigor', 'bleeding']]} />
 
 </Card>
 
 ## Conceitos avançados
 
-Entenda como conditions, buffs e a Defiance Bar funcionam, para saber o que fazer quando o boss pedir.
-
 <Card icone="skull" sumario="Conditions (dano e CC)">
 
 ### Conditions
 
-Toda vez que você faz o boss queimar, sangrar ou ficar envenenado, está aplicando **conditions**: efeitos negativos que causam dano ou atrapalham o alvo. As de dano acumulam em intensidade, até 1500x. As de controle acumulam em duração, até 10 segundos. A **Vulnerability** para em 25 stacks.
+Toda vez que você faz o boss queimar, sangrar ou ficar envenenado, está aplicando **conditions**: efeitos negativos que causam dano ou atrapalham o alvo. As conditions de dano acumulam até 1.500 cargas de cada tipo. Vulnerability aumenta o dano recebido e acumula até 25 cargas. Já efeitos como Chilled e Crippled acumulam duração, até 10 segundos cada.
 
 Bosses e jogadores aplicam conditions. Se você joga de Condition DPS, elas são o seu foco, e por isso a role prioriza Condition Damage e Condition Duration.
 
 #### Conditions de dano
 
-<Item icone="bleeding">**Bleeding** e **<Efeito nome="burning" />**: ambas causam dano ao longo do tempo. O cálculo do dano é diferente, e o valor final do Burning é maior.</Item>
+<Item icone="bleeding">**Bleeding** e **<Efeito id="termo-50" nome="burning" />** causam dano ao longo do tempo. Cada nova carga soma dano enquanto durar.</Item>
 
-<Item icone="poisoned">**Poison**: dano ao longo do tempo e redução de **33%** da cura recebida.</Item>
+<Item icone="poisoned">**Poisoned**: dano ao longo do tempo e redução de **33%** da cura recebida.</Item>
 
 <Item icone="confusion">**Confusion**: dano ao longo do tempo e dano adicional quando o alvo ativa uma skill.</Item>
 
@@ -105,11 +111,11 @@ Bosses e jogadores aplicam conditions. Se você joga de Condition DPS, elas são
 
 #### Conditions de controle de grupo
 
-<Obs>Fazem CC enquanto estão ativas, ou seja, **causam dano à Defiance Bar** (a barra de CC do alvo, explicada mais abaixo).</Obs>
+<Obs>Quando a barra abaixo da vida do boss fica azul-esverdeada, efeitos de controle como Fear e Chilled ajudam a esvaziá-la. Vulnerability aumenta o dano que o boss recebe, mas não reduz essa barra.</Obs>
 
 <Item icone="blinded">**Blind**: anula o próximo ataque.</Item>
 
-<Item icone="chilled">**Chill**: diminui a velocidade de movimento em **66%** e aumenta o tempo de recarga de skills em **~40%**.</Item>
+<Item icone="chilled">**Chilled** reduz a velocidade de movimento em 66%. Se o efeito durar a recarga inteira, uma skill que voltaria em 10 segundos leva cerca de 16,6 segundos.</Item>
 
 <Item icone="crippled">**Cripple**: diminui a velocidade de movimento em **50%**.</Item>
 
@@ -117,13 +123,13 @@ Bosses e jogadores aplicam conditions. Se você joga de Condition DPS, elas são
 
 <Item icone="immobile">**Immobile**: impede o alvo de se mover, virar ou esquivar. O alvo ainda pode atacar. Teleportes ainda funcionam.</Item>
 
-<Item icone="slow">**Slow**: aumenta o tempo de animação de qualquer ação do alvo (skills, esquiva, movimentação).</Item>
+<Item icone="slow">**Slow** faz a ativação das skills demorar mais. Se o alvo já começou a usar uma skill, ela pode levar mais tempo para terminar.</Item>
 
 <Item icone="taunt">**Taunt**: força o alvo a ir até quem aplicou o efeito e atacá-lo. Todas as skills ficam desabilitadas, menos as Stun Breaks.</Item>
 
 <Item icone="weakness">**Weakness**: diminui em **50%** a recuperação da barra de dodge e faz **50%** dos acertos do alvo virarem *Glancing Blows* (metade do dano, sem crítico).</Item>
 
-<Item icone="vulnerability">**Vulnerability**: aumenta o Strike e Condition Damage que o alvo recebe em **1% por stack** (total 25%). Não é condition de dano e não reduz Break Bars.</Item>
+<Item icone="vulnerability">**Vulnerability**: aumenta o Strike e Condition Damage que o alvo recebe em **1% por stack** (total 25%).</Item>
 
 </Card>
 
@@ -131,19 +137,19 @@ Bosses e jogadores aplicam conditions. Se você joga de Condition DPS, elas são
 
 ### Buffs
 
-Antes de entrar na luta, confira seus **buffs**: são todos os efeitos positivos que afetam os jogadores, como boons, auras e boosts. Em conteúdo em grupo os buffs de combate são obrigatórios, porque mudam bastante o desempenho.
+Você pode manter um efeito de comida (Nourishment) e um de utilitário (Enhancement) ao mesmo tempo. Antes da luta, confira os dois ícones na barra de efeitos. Se o grupo pediu consumíveis, a build indica quais atributos procurar.
 
 <Item icone="apple">**Nourishment (Foods)**: consumíveis que dão atributos extras e outros benefícios. Em grupo, as mais comuns são as foods **Ascended**, feitas por Chef.<br/> <small>[Glossário das foods mais utilizadas →](https://snowcrows.com/guides/getting-started/guild-wars-2-food-glossary)</small></Item>
 
-<Item icone="wrench">**Enhancement (Utilities)**: consumíveis que aumentam um atributo específico. Vão dos simples (Sharpening Stones, Tuning Crystals) até os **Writs**, versões superiores que dão um ganho grande de DPS. São feitos por Weaponsmith, Huntsman, Artificier e Scribe (os Writs).</Item>
+<Item icone="wrench">Tuning Crystals são feitos por Artificer. Os Writs são feitos por Scribe e têm condições próprias para conceder o bônus.</Item>
 
 #### Outros buffs
 
-<Item icone="wind">**Superspeed**: +100% de velocidade de movimento em combate e +33% fora de combate.</Item>
+<Item icone="wind">**Superspeed** dobra sua velocidade ao correr para a frente em combate. Fora de combate, o aumento fica perto de 33%.</Item>
 
-<Item icone="shield">**Reinforced Armor**: +5% de Vitality e Defense. Você ganha usando as bigornas espalhadas pelo mundo.</Item>
+<Item icone="shield">Em PvE, uma bigorna concede **Reinforced Armor**, que aumenta em 5% a Vitality e em 5% a Defense do equipamento.</Item>
 
-<Item icone="sparkles">**Invulnerability**: imunidade a dano e conditions.</Item>
+<Item icone="sparkles">**Invulnerability** impede que você receba dano e novas conditions. As conditions que já estavam em você podem voltar a causar dano quando o efeito acabar.</Item>
 
 <Item icone="eye-off">**Stealth**: invisibilidade. Algumas estratégias de conteúdo em grupo usam esse efeito.</Item>
 
@@ -153,25 +159,21 @@ Antes de entrar na luta, confira seus **buffs**: são todos os efeitos positivos
 
 ### Defiance Bar (barra de CC)
 
-Quando alguém no squad pede CC, é a **Defiance Bar** que precisa cair. Ela aparece em vários pontos do jogo, principalmente em bosses: enquanto está ativa, todo CC que você usa só desconta da barra, sem o efeito normal. Quebre a barra e o alvo fica desabilitado ou vulnerável, e é por isso que o squad junta os CCs na hora certa.
-
-Para reduzir a barra, você usa **Soft CCs** (as conditions de controle listadas acima) ou **Hard CCs** instantâneos: Knockdown, Daze, Stun, Launch, Knockback, Pull, Float, Transform, Petrify, Freeze e Ward.
-
-Cada tipo de CC tira uma quantidade diferente da barra: o Stun causa entre 100 e 500 de dano instantâneo a ela, e o Fear, 100 de dano por segundo.
+CC é a sigla de Crowd Control, os efeitos de controle. Na descrição das suas skills, procure Defiance Break. Quando o grupo pedir CC, olhe a barra logo abaixo da vida do boss.
 
 #### Estados da Defiance Bar
 
 Você vê a barra logo abaixo da vida do alvo. As imagens abaixo são do Golem de treino.
 
-<Item icone="lock">**Travada**: o alvo é imune a qualquer tipo de CC. A barra aparece cinza e dividida em segmentos.</Item>
+<Item icone="lock">**Cinza e dividida em segmentos.** A barra está travada. Guarde suas skills de CC.</Item>
 
 ![Defiance Bar travada: barra cinza em segmentos](../../assets/guias/endgame/defiance-travada.webp "natural 520")
 
-<Item icone="activity">**Ativa**: os efeitos do CC não pegam no alvo, mas a barra diminui conforme o CC aplicado. A barra aparece azul.</Item>
+<Item icone="activity">**Azul-esverdeada.** Use CC agora. Stun reduz a barra de uma vez. Fear reduz a barra enquanto durar.</Item>
 
 ![Defiance Bar ativa: barra azul cheia](../../assets/guias/endgame/defiance-ativa.webp "natural 520")
 
-<Item icone="zap">**Quebrada**: o alvo fica desabilitado e imune a novos danos de CC até a barra se regenerar. A barra aparece laranja e vai enchendo de novo.</Item>
+<Item icone="zap">**Marrom ou alaranjada, enchendo de novo.** A barra está recarregando. O CC não reduz a barra nessa hora. O que acontece com o boss depois da quebra depende da luta.</Item>
 
 ![Defiance Bar quebrada: barra laranja se regenerando](../../assets/guias/endgame/defiance-quebrada.webp "natural 520")
 
@@ -179,13 +181,11 @@ Você vê a barra logo abaixo da vida do alvo. As imagens abaixo são do Golem d
 
 ## Seleção e montagem de builds
 
-Monte uma build que faz o que o squad espera de você, sem precisar inventar do zero.
-
 <Card icone="chart-column" sumario="Atributos (primários, secundários, derivados)">
 
 ### Atributos
 
-Para a build cumprir a sua função, você precisa dos **atributos** certos. No equipamento, eles vêm em combinações com nome de prefixo, como Berserker's, Viper's e Minstrel, entre outros.
+Berserker's, Viper's e Minstrel's são combinações de atributos. Antes de trocar uma peça, compare os atributos dela com os da build. Se o boss atacar quem tem mais Toughness, confira seu valor no Hero Panel (a tela do personagem, tecla <kbd>H</kbd>) e avise o grupo se ele for igual ou maior que o do tank.
 
 Você aumenta os atributos com o equipamento (armadura, armas e acessórios), com buffs consumíveis e boons, e com skills e traits.
 
@@ -241,105 +241,101 @@ Cada pessoa do squad assume uma **role**, a função que ela cumpre na luta. Cad
 
 #### Roles primárias
 
-<Item icone="swords">**DPS**: causa o máximo de dano por segundo. Tem duas variações: **Power DPS** (Strike Damage) e **Condition DPS** (Condition Damage). Vale ter as duas, porque cada cenário favorece um tipo.</Item>
+<Item icone="swords">Quem joga de **DPS** se concentra em causar dano.</Item>
 
-<Item icone="sword">**Support DPS**: causa dano e também fornece **<Efeito nome="quickness" />** ou **<Efeito nome="alacrity" />**. Trabalha em dupla com o Healer: um dá Quickness e o outro, Alacrity. Precisa manter os boons 100% do tempo **enquanto** causa o máximo de dano.</Item>
+<Item icone="sword">Em um squad de dez pessoas, o **Support DPS** também mantém <Efeito id="termo-51" nome="quickness" /> ou <Efeito id="termo-52" nome="alacrity" /> no subgrupo (metade do squad, cinco jogadores).</Item>
 
-<Item icone="heart">**Healer**: o foco é dar boons ao grupo: <Efeito nome="might" soIcone semBalao /> <Efeito nome="protection" soIcone semBalao /> <Efeito nome="fury" soIcone semBalao /> e <Efeito nome="quickness" soIcone semBalao /> ou <Efeito nome="alacrity" soIcone semBalao />. Boons como <Efeito nome="stability" soIcone semBalao /> <Efeito nome="aegis" soIcone semBalao /> <Efeito nome="resistance" soIcone semBalao /> neutralizam mecânicas. O foco secundário é curar e/ou dar barreira.</Item>
+<Item icone="heart">O **Healer** cuida da sobrevivência do grupo e costuma fornecer o outro boon. Se você joga de Healer e fornece Alacrity, pode se apresentar no chat como “Alacrity Heal”. Quem fornece Quickness se apresenta como “Quickness DPS” ou “Quickness Heal”, conforme a função.</Item>
 
-<Item icone="heart-pulse">**Hybrid Healer**: joga como Healer, mas com atributos e traits diferentes, que somam dano sem perder os boons nem a cura/barreira.</Item>
+<Item icone="heart-pulse">Uma build de **Hybrid Healer** troca parte dos atributos de suporte por dano.</Item>
 
 #### Roles secundárias
 
 <Obs>Alguns conteúdos pedem essas roles. Quem cuida delas é alguém das roles primárias (DPS, Support DPS ou Healer).</Obs>
 
-<Item icone="shield">**Tank**: posiciona o boss e recebe os ataques dele. Em geral é o Healer, mas qualquer role pode fazer. O boss escolhe o alvo pela Toughness de cada jogador, por quem está mais perto ou por quem ele enxerga.</Item>
+<Item icone="shield">O **tank** posiciona o boss. Em algumas lutas, o boss segue quem tem mais Toughness. Em outras, um efeito como Fixated indica quem ele vai seguir.</Item>
 
-<Item icone="wind">**Kiter**: cuida de mecânicas específicas, normalmente longe do grupo. Precisa ficar sozinho. Pode ser um DPS ou um Healer.</Item>
+<Item icone="wind">O **Kiter** atrai um ataque ou inimigo para uma posição combinada. Antes de começar, confirme com o squad onde ficar e quando voltar.</Item>
 
 </Card>
 
-<Card icone="globe" sumario="SnowCrows, benchmarks e equipamentos">
+<Card icone="globe">
 
 ### Onde encontrar builds prontas
 
-Enquanto você não domina a teoria por trás das builds, use uma build pronta em vez de montar do zero. O site de referência é o Snow Crows:
-
-<Item icone="bird">**[Snow Crows](https://snowcrows.com)**: cobre Raids, Raid Encounters e Fractals. Tem builds para todos esses conteúdos, e é o site que usamos neste guia.</Item>
+O [Snow Crows](https://snowcrows.com) reúne builds por profissão e função.
 
 #### Benchmarks
 
-Na aba de [Benchmarks](https://snowcrows.com/benchmarks) do SnowCrows, você compara o dano de cada build. Mas **a build com mais dano nem sempre é a mais recomendada**: uma boa build equilibra dano, aplicação de boons e conditions, e utilidade.
+O [benchmark](https://snowcrows.com/benchmarks) mostra o dano medido em condições de treino.
 
 #### Prós e contras
 
-Na página de cada build, a aba de prós e contras mostra esse equilíbrio. Se a build tem muitos contras, ela **não é necessariamente ruim**: depende do cenário e de com qual você se sente mais confortável.
+Para escolher sua primeira build, vale mais saber se você já tem acesso à especialização e às armas e se gosta de jogar com elas.
 
 #### Equipamentos e buffs
 
-Escolheu a build? Agora monte o equipamento. Alguns pontos:
+No Hero Panel, confira o que está liberado antes de comprar equipamento.
 
-<Item icone="shield">**Set Ascended vs Exotic**: você só precisa de Ascended em **Fractals de tier alto**. Para Raids e Raid Encounters, um **set Exotic** funciona. A diferença entre os dois é de **5%**.</Item>
+<Item icone="shield">Para começar em Raids e nas primeiras escalas de Fractals, equipamento Exotic com os atributos da build é uma boa opção.</Item>
 
-<Item icone="apple">**Foods**: as do site são Ascended, mas você pode usar a versão **Exotic**. A tabela de substituição está no [Glossário](https://snowcrows.com/guides/getting-started/guild-wars-2-food-glossary).</Item>
+<Item icone="apple">O [glossário](https://snowcrows.com/guides/getting-started/guild-wars-2-food-glossary) do Snow Crows ajuda a encontrar uma comida com os atributos da build.</Item>
 
-<Item icone="gem">**Infusions**: só valem a pena para o **máximo desempenho**, com ganho de **2.5%** no dano total.</Item>
+<Item icone="gem">Em Fractals, Agony aparece a partir da escala 20. Na seleção da escala, compare a Agony Resistance recomendada com a sua. Se faltar, uma opção é equipar Agony Infusions nos espaços de peças Ascended. As infusions de atributos que aparecem em builds de DPS podem ficar para depois.</Item>
 
-<Item icone="bot">**Jade Bot Core**: dá Vitality e aparece em todas as builds. Algumas builds aproveitam essa Vitality extra para render mais.</Item>
+<Item icone="bot">O **Jade Bot Core** é um item que dá Vitality extra, equipável no nível 80 mesmo sem End of Dragons.</Item>
 
 </Card>
 
-<Card icone="network" sumario="Traits, skills e rotação">
+<Card icone="network">
 
 ### Traits e skills
 
 Sua build não é só equipamento: ela depende também das traits e das skills.
 
-**Traits**: você as escolhe no Hero Panel. Cada uma muda algo específico (uma skill, um atributo, o ganho de boons, um bônus de dano etc.). As traits também definem a especialização de elite. **Leia todas as traits** para entender como a build funciona.
+Para treinar uma elite specialization, você precisa da expansão correspondente, de um personagem de nível 80 e de todas as skills e especializações básicas da profissão treinadas. No Hero Panel, use Training para gastar Hero Points. Em Build, equipe a elite specialization no terceiro espaço e escolha as traits.
 
-**Skills**: ocupam os slots utilitários. Dependem da classe, da raça e da especialização de elite (não da arma). Aprenda lendo as descrições e praticando.
+As cinco primeiras skills normalmente dependem da arma e da profissão. Do outro lado da barra ficam uma skill de cura, três utilitárias e uma elite.
 
 Traits e skills **não são totalmente fixas**: você pode trocá-las conforme o cenário.
 
 </Card>
 
-<Card icone="refresh-cw" semSumario>
+<Card icone="refresh-cw">
 
 ### Rotação
 
 Com a build pronta, aprenda a **rotação**: a sequência de ações que faz a build render como deveria.
 
-<Item icone="clapperboard">**Opening (Abertura)**: a primeira sequência de ações quando a luta começa, com todas as skills disponíveis. Nos DPS, ela dá um **pico de dano no início**, que cai ao longo da luta.</Item>
+<Item icone="clapperboard">A **opening** é a sequência que abre a luta.</Item>
 
-<Item icone="repeat">**Loop**: algumas builds têm. É uma sequência de ações que se repete, com início e fim definidos. Algumas classes têm **Burst Loop** (skills usadas dentro de buffs temporários de dano) e **Non-Burst Loop** (skills com dano base).</Item>
+<Item icone="repeat">Se a build tiver um **loop**, ele indica o trecho que se repete depois da abertura. No Golem, pratique a abertura e depois tente passar do fim do loop para o começo sem parar.</Item>
 
-<Obs>A Opening dos Healers costuma servir para colocar o máximo de boons no grupo no menor tempo. Depois vêm a manutenção desses boons, a cura e os boons ocasionais.</Obs>
+<Obs>A opening dos Healers costuma servir para colocar o máximo de boons no grupo no menor tempo. Depois vêm a manutenção desses boons, a cura e os boons ocasionais.</Obs>
 
 </Card>
 
 ## Aplicação e performance
 
-Treine sua build no Golem, meça o resultado com o ArcDPS e afine a rotação antes de entrar no squad.
-
 <Card icone="bot">
 
 ### Golem de treino
 
+Esta seção é referência de treino. Nada aqui é requisito para entrar na fila ou num treino.
+
 O último passo do aprendizado individual é testar a build num ambiente isolado. Assim você cria **memória muscular**, ganha velocidade e fixa os conceitos.
 
-O Golem fica na **Special Forces Training Area**, no [Aerodrome Waypoint](https://wiki.guildwars2.com/wiki/Special_Forces_Training_Area), perto do banco.
+Dá para treinar sozinho e sem expansão. Em Lion's Arch, entre no portal da [Special Forces Training Area](https://wiki.guildwars2.com/wiki/Special_Forces_Training_Area) à esquerda das entradas do Lion's Arch Aerodrome. Se já estiver dentro do Aerodrome, o portal fica ao lado do banco.
 
 #### Configurações do jogador (Arena Console)
 
-Na Arena Console, escolha as opções nesta ordem:
+Para praticar a sequência de DPS com todos os boons, use estas opções na Arena Console.
 
 <ol class="steps">
 <li>**Adjust Self**</li>
 <li>**Add Boons**</li>
 <li>**All of them**</li>
 </ol>
-
-<Obs>Algumas classes ganham benefícios extras com certos boons. Leve isso em conta ao treinar. Você encontra esses detalhes na página e no log da build no SnowCrows.</Obs>
 
 #### Configurações do Golem (Golem Spawner)
 
@@ -349,222 +345,193 @@ No Golem Spawner, escolha as opções nesta ordem:
 <li>**Spawn a golem**</li>
 <li>**Average**</li>
 <li>**Average enemy (4,000,000 health)**</li>
-<li>**Additional Options**</li>
+<li>**Additional options**</li>
 <li>**Add Conditions**</li>
-<li>Aplique: <Efeito nome="bleeding" soIcone semBalao /> <Efeito nome="burning" soIcone semBalao /> <Efeito nome="poisoned" soIcone semBalao /> <Efeito nome="confusion" soIcone semBalao /> <Efeito nome="torment" soIcone semBalao /> <Efeito nome="chilled" soIcone semBalao /> <Efeito nome="crippled" soIcone semBalao /> <Efeito nome="slow" soIcone semBalao /> <Efeito nome="weakness" soIcone semBalao /> e **25 stacks de** <Efeito nome="vulnerability" soIcone semBalao /></li>
+<li>Em **Damage over time conditions**, selecione Bleeding, Burning, Confusion, Poison (Poisoned) e Torment.</li>
+<li>Em **Mobility-affecting conditions**, escolha Chill (Chilled) e Cripple.</li>
+<li>Em **Combat-affecting conditions**, adicione Slow, Weakness e 25 cargas de Vulnerability.</li>
+<li>Volte ao menu e escolha **Please spawn my golem**. O alvo vai aparecer na arena.</li>
 </ol>
 
 #### Contabilização de dano
 
-Cada vez que o Golem perde **20% da vida**, o chat mostra o DPS daquele trecho. Compare com o benchmark da build e tente chegar a **pelo menos 90%** do valor (ex.: 45713 × 90% = 43427).
+A cada 20% de vida que o Golem perde, o chat de combate mostra seu DPS. Para comparar tentativas, termine a luta com as mesmas configurações e compare o último valor.
 
-<Aviso tipo="atencao">Para o dano ser contado certo, você **não pode entrar em combate** com o Golem antes de começar a rotação. Se entrar, o resultado fica pior. Nesse caso, resete o Golem e use **Respawn my previous golem incarnation** para chamar outro com as mesmas configurações.</Aviso>
+Se a sua meta pessoal for alcançar 90% de um benchmark de 45.713 DPS, o alvo é cerca de 41.142 DPS.
+
+<Aviso tipo="atencao">Acertou o alvo antes da abertura? No Golem Spawner, escolha **Respawn my previous golem incarnation** para recomeçar.</Aviso>
 
 ![Special Forces Training Area: à esquerda, o Golem Spawner (configurações do Golem); à direita, a Arena Console (configurações do jogador)](../../assets/guias/endgame/golem-de-treino.webp)
 
 #### Outras opções do Golem Spawner
 
-<Item icone="settings">**Hitbox**: Average, Large (2x o Average) ou Huge (5x). O Average é o Standard Kitty Golem, com 2597 de Armor.</Item>
+<Item icone="settings">Hitbox é a área em que o Golem pode ser atingido. Para comparar seu DPS com o de outra tentativa, use o mesmo tamanho de alvo e a mesma quantidade de vida. As opções são Average, Large (2x o Average) e Huge (5x). O Average é o Standard Kitty Golem, com 2.597 de Armor.</Item>
 
 <Item icone="chart-column">**Vida**: Weak enemy (1,000,000), Average enemy (4,000,000), Strong enemy (10,000,000) ou Crazy-strong enemy (40,000,000).</Item>
 
-<Item icone="zap">**Additional Options**: Defiance bar (Weak, Average, Strong ou Extreme) para treinar CC, além de Add movement, Add condition immunity e Add strike damage immunity.</Item>
+<Item icone="zap">Para treinar CC, ative a Defiance Bar em **Additional options**. As opções são Weak, Average, Strong e Extreme. O menu também oferece Add movement, Add condition immunity e Add strike damage immunity.</Item>
 
-<Item icone="map-pin">**Outros acessos**: pelo portal ao lado das entradas do Aerodrome, em Lion's Arch; pela Asura gate de Eye of the North, depois de comprar o link com Mechanist Ninn; e por Arborstone, falando com Lyra perto do portal dos Raid Encounters (antigas Strikes), se você já comprou o link de Eye of the North.</Item>
+<Item icone="map-pin">**Outros acessos**: pela Asura gate de Eye of the North, depois de comprar o link com Mechanist Ninn; e por Arborstone, falando com Lyra perto do portal dos Raid Encounters (antigas Strikes), se você já comprou o link de Eye of the North.</Item>
 
 #### Configurações adicionais
 
-As configurações acima servem só para treinar a função de DPS. Para as outras funções:
+<Item icone="sword">**Support DPS.** Para medir sua própria aplicação de Quickness ou Alacrity, selecione os boons individualmente e deixe de fora o que você fornece.</Item>
 
-<Item icone="sword">**Support DPS**: tire o boon que a sua build já aplica (<Efeito nome="quickness" soIcone semBalao /> ou <Efeito nome="alacrity" soIcone semBalao />).</Item>
-
-<Item icone="heart">**Healer**: aplique só o boon que a sua classe **não fornece**. Para ligar o dano na arena, vá na **Arena Console**: Adjust environment → Toggle pulsing arena damage on → escolha a intensidade.</Item>
+<Item icone="heart">**Healer.** Para treinar a cura, ative **Adjust environment → Toggle pulsing arena damage on** e escolha a intensidade.</Item>
 
 </Card>
 
-<Card icone="chart-column" sumario="ArcDPS: instalação e configuração">
+<Card icone="chart-column">
 
 ### ArcDPS
 
-Para medir seu DPS e seus boons fora da Special Forces Training Arena, que é um ambiente isolado, instale o addon **ArcDPS**. Ele tem funções para PvE, WvW e PvP.
+O chat da Special Forces Training Area já mostra seu DPS. Para acompanhar outras lutas, uma opção é o ArcDPS. A ArenaNet não oferece suporte a [programas de terceiros](https://help.guildwars2.com/hc/en-us/articles/360013625034-Policy-Third-Party-Programs). O uso fica por sua conta.
 
 #### Download e instalação
 
-O jeito mais tranquilo é instalar pelo **Raidcore Nexus**, um gerenciador de addons com uma biblioteca dentro do jogo. Você instala o ArcDPS por ela, e o Nexus mantém o addon atualizado para você.
+O instalador do Nexus está no [site do Raidcore](https://raidcore.gg/Nexus) e funciona com o jogo fechado. Na instalação manual, o arquivo `d3d11.dll` do Nexus fica ao lado de `Gw2-64.exe`.
 
 <ol class="steps">
-<li>No [site do Raidcore](https://raidcore.gg/Nexus), baixe o instalador do Nexus (`NexusInstaller.exe`). Com o jogo fechado, abra o arquivo: ele instala o Nexus na pasta do jogo.</li>
-<li>Abra o jogo e aperte <kbd>Ctrl + O</kbd> para abrir a janela do Nexus.</li>
-<li>Na janela do Nexus, abra **Addons** → **Library**, procure **ArcDPS** e clique em **Install**. Depois, siga para [Configuração](#configuracao).</li>
+<li>Dentro do jogo, abra o Nexus com <kbd>Ctrl + O</kbd>.</li>
+<li>Em **Addons → Library**, selecione **Install** ao lado de **ArcDPS**.</li>
+<li>O ArcDPS fica disponível na próxima inicialização do jogo. Depois de reiniciar, abra as [opções](#configuracao) com <kbd>Alt + Shift + T</kbd>.</li>
 </ol>
-
-<Obs>Instalação à mão: o mesmo site tem o `d3d11.dll` do Nexus. Com o jogo fechado, coloque-o na pasta do jogo, ao lado do `Gw2-64.exe` (por padrão `C:\Program Files\Guild Wars 2`), e siga do passo 2.</Obs>
 
 #### Já tem o ArcDPS instalado?
 
-Dá para passar o seu ArcDPS para o Nexus sem perder nada. Suas janelas e opções ficam na pasta `addons\arcdps`, e o ArcDPS do Nexus usa essa mesma pasta.
+Antes da migração, uma cópia da pasta `addons\arcdps` com o jogo fechado permite recuperar suas opções. Se o ArcDPS estiver instalado como `d3d11.dll`, o [instalador do Nexus](#download-e-instalacao) pode movê-lo para `addons\arcdps.dll`.
 
-<ol class="steps">
-<li>Feche o jogo e faça uma cópia da pasta `addons\arcdps`, que fica dentro da pasta do jogo.</li>
-<li>Na pasta do jogo, apague só o arquivo do ArcDPS, nunca a pasta `addons`. Se você já usa o Nexus, é o `d3d11_chainload.dll`. Se não usa, é o `d3d11.dll`: apague-o e depois [instale o Nexus](#download-e-instalacao).</li>
-<li>Abra o jogo e instale o ArcDPS pela **Library** (passo 3 de [Download e instalação](#download-e-instalacao)). As janelas voltam do jeito que estavam.</li>
-</ol>
-
-<Obs>Para saber de quem é o `d3d11.dll` da sua pasta, clique nele com o botão direito, abra **Propriedades** → aba **Detalhes** e leia a descrição: Nexus ou arcdps.</Obs>
+O nome `d3d11.dll` sozinho não identifica o programa. Em caso de dúvida, o arquivo deve ficar onde está até você identificar a instalação.
 
 #### Sem o Nexus
 
-O ArcDPS também funciona sozinho. Baixe no [site oficial](https://www.deltaconnected.com/arcdps/x64/) (arquivo `d3d11.dll`) e, com o jogo fechado, coloque-o na pasta do jogo, ao lado do `Gw2-64.exe`. Nesse caso, cuidar das atualizações fica com você.
+Na instalação independente, o `d3d11.dll` do [site do ArcDPS](https://www.deltaconnected.com/arcdps/x64/) fica ao lado de `Gw2-64.exe`, com o jogo fechado durante a instalação. As opções do ArcDPS permitem cuidar das atualizações.
 
 #### Chainload
 
-Só um arquivo pode se chamar `d3d11.dll` na pasta do jogo. Se você usa o Nexus e prefere o ArcDPS fora da Library, renomeie o ArcDPS para `d3d11_chainload.dll` e deixe os dois na pasta do jogo, ao lado do `Gw2-64.exe`. Isso é o **chainload**: o Nexus carrega o ArcDPS junto, mas não atualiza o addon, e a atualização fica com você.
+Em uma instalação manual com chainload, o Nexus usa o nome `d3d11.dll` e o ArcDPS usa `d3d11_chainload.dll` na mesma pasta. Esse caminho é uma alternativa à [Library](#download-e-instalacao).
 
 <Aviso tipo="dica" titulo="Se o jogo travar">
 
-A ArenaNet não dá suporte a ferramentas de terceiros. Se o jogo travar (crash), o site do ArcDPS orienta reparar o client e remover extensões e chainloads. As regras da ArenaNet para esse tipo de ferramenta estão aqui: [Policy: Third-Party Programs](https://help.guildwars2.com/hc/en-us/articles/360013625034-Policy-Third-Party-Programs).
+Se o jogo travar (crash), o site do ArcDPS orienta reparar o client e remover extensões e chainloads.
 
 </Aviso>
 
 #### Configuração
 
-O atalho padrão para abrir as opções é <kbd>Alt + Shift + T</kbd>. Comece pela seção **Stats (PvE)**, que tem várias janelas configuráveis para funções específicas de combate.
+O atalho padrão para abrir as opções é <kbd>Alt + Shift + T</kbd>. A seção **Stats (PvE)** reúne as opções de estatísticas de combate.
 
 ![Janela Options do ArcDPS, aba Interface: à esquerda, a lista Stats (PvE) com as janelas ativadas; à direita, os atalhos em Keys](../../assets/guias/endgame/arcdps-opcoes.webp "natural 540")
 
 #### Configuração do Zyanore
 
-Se não quiser montar tudo do zero, baixe a configuração do Zyanore. Ela mistura os perfis Areki e Delta do repositório [ArcDPS-Styles](https://github.com/DeltaRaidcore/ArcDPS-Styles), onde também há outros estilos para escolher. O zip (24 KB) traz o `arcdps.ini`, as posições das janelas, a fonte Exo SemiBold (licença livre SIL OFL) e um `LEIA-ME.txt` com o passo a passo.
+A configuração do Zyanore combina os estilos Areki e Delta do [ArcDPS-Styles](https://github.com/DeltaRaidcore/ArcDPS-Styles). O arquivo de 24 KB inclui a fonte Exo SemiBold, a licença SIL OFL e o LEIA-ME.txt. Com o jogo fechado, uma cópia de `addons\arcdps` permite voltar à configuração anterior.
 
 <div class="acoes-download">
 <Botao variante="primario" href="/downloads/arcdps-zyanore.zip" icone="download" download>Baixar a configuração do Zyanore (.zip)</Botao>
 </div>
 
-<Aviso tipo="atencao">Usar o `arcdps.ini` inteiro também troca os seus atalhos do ArcDPS: os modificadores passam a ser <kbd>Shift</kbd> e <kbd>Alt</kbd>, e as opções abrem com <kbd>Alt + Shift + T</kbd>. Se quiser manter os seus, use só o visual (passo 4 abaixo).</Aviso>
+**Há duas opções:**
 
 <ol class="steps">
-<li>Feche o jogo. O ArcDPS grava o `arcdps.ini` quando o jogo fecha e desfaz o que for trocado com ele aberto.</li>
-<li>Na pasta do jogo, faça uma cópia da pasta `addons\arcdps`, para poder voltar se não gostar.</li>
-<li>**Configuração inteira:** copie o `arcdps.ini`, o `arcdps_imgui.ini` e o `arcdps_font.ttf` do zip para a pasta `addons\arcdps`, substituindo os arquivos que já estão lá. O `arcdps_imgui.ini` guarda a posição das janelas, então as outras janelas do ArcDPS podem voltar para o lugar padrão.</li>
-<li>**Só o visual:** em vez do passo 3, copie o `arcdps_font.ttf` para a pasta `addons\arcdps`. Depois abra os dois `arcdps.ini` (o seu e o do zip) no Bloco de Notas e troque no seu apenas as linhas que começam com `appearance_`. O `LEIA-ME.txt` lista quais são.</li>
-<li>Nos dois casos, abra o jogo. Para mudar as janelas de lugar, veja [Mover as janelas](#mover-as-janelas).</li>
+<li>**Configuração inteira.** Os arquivos `arcdps.ini`, `arcdps_imgui.ini` e `arcdps_font.ttf` substituem os de mesmo nome em `addons\arcdps`. As opções passam a abrir com **Alt + Shift + T**.</li>
+<li>**Só o visual.** A troca fica limitada ao arquivo `arcdps_font.ttf` e às linhas que começam com `appearance_` no seu `arcdps.ini`. O LEIA-ME.txt lista essas linhas. Assim você mantém os próprios atalhos.</li>
 </ol>
+
+O arquivo `LEIA-ME.txt` inclui a seção [Mover as janelas](#mover-as-janelas).
 
 #### Mover as janelas
 
-Isto vale para quem usou a configuração inteira. O bloco de DPS parece uma janela só, mas são várias janelas pequenas presas à **coluna de ícones das classes**. Arraste essa coluna e o bloco inteiro vai junto. As janelas CC e DmgIn ficam soltas, e você arrasta cada uma sozinha.
-
-Se a coluna, o CC ou o DmgIn não sair do lugar, clique com o botão direito no cabeçalho da janela (a linha com o nome dela) e escolha **Position** → **Manual**.
-
-<Aviso tipo="atencao">Deixe em Manual só a coluna de ícones, o CC e o DmgIn. Qualquer outra janela do bloco que ficar em Manual se solta e para de acompanhar a coluna. Se isso acontecer, feche o jogo e copie de novo o `arcdps.ini` do zip: é nele que fica essa opção.</Aviso>
+As instruções do Zyanore estão no `LEIA-ME.txt` que acompanha a [configuração](#configuracao-do-zyanore).
 
 </Card>
 
-<Card icone="settings" semSumario>
+<Card icone="settings">
 
 ### Configuração do ArcDPS
 
-Ao ativar uma aba nas opções do ArcDPS, uma janela se abre na tela. Clique com o botão direito no cabeçalho dessa janela para ver as opções dela.
+O exemplo abaixo mostra o DPS no Golem de treino.
 
 #### Ordenação
 
-**per second**: ordena pelo dano por segundo causado.<br/> **vs target**: ordena pelo dano total contra o alvo atual.
+Para comparar o dano no boss, a coluna **Target** é a referência.
 
 #### Aba Stats
 
-**Current fight and normalized stats**: escolhe a informação que a janela mostra: **Damage (DPS)** ou **Defiance Damage (CC)**.
+<Tabela id="tabela-14" legenda="Dano em Target e Cleave" legendaOculta>
 
-**Stats format**: escolhe como os números aparecem:
-
-<Tabela legenda="Stats format: formato dos números" legendaOculta>
-
-| Formato | Significado |
+| Coluna | Significado |
 |---|---|
-| **@1** | Dano total em múltiplos alvos |
-| **@2** | Dano por segundo em múltiplos alvos |
-| **@3** | Porcentagem total de dano em múltiplos alvos |
-| **@4** | Dano total no alvo prioritário |
-| **@5** | Dano por segundo no alvo prioritário |
-| **@6** | Porcentagem total de dano no alvo prioritário |
+| **Target** | Dano no alvo do encontro |
+| **Cleave** | Dano em todos os inimigos atingidos, inclusive o alvo principal |
 
 </Tabela>
 
-Veja a janela de DPS já configurada, no Golem. Fora de combate, com o Golem selecionado, ela mostra o nome dele e os totais em 0/s:
+No treino com um único Golem, os dois valores podem ser iguais. Quando aparecerem outros inimigos, a coluna Target ajuda a saber quanto dano chegou ao boss.
 
 ![Janela de DPS do ArcDPS fora de combate: F, P e R no topo, o nome Standard Kitty Golem e as colunas Target e Cleave em 0/s](../../assets/guias/endgame/arcdps-dps-fora-de-combate.webp "natural 367")
 
-Em combate, o total do alvo e o DPS de cada jogador ficam na mesma coluna, embaixo de Target e de Cleave:
+Na imagem em combate, Target e Cleave mostram o mesmo valor.
 
 ![Janela de DPS do ArcDPS em combate: as colunas Target e Cleave mostram 17.9k/s no total e na linha do jogador](../../assets/guias/endgame/arcdps-dps-em-combate.webp "natural 368")
 
-<Obs>Você também pode definir uma tecla para abrir essa janela.</Obs>
 
 #### Boon Table
 
-O ArcDPS tem extensões. A lista completa e o suporte ficam no Discord [Elite Insights](https://discord.gg/T4kSbKJ5Sf). Aqui o foco é a extensão [Boon Table](https://github.com/knoxfighter/GW2-ArcDPS-Boon-Table/releases/latest), que mostra quanto de cada boon o grupo e cada jogador receberam.
-
-Depois de baixar, coloque o arquivo em `\Guild Wars 2\bin64`. A extensão aparece na aba **Extensions** do ArcDPS. Para configurá-la, clique com o botão direito no cabeçalho da janela.
+A extensão Boon Table mostra os boons recebidos por jogador. Na instalação manual, a DLL da [Boon Table](https://github.com/knoxfighter/GW2-ArcDPS-Boon-Table/releases/latest) pode ficar na pasta `bin64` do jogo. O [Discord Elite Insights](https://discord.gg/T4kSbKJ5Sf) é uma referência para dúvidas.
 
 #### Logging
 
-Com os **logs** você revê a luta depois: são arquivos com informações detalhadas, como dano e rotação de cada jogador, distribuição de boons, replay etc. Para gravá-los, ative a opção em **Logging**. Os arquivos ficam em `\Documentos\Guild Wars 2\addons\arcdps\arcdps.cbtlogs`, no formato **.evtc** (ou **.zevtc**, se a compressão estiver ativada nas opções).
+Para rever uma luta, ative a gravação em **Logging** antes do combate. Por padrão, os registros ficam em `Documentos\Guild Wars 2\addons\arcdps\arcdps.cbtlogs`. Os arquivos usam a extensão `.evtc` ou, com compressão, `.zevtc`.
 
-Para analisar um log, envie o arquivo para o [dps.report](https://dps.report/). O [SnowCrows](https://snowcrows.com/guides/arcdps/reading-logs) tem um tutorial detalhado sobre como ler logs. O [Wingman](https://gw2wingman.nevermindcreations.de/uploader) faz o upload automático e compara seus logs.
+O envio ao [dps.report](https://dps.report/) gera um relatório para comparar o dano e a cobertura de boons. O [Snow Crows](https://snowcrows.com/guides/arcdps/reading-logs) explica como ler o relatório. O [Wingman](https://gw2wingman.nevermindcreations.de/uploader) também oferece uma ferramenta de envio.
 </Card>
 
-<Card icone="target" semSumario>
+<Card icone="target">
 
 ### Aperfeiçoando a rotação
 
-Além da ordem das skills e da função de cada uma, outros fatores pesam bastante, principalmente se você joga com ping alto. Algumas builds usam Loop. Outras têm só um **conceito teórico** de prioridade de skills, sem repetição fixa.
+Algumas builds usam um loop. Outras seguem uma prioridade de skills, sem repetição fixa.
 
 #### Skill Queueing
 
-A maioria das skills funciona em **fila**: enquanto você usa uma skill, já pode apertar a próxima e colocá-la na fila. Quando a primeira termina, a segunda começa na hora. Isso poupa tempo e evita autoattacks no meio.
+Durante a animação de uma skill, você pode preparar a próxima. Algumas ações interrompem a anterior. No Golem, confira se o último golpe da sequência saiu antes de adiantar a próxima skill.
 
-A fila **não é infinita**: funciona em pares (skill A ativa, skill B na fila, e a skill C só entra quando B começa). Dominar esse mecanismo mantém o DPS alto e reduz o efeito do ping.
-
-<Aviso tipo="atencao">A fila **não vale para tudo**: algumas skills e ações têm prioridade maior e interrompem a fila. Se há uma fila ativa, a última skill dela precisa terminar antes de você usar uma skill de maior prioridade.</Aviso>
+<Aviso tipo="atencao">Na luta, se a barra do boss ficar azul-esverdeada e o grupo pedir CC, use a skill de controle mesmo que precise interromper a rotação.</Aviso>
 
 #### Skill Priority
 
-Em toda build há **skills de maior prioridade**: use-as o mais rápido possível quando estiverem disponíveis, porque são elas que geram a maior parte do desempenho. Enquanto elas recarregam, use as de menor prioridade (**fillers**).
-
-Entender a prioridade vale mais do que decorar a ordem. Com ela você **se adapta a cenários diferentes** e ganha muito desempenho. Os detalhes de cada build estão na página dela no SnowCrows.
+Em builds por prioridade, as skills mais importantes vêm primeiro. As que preenchem o intervalo enquanto elas recarregam são chamadas de fillers.
 
 #### Combos
 
-Quando você usa um **finisher** (finalizador) dentro de um **field** (campo), forma um combo. Cada combinação gera um efeito diferente (boons, conditions, auras). A descrição das skills indica se elas são field ou finisher, mas nem todas indicam.
+Na descrição da skill, procure **Combo Field** ou **Combo Finisher**. O primeiro cria uma área e o segundo interage com ela.
 
-<Item icone="circle-dashed">**Combo fields**: áreas de efeito criadas por skills ou traits. Cada tipo de field aparece como um círculo com estilo diferente.</Item>
+<Item icone="circle-dashed">Um projétil pode atravessar o campo e ativar o combo mesmo se você estiver fora.</Item>
 
-<Item icone="target">**Combo finishers**: skills que você usa dentro de um field para fechar o combo e gerar um efeito específico.</Item>
+<Item icone="target">Se a descrição mostrar 20% de chance, o efeito pode não aparecer em todos os disparos.</Item>
 
 </Card>
 
 ## Entrando em um grupo
 
-Ache um grupo, mostre sua experiência e saiba onde ficar quando o squad estiver em ação.
-
-<Card icone="users" semSumario>
+<Card icone="users">
 
 ### Primeiros passos
 
-Depois de aprender a parte individual, é hora de jogar em grupo. Comece aprendendo a **encontrar um grupo**, dentro e fora do jogo.
+A imagem mostra **Raids (Experienced)**. Para aprender uma luta, a opção que você procura é **Raids (Training)**.
 
 ![Janela Contacts and LFG aberta na categoria Raids (Experienced), com a lista de grupos à direita](../../assets/guias/endgame/lfg-raids.webp "natural 642")
 
 #### Antes da primeira raid
 
-<Item icone="settings">**Build**: escolha uma build pronta no SnowCrows e monte o equipamento. Para Raids, um set Exotic funciona.</Item>
+<Item icone="users">**Quickplay.** Com um personagem de nível 80, abra **Contacts and LFG** com <kbd>Y</kbd> e entre em **Looking for Group → Raids → Raids (Training)**. Selecione Quickplay para entrar na fila de um encontro aleatório. Você pode ir sozinho, mesmo sem a expansão do encontro.</Item>
 
-<Item icone="sparkles">**Buffs**: leve a Food e a Utility indicadas na build.</Item>
+Ao entrar, cumprimente no chat, avise que é sua primeira vez e diga sua função, por exemplo DPS ou Alacrity Heal. Quando o líder fizer o ready check, confirme se estiver pronto. Se o grupo falhar, é normal: treino existe para aprender a luta.
 
-<Item icone="target">**Golem**: treine a rotação até chegar a pelo menos 90% do benchmark.</Item>
+<Item icone="swords">**Treino com squad.** Para aprender um boss específico, procure o nome dele nos anúncios de **Raids (Training)**. Old Lion's Court está disponível para todas as contas. Para os outros encontros fora de Quickplay, você precisa da expansão correspondente. Se o grupo for entrar pelo Lion's Arch Aerodrome, o portal se chama **Raid — Combined**.</Item>
 
-<Item icone="chart-column">**ArcDPS**: instale e configure para acompanhar DPS e boons.</Item>
-
-<Item icone="users">**Grupo**: entre só com a role que o LF (a lista de funções que o grupo procura) pede, fique no seu subgrupo e o mais perto possível do squad.</Item>
+<Item icone="settings">**Preparação.** Equipamento Exotic com os atributos da build já serve para começar. Se o anúncio pedir comida ou utilitário, leve os consumíveis combinados. Ao entrar, diga sua função e avise que é sua primeira vez. O jogo não exige ArcDPS nem uma meta de DPS.</Item>
 
 </Card>
 
@@ -572,79 +539,83 @@ Depois de aprender a parte individual, é hora de jogar em grupo. Comece aprende
 
 ### Servidores do Discord
 
-Para achar grupos temporários ou fixos, o jeito mais fácil é entrar nos servidores do Discord, onde está a maior parte da comunidade do servidor norte-americano. Cada servidor tem foco e regras próprios.
+Para quem joga na América do Norte, o Discord também é uma opção para encontrar treinos e grupos fixos. Cada servidor publica as próprias regras de participação.
 
-<Item>**[Raid Academy](https://discord.gg/gw2ra)**: Treinamentos de Raid e clears semanais com grupos experientes.</Item>
+<Item>**[Raid Academy](https://discord.gg/gw2ra)** reúne jogadores que querem aprender Raids.</Item>
 
-<Item>**[Skein Gang](https://discord.gg/skeingang)**: Progressão semanal de Raids e Raid Encounters. Nível intermediário.</Item>
+<Item>**[Skein Gang](https://discord.gg/skeingang)** é uma opção para procurar um grupo fixo.</Item>
 
-<Item>**[SnowCrows](https://discord.gg/qTs63YH)**: Servidor oficial. Recrutamento para grupos de nível intermediário e experiente.</Item>
+<Item>**[Snow Crows](https://discord.gg/qTs63YH)** reúne a comunidade das builds citadas no guia.</Item>
 
-<Item>**[Void Lounge](https://discord.gg/voidlounge)**: Conteúdos high-end: principalmente CMs de Raids e Raid Encounters.</Item>
+<Item>**[Void Lounge](https://discord.gg/voidlounge)** é uma referência para quem procura Challenge Mode (CM) em Raids.</Item>
 
-<Item>**[Mistlocked \[FotM\]](https://discord.gg/zxeVeSqpuS)**: comunidade de Fractals CM, boa para achar grupo.</Item>
+<Item>**[Mistlocked \[FotM\]](https://discord.gg/zxeVeSqpuS)** é uma referência para quem procura CM em Fractals.</Item>
 
 </Card>
 
-<Card icone="search" sumario="LFG, KP e estrutura de squad">
+<Card icone="search">
 
-### Looking For Group (LFG)
+### Looking for Group (LFG)
 
-Aperte <kbd>Y</kbd> para abrir o LFG, o sistema do próprio jogo para achar grupo. Ele tem uma aba para cada tipo de conteúdo. Aqui o foco é em **Raids** (incluindo as antigas **Strike Missions**) e **Fractals of the Mists**.<br/><small>Desde 03/02/2026 as Strike Missions foram renomeadas para **Raid Encounters** e integradas às Raids; a comunidade ainda usa "Strikes" no dia a dia.</small>
+Por padrão, <kbd>Y</kbd> abre Contacts and LFG. Na aba **Looking for Group**, escolha o conteúdo. Em **Raids**, Training reúne quem quer aprender ou ensinar. Experienced é para quem já conhece a luta. As antigas Strike Missions passaram a se chamar Raid Encounters em 3 de fevereiro de 2026 e ficam em Raids.
 
-A aba de Raids, que agora inclui os Raid Encounters (os antigos Strikes), se divide em **Raids (Experienced)** e **Raids (Training)**. A aba Experienced tem pré-definições que filtram os jogadores por nível de experiência. O Master Tier da aba Fractals funciona do mesmo jeito.
+Em **Fractals of the Mists**, as faixas do LFG são liberadas conforme seu Personal Fractal Level aumenta. Se **Master Scales 76-100** ainda estiver bloqueada, procure um grupo na faixa disponível para você.
 
 #### Conteúdo do grupo
 
 A descrição do grupo diz o que ele vai fazer. Exemplos:
 
-<Item icone="sword">**W7 FC**: clear completo da Raid Wing 7.</Item>
+<Item icone="sword">**W7 FC** significa que o grupo pretende completar toda a Wing 7.</Item>
 
-<Item icone="snowflake">**IBS 5**: os cinco Raid Encounters mais rápidos da Icebrood Saga.</Item>
+<Item icone="snowflake">**IBS 5** reúne Shiverpeaks Pass, Voice of the Fallen and Claw of the Fallen, Fraenir of Jormag, Boneskinner e Whisper of Jormag.</Item>
 
-<Item icone="orbit">**T4 + Recs**: Fractals Tier 4 e recomendadas do dia.</Item>
+<Item icone="orbit">**T4 + Recs** reúne as Daily Fractals do Tier 4 e as Recommended do dia.</Item>
 
-A maioria dos grupos traz um **LF (Looking For)** na descrição, que diz quais funções ainda faltam. Se você entrar com uma função que não está no LF, pode ser expulso.
+**LF** significa Looking For. Em “W7 FC | LF Quickness DPS”, o grupo procura alguém que cause dano e forneça Quickness. Se a sua build só causa dano, procure uma vaga de DPS.
 
 </Card>
 
-<Card icone="medal" semSumario>
+<Card icone="medal">
 
 ### Kill Proof (KP)
 
-Grupos que aceitam só jogadores experientes costumam exigir KP, a prova de que você já completou aquele conteúdo uma ou mais vezes.
+KP é a comprovação de experiência que o grupo pede.
 
 #### Raids
 
-O KP pode ser os troféus que você ganha ao derrotar cada boss, como [Dhuum's Token](https://wiki.guildwars2.com/wiki/Dhuum%27s_Token) e [Qadim's Token](https://wiki.guildwars2.com/wiki/Qadim%27s_Token). Outra opção é se registrar no [KillProof](https://killproof.me/): ele salva seus KP automaticamente, e você mostra o seu código de acesso como comprovação.
+Em Raids, exemplos de KP são [Dhuum's Token](https://wiki.guildwars2.com/wiki/Dhuum%27s_Token) e [Qadim's Token](https://wiki.guildwars2.com/wiki/Qadim%27s_Token). Se o grupo aceitar [KillProof](https://killproof.me/), o identificador público do seu perfil serve para compartilhar o registro. Antes de doar ou consumir os tokens, vale conferir se a quantidade já aparece no perfil. Se você ainda não tiver o KP pedido, uma opção é procurar um treino.
 
 #### Raid Encounters CM e Fractals CM
 
-O KP é um **título**, que você ganha ao concluir o conteúdo sob certas condições. Em Fractals, costuma-se usar o título de nível mais alto (ex.: **KE**, Kryptis Exorcist, da Fractal 100 CM; ou **NA**, Nightmare Aspect, da 99 CM).
+Em Challenge Mode (CM), o anúncio indica qual prova o grupo aceita. Em Fractals, pode ser uma quantidade de Unstable Fractal Essence (UFE) ou um título.
 
-Nos CMs de Raid Encounters vale a mesma lógica. Os grupos dos CMs mais fáceis pedem o título **TGE** (The Great Equalizer), do achievement *The Path of Most Resistance* (feito no CM do Kaineng Overlook, depois de ativar a Equalization Matrix). Se você fez só um encontro, o grupo cobra o título específico dele.
+**KE** é Kryptis Exorcist, de Lonely Tower CM (escala 100). **NA** é Nightmare Aspect, de Silent Surf CM (escala 99). Para ganhar cada título, os cinco jogadores precisam participar da respectiva Fractal em CM do início ao fim sem que ninguém seja derrotado.
+
+**TGE** é The Great Equalizer. Para ganhar esse título, conclua Kaineng Overlook em CM depois de ativar Equalization Matrix, conforme o achievement The Path of Most Resistance.
 
 </Card>
 
-<Card icone="refresh-cw" semSumario>
+<Card icone="refresh-cw">
 
 ### Horários de reset
 
 Os resets seguem o horário UTC. Brasília está em UTC-3.
 
-<Item icone="repeat">**Diário**: 00:00 UTC (21:00 em Brasília). Renova as Daily Fractals, a Daily Raid Bounty e os objetivos diários do Wizard's Vault.</Item>
+<Item icone="repeat">**Todo dia, às 21h de Brasília** (00h UTC do dia seguinte), mudam as Daily Fractals, as Daily Raid Bounties e os objetivos diários do Wizard's Vault.</Item>
 
-<Item icone="trophy">**Semanal**: segunda-feira, 07:30 UTC (04:30 em Brasília). Renova as recompensas de Raid, os achievements semanais de Raids e Fractals e o Wizard's Vault semanal.</Item>
+Em **Achievements**, procure **Daily Raid Bounties**. São quatro objetivos por dia. Cada um dá um baú extra pela vitória no encontro indicado. Quickplay não conta para esses objetivos.
+
+<Item icone="trophy">**Toda segunda-feira, às 4h30 de Brasília** (07h30 UTC), voltam as recompensas semanais de Raid e são renovados os achievements semanais de Raids e Fractals e os objetivos semanais do Wizard's Vault.</Item>
 
 </Card>
 
-<Card icone="puzzle" semSumario>
+<Card icone="puzzle">
 
 ### Estrutura de um squad
 
-Para os boons chegarem igual a todos, um squad de Raid com 10 jogadores se divide em **dois grupos**, porque cada suporte dá boons a no máximo 5 jogadores.
+Em um squad de Raid com dez pessoas, uma formação comum é usar dois subgrupos de cinco. Muitas skills de suporte atingem até cinco aliados e dão prioridade ao próprio subgrupo dentro do alcance.
 
-Cada grupo é uma **Party isolada** e deve ficar junto. Em cada um, uma pessoa fornece **<Efeito nome="quickness" />** e outra fornece **<Efeito nome="alacrity" />**. Em geral o Healer fornece um e o Support DPS, o outro.
+Em cada subgrupo, uma pessoa pode cuidar de <Efeito id="termo-53" nome="quickness" /> e outra de <Efeito id="termo-54" nome="alacrity" />. Se você fornece um desses boons, confirme no chat quem fornece o outro.
 
 </Card>
 
@@ -652,10 +623,8 @@ Cada grupo é uma **Party isolada** e deve ficar junto. Em cada um, uma pessoa f
 
 ### Posicionamento
 
-Cada grupo é uma Party isolada, e é dentro dela que os boons são compartilhados. Mesmo assim, na maioria dos conteúdos o squad age como **uma só unidade**.
+Mesmo que sua arma ataque de longe, fique perto do seu subgrupo para receber boons e curas.
 
-O básico é todo mundo ficar **o mais perto possível**, mesmo que a sua classe tenha alcance longo, e se mover mantendo essa formação. Perto, todos recebem boons e curas e resolvem as mecânicas juntos.
-
-Em alguns conteúdos os grupos se separam para resolver certas mecânicas mais rápido. Nesses momentos, cada Party vai para um local definido, e cada jogador precisa estar na **posição certa**.
+Se a luta pedir que você leve uma área perigosa para longe dos aliados, saia do grupo. Quando a área ficar no chão e o caminho estiver livre, volte para perto dos suportes. Se o squad combinar posições separadas, acompanhe o seu subgrupo.
 
 </Card>

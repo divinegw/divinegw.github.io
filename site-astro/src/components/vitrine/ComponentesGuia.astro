@@ -182,7 +182,7 @@ cmLimite="13 min"   (tempo limite, no lugar ou junto de cmVida)`,
   <ul class="ds-regras">
     <li>Padrão WAI-ARIA de abas: <code>tablist</code>, <code>tab</code> com <code>aria-selected</code> e <code>aria-controls</code>, <code>tabpanel</code> com <code>aria-labelledby</code>.</li>
     <li>Teclado: Tab entra na aba aberta; ← e → trocam (dão a volta), Home e End vão à primeira e à última; Tab de novo vai para o painel.</li>
-    <li>Sem JavaScript e no PDF, as abas somem e os painéis aparecem um embaixo do outro, cada um com o seu título. Nada fica escondido.</li>
+    <li>Sem JavaScript, as abas somem e os painéis aparecem um embaixo do outro, cada um com o seu título. Nada fica escondido.</li>
     <li>Abas dentro de abas não funcionam. Se o conteúdo é para ler inteiro, não use abas.</li>
   </ul>
 </section>
@@ -237,7 +237,7 @@ cmLimite="13 min"   (tempo limite, no lugar ou junto de cmVida)`,
   <pre class="ds-codigo"><code>{uso.efeito}</code></pre>
   <ul class="ds-regras">
     <li>Com o nome escrito, o ícone tem <code>alt=""</code>; só o ícone, o <code>alt</code> é o nome. O balão diz o nome e se é Boon ou Condition.</li>
-    <li>Teclado, toque, Esc e leitor de tela: igual ao Termo. No PDF, ícone e nome, sem balão.</li>
+    <li>Teclado, toque, Esc e leitor de tela: igual ao Termo.</li>
     <li>Nomes como na Wiki (Blinded, Chilled, Crippled, Poisoned). Ícones em <code>src/assets/icones/</code>; definições em <code>src/lib/efeitos.ts</code>.</li>
   </ul>
 </section>
@@ -267,7 +267,7 @@ cmLimite="13 min"   (tempo limite, no lugar ou junto de cmVida)`,
   <pre class="ds-codigo"><code>{uso.linha}</code></pre>
   <ul class="ds-regras">
     <li>É uma lista ordenada (<code>&lt;ol&gt;</code>) com nome para o leitor de tela; nó e trilho são decoração.</li>
-    <li>Horizontal só até 4 marcos e só acima de 640px; no celular e no PDF vira vertical.</li>
+    <li>Horizontal só até 4 marcos e só acima de 640px; no celular vira vertical.</li>
   </ul>
 </section>
 
@@ -280,7 +280,7 @@ cmLimite="13 min"   (tempo limite, no lugar ou junto de cmVida)`,
   <pre class="ds-codigo"><code>{uso.banner}</code></pre>
   <ul class="ds-regras">
     <li>Só CSS: <code>animation-timeline: view()</code>, ligado à rolagem e não ao relógio. Para no meio se você para de rolar.</li>
-    <li>A imagem já nasce visível. Sem suporte no navegador, com "reduzir movimento" ligado no sistema e no PDF, ela só aparece, parada.</li>
+    <li>A imagem já nasce visível. Sem suporte no navegador, com "reduzir movimento" ligado no sistema, ela só aparece, parada.</li>
     <li>Um banner por bloco, no máximo. Revelação em tudo vira ruído.</li>
   </ul>
 </section>
@@ -303,7 +303,7 @@ cmLimite="13 min"   (tempo limite, no lugar ou junto de cmVida)`,
   <ul class="ds-regras">
     <li>O nome é um <code>h3</code>: com o leitor de tela, dá para pular de site em site pelos títulos.</li>
     <li>O link é a URL, esticada sobre o card. O leitor de tela ouve "GW2 Wiki: https://wiki.guildwars2.com/ (abre em nova aba)". O anel de foco contorna o card inteiro.</li>
-    <li>Em telas de 900px ou mais e no PDF, os recursos de um capítulo ficam em 2 colunas.</li>
+    <li>Em telas de 900px ou mais, os recursos de um capítulo ficam em 2 colunas.</li>
   </ul>
 </section>
 
@@ -385,7 +385,7 @@ cmLimite="13 min"   (tempo limite, no lugar ou junto de cmVida)`,
     <li>A coluna da esquerda tem o ícone oficial de CM (44px), "Challenge Mode" e os números em display dourado. Se o <code>cmVida</code> tem "→", a vida fica empilhada e centralizada: "Vida", o valor normal (menor, discreto), uma seta entre dois fios de ouro e o valor do CM (grande, em ouro); o leitor de tela ouve "Normal: … No Challenge Mode: …". Sem "→", o rótulo é "Vida no CM". O <code>cmLimite</code> aparece como "Tempo limite".</li>
     <li>Aberto, o botão continua dourado e só a seta vira (pedido do usuário). O leitor de tela ouve "O que muda no Challenge Mode de &lt;boss&gt;", com <code>aria-expanded</code> e <code>aria-controls</code>. Esc dentro da ficha fecha a ficha e devolve o foco ao botão.</li>
     <li>No celular, o nome do boss fica numa linha e os botões embaixo, à esquerda. A coluna da esquerda vira uma faixa no topo da ficha.</li>
-    <li>Sem script e no PDF, a ficha já vem aberta e o "O que muda" some (fica só o "▶ CM"). No PDF a tinta de ouro da coluna sai e ficam só os fios.</li>
+    <li>Sem script, a ficha já vem aberta e o "O que muda" some (fica só o "▶ CM").</li>
   </ul>
 </section>
 

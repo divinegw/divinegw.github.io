@@ -9,11 +9,11 @@ import Tabela from './Tabela.astro';
 import Efeito from './Efeito.astro';
 import { lucide } from '../lib/lucide';
 import { EFEITOS } from '../lib/efeitos';
-interface Props { legenda: string; legendaOculta?: boolean; de: string; para: string; seta?: string; pares: [string, string][] }
-const { legenda, legendaOculta, de, para, seta = 'vira', pares } = Astro.props;
+interface Props { legenda: string; legendaOculta?: boolean; de: string; para: string; seta?: string; pares: [string, string][]; id?: string }
+const { legenda, legendaOculta, de, para, seta = 'vira', pares, id } = Astro.props;
 const svg = lucide('arrow-right');
 ---
-<Tabela legenda={legenda} legendaOculta={legendaOculta} class="mapa">
+<Tabela legenda={legenda} legendaOculta={legendaOculta} class="mapa" id={id}>
   <table>
     <thead><tr><th scope="col">{de}</th><th scope="col"><span class="sr-only">Relação</span></th><th scope="col">{para}</th></tr></thead>
     <tbody>
