@@ -1,7 +1,7 @@
 import type { SVGProps } from "react"
 
-// Logos de redes sociais e serviços: sempre o logo oficial da marca, nunca um ícone genérico do Lucide
-// (regra do DESIGN.md › Marca). Desenhos do Simple Icons (CC0), conferidos em 17/11/2026 (simple-icons 16.38.0),
+// Logos de redes sociais e serviços: sempre o logo oficial da marca, nunca um ícone genérico do Lucide.
+// Desenhos do Simple Icons (CC0), conferidos em 17/11/2026 (simple-icons 16.38.0),
 // os mesmos de site-astro/src/lib/lucide.ts. Preenchidos com a cor do texto, como os ícones do Lucide.
 // Decorativos por padrão (aria-hidden): o nome da rede fica no texto ou no rótulo do link.
 

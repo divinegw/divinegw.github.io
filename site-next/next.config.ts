@@ -4,7 +4,6 @@ import { createRequire } from "node:module";
 import { resolve } from "node:path";
 
 // Site estático no GitHub Pages (divinegw.github.io), servido na raiz, sem servidor.
-// O plano está em design-system/plano-site/PLANO.md (fora do git).
 const nextConfig: NextConfig = {
   // Gera out/ com um .html por rota: /guias/fractals.html, /sorteio.html (as URLs de hoje).
   output: "export",

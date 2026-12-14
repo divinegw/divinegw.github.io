@@ -38,7 +38,7 @@ function TabsList({
   )
 }
 
-// Peça sem borda (DESIGN.md): hover com véu tint-hover, ativa com véu tint-selected e texto foreground, sem borda.
+// Peça sem borda: hover com véu tint-hover, ativa com véu tint-selected e texto foreground, sem borda.
 // O peso da letra não muda entre ativa e inativa (nada de salto de largura).
 function TabsTrigger({
   className,

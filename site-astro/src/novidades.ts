@@ -5,7 +5,7 @@
 //   data     AAAA-MM-DD
 //   titulo   o assunto em poucas palavras (aparece no aviso, na faixa da home e na página)
 //   resumo   uma frase
-//   taxonomia classifica as entradas novas. Veja "Taxonomia do conteúdo" em COMO_EDITAR.md.
+//   taxonomia classifica as entradas novas. Veja TaxonomiaConteudo em site-next/conteudo/taxonomia.ts.
 //   mudancas cada uma com o tipo, a área (slug do guia em GUIAS ou 'site'), o texto e, se houver, o link
 //            para a seção (caminho absoluto com âncora)
 //   icone    opcional: ícone de src/assets/icones/ no balão do sino e na faixa da home (sem ele, o sino)

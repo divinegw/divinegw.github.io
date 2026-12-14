@@ -5,7 +5,7 @@
 //   qa_institucional.cjs  aviso, Galeria, download e SEO do site combinado
 //   qa_fractals.cjs  chegada por âncora, mídia, controles do guia e alerta de JavaScript
 //   qa_toc.cjs    clique em cada item do "Neste guia", fim da página e volta ao topo
-// Uso: gere as duas builds e junte as rotas antes de rodar npm run qa (ver AGENTS.md).
+// Uso: gere as duas builds e junte as rotas antes de rodar npm run qa (ver .github/workflows/site.yml).
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';

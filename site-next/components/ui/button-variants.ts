@@ -1,7 +1,7 @@
 import { cva } from "class-variance-authority"
 
 // Variantes do botão, num arquivo sem "use client" para páginas de servidor poderem usar (ex.: link com cara de botão).
-// Regras de interação do DESIGN.md: hover só com o botão ativo (not-disabled:), pressionado, desativado sem
+// Interação: hover só com o botão ativo (not-disabled:), pressionado, desativado sem
 // opacidade. O anel de foco vem do globals.css (:focus-visible), por isso não há ring-* aqui.
 const caixaDesativada =
   "disabled:cursor-not-allowed disabled:border-border disabled:bg-fill-1 disabled:text-disabled aria-disabled:cursor-not-allowed aria-disabled:border-border aria-disabled:bg-fill-1 aria-disabled:text-disabled"

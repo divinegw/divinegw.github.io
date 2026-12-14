@@ -1,6 +1,6 @@
 /* =====================================================================
    Tokens do Codex DIVINE (design system, Fase 1)
-   Documentação: site-astro/DESIGN-codex.md (Style Foundations). Vitrine: /design-system.html.
+   Vitrine local do Astro em src/pages/design-system.astro.
 
    Duas camadas:
    1. PRIMITIVOS: valores crus (paleta, escalas). Componentes não usam direto.

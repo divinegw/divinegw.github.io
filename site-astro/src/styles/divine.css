@@ -1,6 +1,6 @@
 /* =====================================================================
    Codex DIVINE — design system da Guild DIVINE (Guild Wars 2)
-   Fonte da verdade: site-astro/DESIGN-codex.md. Vitrine: /design-system.html.
+   Vitrine local do Astro em src/pages/design-system.astro.
    Valores: só tokens de tokens.css. As exceções são as bordas (1px; foco 2px)
    Cada bloco abaixo leva o nome do componente Astro que usa a classe.
    ===================================================================== */
@@ -17,7 +17,7 @@
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
 html{scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:var(--line-strong) transparent;}
-/* Barras de rolagem discretas no site inteiro (regra do mantenedor, 24/11/2026; DESIGN.md): finas, sem setas nem trilho;
+/* Barras de rolagem discretas no site inteiro: finas, sem setas nem trilho;
    em listas e painéis com rolagem própria, só aparecem com o mouse em cima ou com o foco dentro. */
 body *{scrollbar-width:thin;scrollbar-color:transparent transparent;}
 body *:hover,body *:focus-within{scrollbar-color:var(--line-strong) transparent;}

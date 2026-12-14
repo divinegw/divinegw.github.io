@@ -16,7 +16,7 @@ Raids, Fractals e Dungeons explicados em português, com vídeo de cada boss.
 
 <br>
 
-<a href="https://divinegw.github.io/"><img src="https://img.shields.io/badge/Abrir_o_site-0a7487?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir o site" height="36"></a>&nbsp;<a href="https://discord.gg/7fHMRW2xvt"><img src="https://img.shields.io/badge/Discord_da_guilda-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Entrar no Discord da guilda" height="36"></a>&nbsp;<a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/Quero_ajudar-8a5f0e?style=for-the-badge&logo=github&logoColor=white" alt="Como contribuir com o site" height="36"></a>
+<a href="https://divinegw.github.io/"><img src="https://img.shields.io/badge/Abrir_o_site-0a7487?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Abrir o site" height="36"></a>&nbsp;<a href="https://discord.gg/7fHMRW2xvt"><img src="https://img.shields.io/badge/Discord_da_guilda-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Entrar no Discord da guilda" height="36"></a>&nbsp;<a href="#quer-ajudar"><img src="https://img.shields.io/badge/Quero_ajudar-8a5f0e?style=for-the-badge&logo=github&logoColor=white" alt="Como contribuir com o site" height="36"></a>
 
 </div>
 
@@ -76,11 +76,11 @@ Abra o catálogo para filtrar os guias ou escolha um dos seis abaixo.
 
 ## Quer ajudar?
 
-Achou um erro, um boss mudou ou falta um vídeo? Você pode corrigir direto aqui, até pelo navegador. O [guia de contribuição](CONTRIBUTING.md) mostra o caminho mais curto. Prefere só avisar? [Abra uma issue](https://github.com/divinegw/divinegw.github.io/issues/new) ou chame a gente no [Discord](https://discord.gg/7fHMRW2xvt).
+[Abra uma issue](https://github.com/divinegw/divinegw.github.io/issues/new) ou fale com a gente no [Discord da guilda](https://discord.gg/7fHMRW2xvt). Inclua o link do trecho e explique o que mudou. Se for uma mecânica do jogo, mande também a fonte.
 
 ## Como editar e testar
 
-Os seis guias ficam em [arquivos MDX](site-astro/src/content/guias/). Para corrigir um trecho pelo navegador, siga o [passo a passo de contribuição](CONTRIBUTING.md). Consulte também o [guia de escrita](VOZ.md) e o [sistema de design](DESIGN.md).
+Os seis guias ficam em [arquivos MDX](site-astro/src/content/guias/). Para propor uma correção, abra o arquivo no GitHub, clique no lápis e envie um pull request. Preserve os endereços `.html` e as âncoras compartilhadas no Discord.
 
 Para ver o resultado localmente, use **Node.js 24** na raiz do repositório.
 
@@ -96,7 +96,7 @@ Abra [a página inicial](http://localhost:3000/) ou [o catálogo](http://localho
 
 O [workflow Site](.github/workflows/site.yml) gera a base estática com Astro, testa o Next.js e exporta as páginas. O [script de junção](site-next/scripts/juntar.mjs) reúne as rotas, os arquivos e o índice de busca em `site-astro/dist/`. O QA confere o resultado combinado, incluindo os links compartilhados no Discord.
 
-Cada pull request passa por essas verificações. Na `main`, o GitHub Pages publica a pasta validada. [Acompanhe as execuções](https://github.com/divinegw/divinegw.github.io/actions/workflows/site.yml) ou consulte os [comandos para testar localmente](site-next/README.md#comandos).
+Cada pull request passa por essas verificações. Na `main`, o GitHub Pages publica a pasta validada. [Acompanhe as execuções](https://github.com/divinegw/divinegw.github.io/actions/workflows/site.yml).
 
 <details>
 <summary><b>Créditos</b></summary>
@@ -104,7 +104,7 @@ Cada pull request passa por essas verificações. Na `main`, o GitHub Pages publ
 
 - **Texto dos guias:** membros da guilda DIVINE. O autor de cada guia aparece no topo dele.
 - **Ilustrações:** feitas pela guilda a partir de artes, capturas e telas de carregamento de Guild Wars 2 e de prints tirados no jogo pela guilda e por jogadores da comunidade, mudando só o estilo.
-- **Ícones e fontes:** [Lucide](https://lucide.dev) (ISC), Mona Sans e Geist Mono (SIL Open Font License, com as licenças em `site-astro/public/assets/fonts/`).
+- **Ícones e fontes:** [Lucide](https://lucide.dev) (ISC), [Inter e JetBrains Mono](site-next/public/assets/fonts/) e [Mona Sans e Geist Mono](site-astro/public/assets/fonts/) (SIL Open Font License).
 
 A lista completa, com cada imagem da Guild Wars 2 Wiki, cada canal de vídeo e cada licença, está na página de [Créditos](https://divinegw.github.io/creditos.html).
 

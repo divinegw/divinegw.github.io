@@ -1,5 +1,4 @@
-// Dados da página de créditos (/creditos.html). Fontes e licenças conferidas em 18/11/2026
-// (relatório completo: design-system/auditoria-direitos.md).
+// Dados da página de créditos (/creditos.html). Fontes e licenças conferidas em 18/11/2026.
 //
 // Ao mudar o site, atualize aqui:
 //   - imagem nova da Wiki: some em CAPTURAS_WIKI (nome exato do arquivo na Wiki);

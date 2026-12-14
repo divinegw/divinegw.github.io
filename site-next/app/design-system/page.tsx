@@ -40,7 +40,7 @@ import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip
 import { BotaoCopiar } from "./BotaoCopiar";
 
 // Vitrine do sistema (só para quem mantém o site; o Actions apaga antes de publicar).
-// Cada peça aparece com os estados do DESIGN.md. Hover, pressionado e foco só se veem ao vivo.
+// Cada peça aparece com seus estados de interação. Hover, pressionado e foco só se veem ao vivo.
 export const metadata: Metadata = {
   title: "Vitrine",
   robots: { index: false },

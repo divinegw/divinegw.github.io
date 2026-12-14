@@ -116,7 +116,7 @@ const ICONES_OUTRO = [
     {online && (
       <Aba rotulo="Ao vivo">
         <div class="online" data-online>
-          {!FIREBASE && <p class="sorteio-msg is-erro">O sorteio ao vivo ainda não está ligado: falta preencher o Firebase em <code>src/sorteio.ts</code> (passo a passo em <code>site-astro/firebase/LEIA-ME.md</code>). Esta aba só aparece no site depois disso.</p>}
+          {!FIREBASE && <p class="sorteio-msg is-erro">O sorteio ao vivo ainda não está ligado: falta preencher o Firebase em <code>src/sorteio.ts</code>. Esta aba só aparece no site depois disso.</p>}
           <form class="sorteio-form" data-novo novalidate>
             <label class="campo"><span class="campo-rotulo">Nome do sorteio</span><input class="campo-entrada" name="titulo" required maxlength="80" autocomplete="off" placeholder="Sorteio da live de sexta…" /></label>
             <fieldset class="campo-grupo" data-premio>

@@ -1,6 +1,6 @@
 // Configuração do sorteio online (/sorteio.html). Projeto Firebase "divine-sorteio" (plano Spark, grátis), criado em 20/11/2026.
 // Enquanto FIREBASE for null, a parte online não aparece e os links de inscrição (?s=...) mostram um aviso.
-// Como ligar: site-astro/firebase/LEIA-ME.md. Estes valores NÃO são segredo: o Firebase foi feito para eles ficarem
+// Estes valores NÃO são segredo: o Firebase foi feito para eles ficarem
 // no site. Quem protege os dados são as regras (site-astro/firebase/firestore.rules).
 export const FIREBASE: null | {
   apiKey: string;
