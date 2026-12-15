@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import mdx from '@astrojs/mdx';
+import { unified } from '@astrojs/markdown-remark';
 import rehypeDivine from './src/rehype-divine.mjs';
 
 export default defineConfig({
@@ -13,8 +14,21 @@ export default defineConfig({
     inlineStylesheets: 'always', // CSS (~5 KB gzip) dentro do HTML: nada bloqueia a primeira pintura
   },
   markdown: {
-    smartypants: false, // não trocar ' e " por aspas tipográficas
-    rehypePlugins: [rehypeDivine],
+    processor: unified({ smartypants: false, rehypePlugins: [rehypeDivine] }),
+  },
+  vite: {
+    build: {
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              // O sorteio carrega o Firestore sob demanda, separado da autenticação.
+              { name: 'firestore', test: /[\\/]@firebase[\\/]firestore[\\/]/ },
+            ],
+          },
+        },
+      },
+    },
   },
   image: {
     layout: 'constrained',

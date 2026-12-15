@@ -47,6 +47,12 @@ jobs:
         working-directory: site-next
       - run: npm test
         working-directory: site-next
+      - uses: actions/cache@v6
+        with:
+          path: site-next/.next/cache
+          key: ${{ runner.os }}-next24-${{ hashFiles('site-next/package-lock.json', 'site-astro/package-lock.json') }}-${{ github.sha }}
+          restore-keys: |
+            ${{ runner.os }}-next24-${{ hashFiles('site-next/package-lock.json', 'site-astro/package-lock.json') }}-
       - run: npm run build
         working-directory: site-next
         env:

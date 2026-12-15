@@ -5,8 +5,6 @@ import { resolve } from "node:path";
 
 // Site estático no GitHub Pages (divinegw.github.io), servido na raiz, sem servidor.
 const nextConfig: NextConfig = {
-  // Gera out/ com um .html por rota: /guias/fractals.html, /sorteio.html (as URLs de hoje).
-  output: "export",
   trailingSlash: false,
   // O modo estático não otimiza imagens; as imagens são geradas pelo scripts/imagens.mjs (Etapa 4/5).
   images: { unoptimized: true },
@@ -18,7 +16,10 @@ const nextConfig: NextConfig = {
         { source: "/guias/:guia([a-z0-9-]+).html", destination: "/guias/:guia" },
       ];
     },
-  } : {}),
+  } : {
+    // A exportação gera um .html por rota. Só o servidor local precisa de rewrites.
+    output: "export" as const,
+  }),
   turbopack: {
     // Home e Novidades usam os mesmos dados do Astro durante a migração.
     root: resolve(import.meta.dirname, ".."),
